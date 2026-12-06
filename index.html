@@ -4625,5 +4625,236 @@
     renderTankerSlots();
     renderAll();
   </script>
+
+<script>
+(function () {
+  const KEY = 'ghadq_addon_v1';
+  let X = {};
+  try { X = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) {}
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(X)); } catch (_) { showToast('مساحة التخزين ممتلئة، قلّل حجم المرفقات'); } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const emps = () => state.hr.employees.map(e => e.name);
+
+  /* ===== خطة المنتجات التشغيلية 2027 (من ملف المشاريع مع أكوادهم) ===== */
+  const PRODUCTS = [
+    ['P-01', 'التأهيل والتدريب وتطوير القدرات في التنمية المائية', 'تأهيل وتمكين مائي'],
+    ['P-02', 'الاستفادة من الآبار والسدود والمصادر المائية', 'محطات التحلية الذاتية المستدامة'],
+    ['P-03', 'نشر الوعي والثقافة عن أهمية الموارد المائية', 'الحافظة البيئية المستدامة'],
+    ['P-03', 'نشر الوعي والثقافة عن أهمية الموارد المائية', 'الحملات الاتصالية والتسويق المائي'],
+    ['P-04', 'تقديم الخدمات في مجال المياه (سقيا المساجد)', 'سقيا المساجد والميادين والمناسبات'],
+    ['P-04', 'تقديم الخدمات في مجال المياه (سقيا المساجد)', 'أجهزة وثلاجات التبريد الذكية'],
+    ['P-04', 'تقديم الخدمات في مجال المياه (سقيا المساجد)', 'سقيا ضيوف الرحمن'],
+    ['P-04', 'تقديم الخدمات في مجال المياه (سقيا المساجد)', 'السقيا التوسعية والانتشار الجغرافي'],
+    ['P-05', 'تقديم إيصال المياه للبيوت', 'سقيا الأسر وخزانات المنازل'],
+    ['الممكنات', 'الاستدامة المالية وتنمية الأوقاف والموارد', 'تنمية الأوقاف والموارد الاستثمارية'],
+    ['الممكنات', 'الابتكار والمبادرات النوعية المستدامة', 'حاضنة المبادرات والابتكار المائي'],
+    ['الممكنات', 'الشراكات والتحالفات الاستراتيجية', 'التحالفات والعمل المائي المشترك']
+  ];
+  const productOpts = () => PRODUCTS.map(p => `${p[0]} | ${p[2]}`);
+  const T = 'text', D = 'date', N = 'number', S = 'select', A = 'textarea', F = 'file';
+  const STATUS = ['قيد الإعداد', 'قيد التنفيذ', 'مكتمل', 'متوقف'];
+
+  /* ===== تعريف الصفحات (كل صفحة: نموذج + جدول + تصدير Excel) ===== */
+  const MODS = [
+    { id: 'projectsX', nav: 'المشاريع والأكواد', icon: 'fa-diagram-project', title: 'المشاريع مرتبطة بالأكواد والبرامج',
+      desc: 'اختر البرنامج والمنتج بكوده، ثم أدخل بيانات المشروع وأرفق الموازنة التقديرية. يظهر المشروع تلقائياً في ملفات المشاريع والداشبورد.',
+      intro: () => `<div class="table-wrap" style="margin-bottom:16px"><table class="data-table" style="min-width:100%"><thead><tr><th>م</th><th>الرمز</th><th>البرنامج (اللائحة الأساسية)</th><th>المنتج التنموي المعتمد</th></tr></thead><tbody>${PRODUCTS.map((p, i) => `<tr><td>${i + 1}</td><td><span class="badge badge-confirmed">${esc(p[0])}</span></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('')}</tbody></table></div>`,
+      fields: [['program', 'البرنامج / المنتج (الكود) *', S, productOpts], ['name', 'اسم المشروع *', T], ['manager', 'المدير المسؤول *', T], ['budget', 'ميزانية المشروع (ر.س) *', N], ['progress', 'نسبة الإنجاز المقترحة %', N], ['status', 'الحالة', S, STATUS], ['budgetFile', 'الموازنة التقديرية (مرفق)', F]],
+      onAdd: r => state.projects.push({ id: Date.now(), name: `${r.name} [${(r.program || '').split(' | ')[0]}]`, manager: r.manager, budget: Number(r.budget || 0).toLocaleString('ar-SA') + ' ر.س', progress: Number(r.progress || 0), status: r.status === 'مكتمل' ? 'مكتمل' : (r.status === 'متوقف' ? 'متوقف مؤقتاً' : 'قائم') }) },
+
+    { id: 'donorsX', nav: 'الجهات المانحة', icon: 'fa-hand-holding-heart', title: 'الجهات المانحة والمتبرعون (تفصيلي)',
+      desc: 'بيانات الجهة المانحة وتقاريرها ومستنداتها وتاريخ فتح المنحة وإقفالها.',
+      fields: [['name', 'اسم الجهة *', T], ['supportType', 'نوع الدعم', S, ['نقدي', 'عيني', 'دوري', 'أخرى']], ['scope', 'مجال الدعم', S, ['مخصص', 'غير مخصص']], ['partnership', 'هل توجد شراكة؟', S, ['نعم', 'لا']], ['openDate', 'تاريخ فتح المنحة', D], ['closeDate', 'تاريخ الإقفال', D], ['rejectDate', 'تاريخ الرفض', D], ['receiveDate', 'تاريخ الاستلام', D], ['receipt', 'سند القبض', F], ['rep1', 'التقرير الأولي', F], ['rep2', 'التقرير المرحلي', F], ['rep3', 'التقرير النهائي', F], ['projFile', 'ملف المشروع', F]],
+      onAdd: r => state.donors.push({ id: Date.now(), name: r.name, type: r.supportType === 'عيني' ? 'داعم عيني' : (r.supportType === 'دوري' ? 'دعم دوري' : 'جهة مانحة'), scope: r.scope || '-', status: r.closeDate ? 'منتهية' : 'نشطة' }) },
+
+    { id: 'advancesX', nav: 'سلف الموظفين', icon: 'fa-money-bill-transfer', title: 'السلف (خاصة بالموظفين) — منفصلة عن العهد',
+      desc: 'العهد (المشتريات وما يتبعها) في صفحة العهد والسلف؛ وهنا سلف الموظفين فقط.',
+      fields: [['emp', 'الموظف *', S, emps], ['amount', 'مبلغ السلفة *', N], ['date', 'التاريخ', D], ['monthly', 'القسط الشهري', N], ['status', 'الحالة', S, ['قائمة', 'مسددة جزئياً', 'مسددة']], ['file', 'مستند السلفة', F]] },
+
+    { id: 'meetingsX', nav: 'الاجتماعات', icon: 'fa-people-roof', title: 'الاجتماعات والقرارات والمحاضر',
+      desc: 'العمومية، مجلس الإدارة، اللجان، التنفيذية، الشركاء والداعمين.',
+      fields: [['type', 'نوع الاجتماع *', S, ['الجمعية العمومية', 'مجلس الإدارة', 'اللجان', 'التنفيذية', 'الشركاء والداعمين']], ['date', 'التاريخ *', D], ['subject', 'الموضوع *', T], ['attendees', 'الحاضرون', A], ['decisions', 'القرارات', A], ['minutes', 'المحضر', F], ['signed', 'المحضر الموقّع / كشف التوقيع', F]] },
+
+    { id: 'reportsX', nav: 'التقارير السنوية', icon: 'fa-file-lines', title: 'إعداد التقارير السنوية',
+      fields: [['year', 'السنة *', N], ['title', 'عنوان التقرير *', T], ['owner', 'المسؤول', S, emps], ['status', 'الحالة', S, ['مسودة', 'قيد المراجعة', 'معتمد', 'مرفوع للمركز']], ['file', 'ملف التقرير', F]] },
+
+    { id: 'profileX', nav: 'الملف التعريفي', icon: 'fa-id-badge', title: 'بيانات الملف التعريفي للجمعية',
+      fields: [['item', 'البند *', S, ['الاسم', 'رقم الترخيص', 'الرؤية', 'الرسالة', 'القيم', 'الأهداف', 'العنوان', 'وسائل التواصل', 'أخرى']], ['value', 'القيمة / التفصيل *', A], ['file', 'مرفق', F]] },
+
+    { id: 'studiesX', nav: 'الدراسات التخصصية', icon: 'fa-microscope', title: 'الدراسات التخصصية في الجمعيات الخيرية وآلية تنفيذها',
+      fields: [['title', 'عنوان الدراسة *', T], ['field', 'المجال', T], ['method', 'آلية التنفيذ', A], ['owner', 'المسؤول', T], ['status', 'الحالة', S, STATUS], ['file', 'ملف الدراسة', F]] },
+
+    { id: 'govSupportX', nav: 'الإسناد الحكومي', icon: 'fa-landmark', title: 'ملف الإسناد الحكومي',
+      fields: [['entity', 'الجهة الحكومية *', T], ['kind', 'نوع الإسناد', T], ['date', 'التاريخ', D], ['amount', 'القيمة (ر.س)', N], ['status', 'الحالة', S, STATUS], ['file', 'المستند', F]] },
+
+    { id: 'digitalX', nav: 'التحول الرقمي', icon: 'fa-microchip', title: 'التحول الرقمي في الجمعيات المائية',
+      fields: [['init', 'المبادرة *', T], ['phase', 'المرحلة', S, ['تحليل', 'تصميم', 'تنفيذ', 'تشغيل']], ['owner', 'المسؤول', T], ['progress', 'الإنجاز %', N], ['file', 'مرفق', F]] },
+
+    { id: 'digGovX', nav: 'حوكمة العمليات الرقمية', icon: 'fa-user-shield', title: 'حوكمة العمليات الرقمية بين الشركاء والمستفيد',
+      fields: [['party', 'الشريك / الجهة *', T], ['agreement', 'نوع الاتفاق', T], ['data', 'البيانات المشتركة', A], ['access', 'صلاحية الوصول', S, ['قراءة', 'قراءة وإدخال', 'إدارة']], ['reviewDate', 'تاريخ المراجعة', D], ['file', 'مرفق', F]] },
+
+    { id: 'trainingX', nav: 'الدورات التدريبية', icon: 'fa-chalkboard-user', title: 'الدورات التدريبية',
+      fields: [['course', 'الدورة *', T], ['trainer', 'المدرب', T], ['date', 'التاريخ', D], ['hours', 'الساعات', N], ['count', 'عدد المشاركين', N], ['file', 'الشهادات / التوثيق', F]] },
+
+    { id: 'eventsX', nav: 'اللقاءات والفعاليات', icon: 'fa-calendar-star', title: 'اللقاءات والفعاليات المائية',
+      fields: [['event', 'الفعالية *', T], ['kind', 'النوع', S, ['لقاء', 'فعالية', 'ورشة', 'حملة']], ['date', 'التاريخ', D], ['place', 'المكان', T], ['count', 'الحضور', N], ['file', 'التوثيق', F]] },
+
+    { id: 'beneficiaryX', nav: 'ملف المستفيد', icon: 'fa-user-group', title: 'ملف المستفيد',
+      fields: [['name', 'الاسم *', T], ['nid', 'رقم الهوية', T], ['phone', 'الجوال', T], ['district', 'الحي', T], ['service', 'الخدمة', S, ['صهريج', 'عبوات', 'ثلاجة', 'بئر', 'أخرى']], ['family', 'عدد الأفراد', N], ['date', 'تاريخ التسجيل', D], ['notes', 'ملاحظات', A], ['file', 'مرفق', F]] }
+  ];
+
+  /* ===== محرك النماذج والجداول ===== */
+  function readFile(f) {
+    return new Promise(res => {
+      if (!f) return res(null);
+      if (f.size > 600 * 1024) return res({ name: f.name, data: null });
+      const r = new FileReader();
+      r.onload = () => res({ name: f.name, data: r.result });
+      r.onerror = () => res({ name: f.name, data: null });
+      r.readAsDataURL(f);
+    });
+  }
+  const fid = (m, k) => `gx_${m.id}_${k}`;
+  function opts(f) { const o = typeof f[3] === 'function' ? f[3]() : (f[3] || []); return o.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(''); }
+  function fieldHtml(m, f) {
+    const id = fid(m, f[0]);
+    let inp;
+    if (f[2] === S) inp = `<select id="${id}" class="field-select">${opts(f)}</select>`;
+    else if (f[2] === A) inp = `<textarea id="${id}" class="field-textarea" rows="2"></textarea>`;
+    else inp = `<input id="${id}" class="field-input" type="${f[2] === F ? 'file' : f[2]}" ${f[2] === N ? 'min="0" step="any"' : ''}>`;
+    return `<div class="field-group"><label>${esc(f[1])}</label>${inp}</div>`;
+  }
+  function cell(f, v) {
+    if (f[2] === F) return v ? (v.data ? `<a class="btn-sm btn-light" href="${v.data}" download="${esc(v.name)}">${esc(v.name)}</a>` : `<small>${esc(v.name)}</small>`) : '-';
+    return esc(v == null || v === '' ? '-' : v);
+  }
+  function mount(m, host) {
+    host.innerHTML = `${m.intro ? m.intro() : ''}
+      <form id="gxf_${m.id}" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:16px">
+        <div class="form-grid-3">${m.fields.map(f => fieldHtml(m, f)).join('')}</div>
+        <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-plus"></i> إضافة</button>
+        <button type="button" class="btn-sm btn-green" id="gxx_${m.id}"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+      </form>
+      <div class="table-wrap"><table class="data-table"><thead><tr>${m.fields.map(f => `<th>${esc(f[1].replace(' *', ''))}</th>`).join('')}<th>حذف</th></tr></thead><tbody id="gxt_${m.id}"></tbody></table></div>`;
+    document.getElementById('gxf_' + m.id).addEventListener('submit', async e => {
+      e.preventDefault();
+      const r = { id: Date.now() };
+      for (const f of m.fields) {
+        const el = document.getElementById(fid(m, f[0]));
+        r[f[0]] = f[2] === F ? await readFile(el.files[0]) : el.value.trim();
+      }
+      (X[m.id] = X[m.id] || []).unshift(r);
+      if (m.onAdd) m.onAdd(r);
+      persist(); saveState(); e.target.reset(); render(m); renderAll(); showToast('تمت الإضافة');
+    });
+    document.getElementById('gxx_' + m.id).onclick = () => {
+      const rows = X[m.id] || [];
+      if (!rows.length) return showToast('لا توجد بيانات');
+      const data = rows.map(r => Object.fromEntries(m.fields.map(f => [f[1].replace(' *', ''), f[2] === F ? (r[f[0]] ? r[f[0]].name : '') : r[f[0]]])));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data), 'بيانات');
+      XLSX.writeFile(wb, `${m.id}_${getTodayISO()}.xlsx`);
+    };
+    render(m);
+  }
+  function render(m) {
+    const tb = document.getElementById('gxt_' + m.id);
+    if (!tb) return;
+    // تحديث القوائم الديناميكية (الموظفون)
+    m.fields.forEach(f => { if (f[2] === S && typeof f[3] === 'function') { const el = document.getElementById(fid(m, f[0])); if (el) { const p = el.value; el.innerHTML = opts(f); if (p) el.value = p; } } });
+    const rows = X[m.id] || [];
+    tb.innerHTML = rows.length ? rows.map(r => `<tr>${m.fields.map(f => `<td>${cell(f, r[f[0]])}</td>`).join('')}<td><button type="button" class="btn-sm btn-rose" onclick="gxDel('${m.id}',${r.id})">حذف</button></td></tr>`).join('')
+      : `<tr><td colspan="${m.fields.length + 1}" style="text-align:center;padding:18px;color:#64748b">لا توجد سجلات.</td></tr>`;
+  }
+  window.gxDel = (mid, id) => { X[mid] = (X[mid] || []).filter(r => r.id !== id); persist(); const m = ALL.find(x => x.id === mid); if (m) render(m); showToast('تم الحذف'); };
+
+  /* ===== حقن الصفحات والتنقل ===== */
+  const main = document.querySelector('main.page-container');
+  const topInner = document.querySelector('.topbar-inner');
+  const nav2 = document.createElement('nav');
+  nav2.className = 'nav-pills';
+  nav2.style.cssText = 'width:100%;padding-top:6px;border-top:1px solid rgba(255,255,255,.15)';
+  topInner.appendChild(nav2);
+  const ALL = [...MODS];
+  MODS.forEach(m => {
+    const b = document.createElement('button');
+    b.className = 'nav-pill'; b.dataset.view = 'gx-' + m.id;
+    b.innerHTML = `<i class="fa-solid ${m.icon}"></i> ${m.nav}`;
+    b.onclick = () => switchView('gx-' + m.id);
+    nav2.appendChild(b);
+    const sec = document.createElement('section');
+    sec.id = 'view-gx-' + m.id; sec.className = 'view-section';
+    sec.innerHTML = `<div class="card-box"><h2 class="section-heading"><i class="fa-solid ${m.icon}"></i> ${m.title}</h2>${m.desc ? `<p class="section-sub">${m.desc}</p>` : ''}<div id="gxh_${m.id}"></div></div>`;
+    main.appendChild(sec);
+    mount(m, document.getElementById('gxh_' + m.id));
+  });
+
+  /* ===== الطلبات: ثلاجات / آبار / تشغيل محطة ===== */
+  const ordX = { id: 'ordersX', fields: [['kind', 'نوع الطلب *', S, ['ثلاجات', 'آبار', 'تشغيل محطة سقيا الماء']], ['name', 'اسم الطالب / الجهة *', T], ['phone', 'الجوال *', T], ['district', 'الحي / الموقع', T], ['gps', 'الموقع الجغرافي', T], ['details', 'التفاصيل', A], ['status', 'الحالة', S, ['بانتظار الاعتماد', 'معتمد', 'قيد التنفيذ', 'مكتمل', 'مرفوض']], ['file', 'مرفق', F]] };
+  ALL.push(ordX);
+  const dsw = document.querySelector('#view-orders .division-switcher');
+  dsw.insertAdjacentHTML('beforeend', '<button type="button" id="ordersDivBtn-extra" class="division-btn" onclick="switchOrderDivision(\'extra\')"><i class="fa-solid fa-faucet-drip"></i> ثالثاً: ثلاجات / آبار / محطة</button>');
+  const ob = document.getElementById('orderDiv-bottle');
+  ob.insertAdjacentHTML('afterend', '<div id="orderDiv-extra" style="display:none"><h3 style="color:var(--primary-blue);font-weight:800;margin-bottom:12px;font-size:1.12rem">طلبات الثلاجات والآبار وتشغيل محطة سقيا الماء</h3><div id="gxh_ordersX"></div></div>');
+  mount(ordX, document.getElementById('gxh_ordersX'));
+  const oSO = window.switchOrderDivision;
+  window.switchOrderDivision = function (n) {
+    const ex = document.getElementById('orderDiv-extra'), btn = document.getElementById('ordersDivBtn-extra');
+    if (n === 'extra') {
+      ['tanker', 'bottle'].forEach(k => { document.getElementById('orderDiv-' + k).style.display = 'none'; document.getElementById('ordersDivBtn-' + k).classList.remove('active'); });
+      ex.style.display = 'block'; btn.classList.add('active'); render(ordX);
+    } else { ex.style.display = 'none'; btn.classList.remove('active'); oSO(n); }
+  };
+
+  /* ===== مندوب العبوات: اسم الموظف + صورة التوثيق ===== */
+  const proofX = { id: 'bottleProofX', fields: [['emp', 'اسم الموظف *', S, emps], ['order', 'رقم الطلب *', S, () => state.orders.filter(o => o.serviceType === 'BOTTLE').map(o => o.id)], ['date', 'التاريخ', D], ['photo', 'صورة التوثيق *', F], ['notes', 'ملاحظات', T]] };
+  ALL.push(proofX);
+  document.getElementById('driverDiv-bottle').insertAdjacentHTML('beforeend', '<h3 style="color:var(--primary-blue);font-weight:800;margin:18px 0 10px;font-size:1.05rem"><i class="fa-solid fa-camera"></i> توثيق التسليم (الموظف + الصورة)</h3><div id="gxh_bottleProofX"></div>');
+  mount(proofX, document.getElementById('gxh_bottleProofX'));
+
+  /* ===== الموارد البشرية: شيل (رفع) العقوبة ===== */
+  window.gxLift = id => { const d = state.hr.disciplinary.find(x => x.id === id); if (!d) return; d.status = 'ملغى'; d.liftedAt = getTodayISO(); saveState(); renderAll(); showToast('تم رفع العقوبة'); };
+  function decorate() {
+    const rows = document.querySelectorAll('#hrDisciplinaryTableBody tr');
+    state.hr.disciplinary.forEach((d, i) => { const td = rows[i] && rows[i].lastElementChild; if (td && d.status !== 'ملغى' && !td.querySelector('.gx-lift')) td.insertAdjacentHTML('afterbegin', `<button type="button" class="btn-sm btn-green gx-lift" onclick="gxLift(${d.id})">شيل العقوبة</button> `); });
+  }
+
+  /* ===== الحوكمة: تصنيف حجم الجمعية ===== */
+  const gv = document.querySelector('#view-governance .card-box');
+  gv.insertAdjacentHTML('afterbegin', `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:14px;margin-bottom:16px"><strong style="color:var(--primary-blue)">تصنيف حجم الجمعية (المركز الوطني)</strong>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center"><select id="gx_size" class="field-select" style="max-width:200px"><option value="">— اختر —</option><option>صغرى</option><option>متوسطة</option><option>كبرى</option></select>
+    <input id="gx_size_note" class="field-input" style="max-width:360px" placeholder="ملاحظة / أساس التصنيف">
+    <button type="button" class="btn-sm btn-blue" onclick="gxSaveSize()">حفظ</button></div>
+    <small style="color:var(--text-muted)">معايير التصنيف الرسمية ستضاف فور استلامها من المركز الوطني؛ حالياً التصنيف يدوي.</small></div>`);
+  window.gxSaveSize = () => { X.govSize = { v: document.getElementById('gx_size').value, n: document.getElementById('gx_size_note').value }; persist(); showToast('تم حفظ التصنيف'); };
+  if (X.govSize) { document.getElementById('gx_size').value = X.govSize.v; document.getElementById('gx_size_note').value = X.govSize.n; }
+
+  /* ===== الداشبورد: تجميع الميدان والمشاريع والكراسات ===== */
+  document.getElementById('view-admin').insertAdjacentHTML('afterbegin', '<div class="card-box"><h3 class="section-heading"><i class="fa-solid fa-layer-group"></i> ملخص المشاريع والميدان</h3><div class="kpi-grid-4" id="gx-dash" style="margin-bottom:0"></div></div>');
+  function dash() {
+    const c = k => (X[k] || []).length;
+    const items = [['المشاريع', state.projects.length, `المكتمل: ${state.projects.filter(p => p.status === 'مكتمل').length}`, 'var(--primary-blue)'], ['الكراسات', state.booklets.length, 'معتمدة ومحدثة', 'var(--primary-teal)'], ['الجهات المانحة', state.donors.length, `ملفات تفصيلية: ${c('donorsX')}`, 'var(--emerald)'], ['الاجتماعات المسجلة', c('meetingsX'), `الفعاليات: ${c('eventsX')}`, 'var(--amber)']];
+    document.getElementById('gx-dash').innerHTML = items.map(i => `<div class="kpi-card" style="--accent:${i[3]}"><div class="kpi-label">${i[0]}</div><div class="kpi-value">${i[1]}</div><div class="kpi-sub">${i[2]}</div></div>`).join('');
+  }
+
+  /* ===== الخطاب: قالب الجمعية ===== */
+  const lb = document.getElementById('ltr_body');
+  if (lb && !lb.dataset.gx) {
+    lb.dataset.gx = 1;
+    lb.value = 'السلام عليكم ورحمة الله وبركاته\n          وبعد:\n\n\nوتفضلوا بقبول فائق الاحترام والتقدير.';
+    document.getElementById('ltr_signer').value = 'المدير التنفيذي — معتق بن سلمان المعتق';
+    updateLetterPreview();
+  }
+
+  /* ===== ربط الدوال الأصلية ===== */
+  const oSV = window.switchView;
+  window.switchView = function (v, s) { oSV(v, s); const m = ALL.find(x => 'gx-' + x.id === v); if (m) render(m); };
+  const oRH = window.renderHrAll;
+  window.renderHrAll = function () { oRH(); decorate(); ALL.forEach(render); };
+  const oRA = window.renderAll;
+  window.renderAll = function () { oRA(); dash(); };
+  renderAll();
+})();
+</script>
 </body>
 </html>
