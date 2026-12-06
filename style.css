@@ -30,7 +30,21 @@
       overflow-x: hidden;
       padding-bottom: 70px;
     }
+    .brand-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
+.ghadaq-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
     .system-topbar {
       position: sticky;
       top: 0;
