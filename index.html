@@ -17,26 +17,14 @@
     <div class="topbar-inner">
       <div class="brand-block" onclick="switchView('home')">
         <div class="brand-badge" style="background: #ffffff; padding: 4px; overflow: hidden;">
-          <img src="logo.png" alt="شعار جمعية غدق لسقيا الماء" style="width: 100%; height: 100%; object-fit: contain;">
+        <img src="./logo.png" alt="شعار جمعية غدق لسقيا الماء" style="width: 100%; height: 100%; object-fit: contain; display: block;">
         </div>
         <div class="brand-title-wrap">
           <h1>منظومة غدق الرقمية</h1>
           <span>جمعية غدق لسقيا الماء • ترخيص 5525 • تواصل: 0539677796</span>
         </div>
       </div>
-      <nav class="nav-pills" aria-label="تنقل المنظومة">
-        <button class="nav-pill active" data-view="home" onclick="switchView('home')"><i class="fa-solid fa-house"></i> الواجهة الأساسية</button>
-        <button class="nav-pill" data-view="orders" onclick="switchView('orders', 'tanker')"><i class="fa-solid fa-cart-shopping"></i> الطلبات</button>
-        <button class="nav-pill" data-view="drivers" onclick="switchView('drivers', 'tanker')"><i class="fa-solid fa-users-gear"></i> المناديب</button>
-        <button class="nav-pill" data-view="admin" onclick="switchView('admin')"><i class="fa-solid fa-gauge-high"></i> الداشبورد</button>
-        <button class="nav-pill" data-view="management" onclick="switchView('management')"><i class="fa-solid fa-sliders"></i> الإدارة</button>
-        <button class="nav-pill" data-view="hr" onclick="switchView('hr')"><i class="fa-solid fa-user-tie"></i> الموارد البشرية</button>
-        <button class="nav-pill" data-view="custody" onclick="switchView('custody')"><i class="fa-solid fa-wallet"></i> العهد والسلف</button>
-        <button class="nav-pill" data-view="governance" onclick="switchView('governance')"><i class="fa-solid fa-shield-halved"></i> الحوكمة والشواهد</button>
-        <button class="nav-pill" data-view="plans-impact" onclick="switchView('plans-impact')"><i class="fa-solid fa-chart-line"></i> الخطط والأثر</button>
-        <button class="nav-pill" data-view="field-projects" onclick="switchView('field-projects')"><i class="fa-solid fa-folder-open"></i> الميدان والمشاريع</button>
-        <button class="nav-pill" data-view="donors-office" onclick="switchView('donors-office')"><i class="fa-solid fa-file-signature"></i> الداعمون والمكتبية</button>
-      </nav>
+      <nav id="gx-nav" class="gx-nav" aria-label="تنقل المنظومة"></nav>
     </div>
   </header>
 
@@ -51,48 +39,6 @@
         </p>
         <div class="teal-bar"></div>
 
-        <div class="quick-launch-grid">
-          <button class="launch-btn" onclick="switchView('orders', 'tanker')">
-            <strong><i class="fa-solid fa-cart-shopping"></i> الطلبات</strong>
-            <span>تنقسم إلى قسم الصهريج (24 ألف طن) وقسم العبوات (200 مل)</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('drivers', 'tanker')">
-            <strong><i class="fa-solid fa-users-gear"></i> المناديب</strong>
-            <span>تنقسم إلى قسم مندوب الصهريج وقسم مندوب العبوات</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('admin')">
-            <strong><i class="fa-solid fa-gauge-high"></i> الداشبورد</strong>
-            <span>التقارير، تصدير Excel، موقع المندوب، الأرقام والتواصل</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('management')">
-            <strong><i class="fa-solid fa-sliders"></i> الإدارة</strong>
-            <span>الخطط والأثر، المشاريع، الكراسات، المتبرعون وخطاب مرقم</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('hr')">
-            <strong><i class="fa-solid fa-user-tie"></i> الموارد البشرية</strong>
-            <span>الحضور والانصراف وتقاريره، الإجازات، الإنذارات والعقوبات، والموظفين</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('custody')">
-            <strong><i class="fa-solid fa-wallet"></i> نظام إدارة العهد والسلف المالية</strong>
-            <span>إنشاء العهد، كشف الحساب، إضافة الفواتير وتصدير Excel/PDF</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('governance')">
-            <strong><i class="fa-solid fa-shield-halved"></i> الحوكمة - إدارة الشواهد والمستندات</strong>
-            <span>10 مجالات للامتثال والالتزام، رفع الشواهد، المعاينة وتصدير CSV</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('plans-impact')">
-            <strong><i class="fa-solid fa-chart-line"></i> إنجاز الخطة، عدادات الأثر وخطط الجمعية</strong>
-            <span>مؤشرات الإنجاز السنوي والأثر المائي والخطط المعتمدة</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('field-projects')">
-            <strong><i class="fa-solid fa-folder-open"></i> التحديثات الميدانية، الكراسات وملفات المشاريع</strong>
-            <span>حركة الفرق الميدانية وكراسات المشاريع والملفات التشغيلية</span>
-          </button>
-          <button class="launch-btn" onclick="switchView('donors-office')">
-            <strong><i class="fa-solid fa-file-signature"></i> الداعمون، تقرير الداعمين، الإدارة المكتبية والتقييمات</strong>
-            <span>الخطابات، PDF، التوقيع الإلكتروني، العقود وتقييمات المستفيدين</span>
-          </button>
-        </div>
       </div>
 
       <div class="card-box">
@@ -1274,12 +1220,12 @@
       </div>
     </section>
 
-    <!-- 3) نظام إدارة العهد والسلف المالية -->
+    <!-- 3) نظام إدارة العهد المالية -->
     <section id="view-custody" class="view-section">
       <div class="card-box">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
           <div>
-            <h2 class="section-heading" style="margin-bottom:4px;"><i class="fa-solid fa-wallet"></i> نظام إدارة العهد والسلف المالية</h2>
+            <h2 class="section-heading" style="margin-bottom:4px;"><i class="fa-solid fa-wallet"></i> نظام إدارة العهد المالية</h2>
             <p class="section-sub" style="margin-bottom:0;">إعداد وإنشاء حسابات العهد المالية، متابعة الفواتير والمصروفات، وتصدير التقارير بصيغتي Excel وPDF.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -3680,6 +3626,7 @@
   </script>
 
 <script>
+
 (function () {
   const KEY = 'ghadq_addon_v1';
   let X = {};
@@ -3704,6 +3651,8 @@
     ['الممكنات', 'الشراكات والتحالفات الاستراتيجية', 'التحالفات والعمل المائي المشترك']
   ];
   const productOpts = () => PRODUCTS.map(p => `${p[0]} | ${p[2]}`);
+  const WATER_DAYS = [['2 فبراير','اليوم العالمي للأراضي الرطبة'],['14 مارس','اليوم الدولي للعمل من أجل الأنهار'],['22 مارس','اليوم العالمي للمياه'],['8 يونيو','اليوم العالمي للمحيطات'],['17 يونيو','اليوم العالمي لمكافحة التصحر والجفاف'],['الأحد الأخير من سبتمبر','اليوم العالمي للأنهار'],['19 نوفمبر','اليوم العالمي للمرحاض']];
+  const calHtml = () => `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:14px;margin-bottom:16px"><strong style="color:var(--primary-blue)"><i class="fa-solid fa-calendar-days"></i> تقويم الأيام العالمية للمياه</strong><div class="kpi-grid-4" style="margin:12px 0 0">${WATER_DAYS.map(d => `<div class="kpi-card" style="--accent:var(--sky-blue)"><div class="kpi-label">${esc(d[0])}</div><div style="font-weight:800;font-size:.9rem">${esc(d[1])}</div></div>`).join('')}</div></div>`;
   const T = 'text', D = 'date', N = 'number', S = 'select', A = 'textarea', F = 'file';
   const STATUS = ['قيد الإعداد', 'قيد التنفيذ', 'مكتمل', 'متوقف'];
 
@@ -3721,24 +3670,26 @@
       onAdd: r => state.donors.push({ id: Date.now(), name: r.name, type: r.supportType === 'عيني' ? 'داعم عيني' : (r.supportType === 'دوري' ? 'دعم دوري' : 'جهة مانحة'), scope: r.scope || '-', status: r.closeDate ? 'منتهية' : 'نشطة' }) },
 
     { id: 'advancesX', nav: 'سلف الموظفين', icon: 'fa-money-bill-transfer', title: 'السلف (خاصة بالموظفين) — منفصلة عن العهد',
-      desc: 'العهد (المشتريات وما يتبعها) في صفحة العهد والسلف؛ وهنا سلف الموظفين فقط.',
+      desc: 'العهد (المشتريات وما يتبعها) في صفحة العهد (مستقلة)؛ وهنا سلف الموظفين فقط.',
       fields: [['emp', 'الموظف *', S, emps], ['amount', 'مبلغ السلفة *', N], ['date', 'التاريخ', D], ['monthly', 'القسط الشهري', N], ['status', 'الحالة', S, ['قائمة', 'مسددة جزئياً', 'مسددة']], ['file', 'مستند السلفة', F]] },
 
     { id: 'meetingsX', nav: 'الاجتماعات', icon: 'fa-people-roof', title: 'الاجتماعات والقرارات والمحاضر',
       desc: 'العمومية، مجلس الإدارة، اللجان، التنفيذية، الشركاء والداعمين.',
       fields: [['type', 'نوع الاجتماع *', S, ['الجمعية العمومية', 'مجلس الإدارة', 'اللجان', 'التنفيذية', 'الشركاء والداعمين']], ['date', 'التاريخ *', D], ['subject', 'الموضوع *', T], ['attendees', 'الحاضرون', A], ['decisions', 'القرارات', A], ['minutes', 'المحضر', F], ['signed', 'المحضر الموقّع / كشف التوقيع', F]] },
 
-    { id: 'reportsX', nav: 'التقارير السنوية', icon: 'fa-file-lines', title: 'إعداد التقارير السنوية',
+    { id: 'reportsX', nav: 'التقرير السنوي', icon: 'fa-file-lines', title: 'متطلبات التقرير السنوي والملف التعريفي',
       fields: [['year', 'السنة *', N], ['title', 'عنوان التقرير *', T], ['owner', 'المسؤول', S, emps], ['status', 'الحالة', S, ['مسودة', 'قيد المراجعة', 'معتمد', 'مرفوع للمركز']], ['file', 'ملف التقرير', F]] },
 
-    { id: 'profileX', nav: 'الملف التعريفي', icon: 'fa-id-badge', title: 'بيانات الملف التعريفي للجمعية',
+    { id: 'profileX', mergeInto: 'reportsX', nav: 'الملف التعريفي', icon: 'fa-id-badge', title: 'بيانات الملف التعريفي للجمعية',
       fields: [['item', 'البند *', S, ['الاسم', 'رقم الترخيص', 'الرؤية', 'الرسالة', 'القيم', 'الأهداف', 'العنوان', 'وسائل التواصل', 'أخرى']], ['value', 'القيمة / التفصيل *', A], ['file', 'مرفق', F]] },
 
     { id: 'studiesX', nav: 'الدراسات التخصصية', icon: 'fa-microscope', title: 'الدراسات التخصصية في الجمعيات الخيرية وآلية تنفيذها',
       fields: [['title', 'عنوان الدراسة *', T], ['field', 'المجال', T], ['method', 'آلية التنفيذ', A], ['owner', 'المسؤول', T], ['status', 'الحالة', S, STATUS], ['file', 'ملف الدراسة', F]] },
 
-    { id: 'govSupportX', nav: 'الإسناد الحكومي', icon: 'fa-landmark', title: 'ملف الإسناد الحكومي',
-      fields: [['entity', 'الجهة الحكومية *', T], ['kind', 'نوع الإسناد', T], ['date', 'التاريخ', D], ['amount', 'القيمة (ر.س)', N], ['status', 'الحالة', S, STATUS], ['file', 'المستند', F]] },
+    { id: 'govPrepX', nav: 'ملف تجهيز الإسناد', icon: 'fa-landmark', title: 'ملف تجهيز الإسناد الحكومي',
+      fields: [['item', 'المتطلب / المستند *', T], ['entity', 'الجهة الحكومية', T], ['owner', 'المسؤول', S, emps], ['dueDate', 'تاريخ الاستحقاق', D], ['status', 'الحالة', S, ['لم يبدأ', 'قيد الإعداد', 'مكتمل']], ['file', 'المستند', F]] },
+    { id: 'govProjectsX', nav: 'مشاريع الإسناد', icon: 'fa-folder-tree', title: 'ملفات المشاريع للإسناد الحكومي',
+      fields: [['project', 'المشروع *', T], ['entity', 'الجهة الحكومية', T], ['kind', 'نوع الإسناد', T], ['amount', 'القيمة (ر.س)', N], ['status', 'الحالة', S, STATUS], ['file', 'ملف المشروع', F]] },
 
     { id: 'digitalX', nav: 'التحول الرقمي', icon: 'fa-microchip', title: 'التحول الرقمي في الجمعيات المائية',
       fields: [['init', 'المبادرة *', T], ['phase', 'المرحلة', S, ['تحليل', 'تصميم', 'تنفيذ', 'تشغيل']], ['owner', 'المسؤول', T], ['progress', 'الإنجاز %', N], ['file', 'مرفق', F]] },
@@ -3749,7 +3700,7 @@
     { id: 'trainingX', nav: 'الدورات التدريبية', icon: 'fa-chalkboard-user', title: 'الدورات التدريبية',
       fields: [['course', 'الدورة *', T], ['trainer', 'المدرب', T], ['date', 'التاريخ', D], ['hours', 'الساعات', N], ['count', 'عدد المشاركين', N], ['file', 'الشهادات / التوثيق', F]] },
 
-    { id: 'eventsX', nav: 'اللقاءات والفعاليات', icon: 'fa-calendar-star', title: 'اللقاءات والفعاليات المائية',
+    { id: 'eventsX', nav: 'اللقاءات والفعاليات', icon: 'fa-calendar-star', title: 'اللقاءات والفعاليات المائية', intro: calHtml,
       fields: [['event', 'الفعالية *', T], ['kind', 'النوع', S, ['لقاء', 'فعالية', 'ورشة', 'حملة']], ['date', 'التاريخ', D], ['place', 'المكان', T], ['count', 'الحضور', N], ['file', 'التوثيق', F]] },
 
     { id: 'beneficiaryX', nav: 'ملف المستفيد', icon: 'fa-user-group', title: 'ملف المستفيد',
@@ -3824,23 +3775,42 @@
   /* ===== حقن الصفحات والتنقل ===== */
   const main = document.querySelector('main.page-container');
   const topInner = document.querySelector('.topbar-inner');
-  const nav2 = document.createElement('nav');
-  nav2.className = 'nav-pills';
-  nav2.style.cssText = 'width:100%;padding-top:6px;border-top:1px solid rgba(255,255,255,.15)';
-  topInner.appendChild(nav2);
   const ALL = [...MODS];
   MODS.forEach(m => {
-    const b = document.createElement('button');
-    b.className = 'nav-pill'; b.dataset.view = 'gx-' + m.id;
-    b.innerHTML = `<i class="fa-solid ${m.icon}"></i> ${m.nav}`;
-    b.onclick = () => switchView('gx-' + m.id);
-    nav2.appendChild(b);
-    const sec = document.createElement('section');
-    sec.id = 'view-gx-' + m.id; sec.className = 'view-section';
-    sec.innerHTML = `<div class="card-box"><h2 class="section-heading"><i class="fa-solid ${m.icon}"></i> ${m.title}</h2>${m.desc ? `<p class="section-sub">${m.desc}</p>` : ''}<div id="gxh_${m.id}"></div></div>`;
-    main.appendChild(sec);
+    if (m.mergeInto) {
+      const card = document.getElementById('gxh_' + m.mergeInto).parentElement;
+      card.insertAdjacentHTML('beforeend', `<h3 class="section-heading" style="margin-top:26px"><i class="fa-solid ${m.icon}"></i> ${m.title}</h3><div id="gxh_${m.id}"></div>`);
+    } else {
+      const sec = document.createElement('section');
+      sec.id = 'view-gx-' + m.id; sec.className = 'view-section';
+      sec.innerHTML = `<div class="card-box"><h2 class="section-heading"><i class="fa-solid ${m.icon}"></i> ${m.title}</h2>${m.desc ? `<p class="section-sub">${m.desc}</p>` : ''}<div id="gxh_${m.id}"></div></div>`;
+      main.appendChild(sec);
+    }
     mount(m, document.getElementById('gxh_' + m.id));
   });
+
+  /* ===== شريط التنقل المجمّع ===== */
+  const GROUPS = [
+    ['الأساسيات والإدارة', 'fa-layer-group', [['home', 'الواجهة الأساسية'], ['admin', 'الداشبورد'], ['management', 'الإدارة'], ['hr', 'الموارد البشرية'], ['drivers', 'المناديب', 'tanker'], ['orders', 'الطلبات', 'tanker'], ['donors-office', 'الداعمون والمكتبية']]],
+    ['المشاريع والميدان', 'fa-diagram-project', [['gx-projectsX', 'المشاريع والأكواد'], ['field-projects', 'الميدان والمشاريع'], ['gx-donorsX', 'الجهات المانحة'], ['plans-impact', 'الخطط والأثر'], ['gx-beneficiaryX', 'ملف المستفيد']]],
+    ['التقارير والملف التعريفي', 'fa-file-lines', [['gx-reportsX', 'متطلبات التقرير السنوي والملف التعريفي']]],
+    ['العُهد والسلف', 'fa-wallet', [['custody', 'العُهد'], ['gx-advancesX', 'سلف الموظفين']]],
+    ['الإسناد الحكومي', 'fa-landmark', [['gx-govPrepX', 'ملف تجهيز الإسناد الحكومي'], ['gx-govProjectsX', 'ملفات المشاريع للإسناد الحكومي']]],
+    ['اللقاءات والفعاليات', 'fa-people-roof', [['gx-meetingsX', 'الاجتماعات'], ['gx-trainingX', 'الدورات التدريبية'], ['gx-eventsX', 'اللقاءات والفعاليات وتقويم المياه']]],
+    ['الحوكمة والتحول الرقمي', 'fa-shield-halved', [['governance', 'الحوكمة والشواهد'], ['gx-digGovX', 'حوكمة العمليات الرقمية'], ['gx-digitalX', 'التحول الرقمي'], ['gx-studiesX', 'الدراسات التخصصية']]]
+  ];
+  const gnav = document.getElementById('gx-nav');
+  gnav.innerHTML = GROUPS.map((g, gi) => `<div class="gx-group" data-g="${gi}"><button type="button" class="nav-pill gx-gbtn"><i class="fa-solid ${g[1]}"></i> ${g[0]} <i class="fa-solid fa-chevron-down" style="font-size:.65rem"></i></button><div class="gx-menu">${g[2].map(i => `<button type="button" class="gx-item" data-view="${i[0]}" data-sub="${i[2] || ''}">${i[1]}</button>`).join('')}</div></div>`).join('');
+  gnav.addEventListener('click', e => {
+    const it = e.target.closest('.gx-item'), gb = e.target.closest('.gx-gbtn');
+    if (it) { gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); switchView(it.dataset.view, it.dataset.sub || undefined); }
+    else if (gb) { const grp = gb.parentElement, was = grp.classList.contains('open'); gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); if (!was) grp.classList.add('open'); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.gx-group')) gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); });
+  function markNav(v) {
+    gnav.querySelectorAll('.gx-item').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    gnav.querySelectorAll('.gx-group').forEach(g => g.querySelector('.gx-gbtn').classList.toggle('active', !!g.querySelector('.gx-item.active')));
+  }
 
   /* ===== الطلبات: ثلاجات / آبار / تشغيل محطة ===== */
   const ordX = { id: 'ordersX', fields: [['kind', 'نوع الطلب *', S, ['ثلاجات', 'آبار', 'تشغيل محطة سقيا الماء']], ['name', 'اسم الطالب / الجهة *', T], ['phone', 'الجوال *', T], ['district', 'الحي / الموقع', T], ['gps', 'الموقع الجغرافي', T], ['details', 'التفاصيل', A], ['status', 'الحالة', S, ['بانتظار الاعتماد', 'معتمد', 'قيد التنفيذ', 'مكتمل', 'مرفوض']], ['file', 'مرفق', F]] };
@@ -3901,11 +3871,12 @@
 
   /* ===== ربط الدوال الأصلية ===== */
   const oSV = window.switchView;
-  window.switchView = function (v, s) { oSV(v, s); const m = ALL.find(x => 'gx-' + x.id === v); if (m) render(m); };
+  window.switchView = function (v, s) { oSV(v, s); markNav(v); const m = ALL.find(x => 'gx-' + x.id === v); if (m) render(m); };
   const oRH = window.renderHrAll;
   window.renderHrAll = function () { oRH(); decorate(); ALL.forEach(render); };
   const oRA = window.renderAll;
   window.renderAll = function () { oRA(); dash(); };
+  markNav('home');
   renderAll();
 })();
 </script>
