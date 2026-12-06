@@ -6,7 +6,9 @@
   <title>منظومة غدق الرقمية — جمعية غدق لسقيا الماء</title>
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --primary-blue: #303f92;
@@ -52,7 +54,7 @@
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -96,7 +98,7 @@
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
@@ -104,14 +106,14 @@
       background: rgba(255, 255, 255, 0.1);
       color: var(--white);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       transition: all 0.2s ease;
     }
 
@@ -128,7 +130,7 @@
     }
 
     .page-container {
-      max-width: 1200px;
+      max-width: 1240px;
       width: 94%;
       margin: 26px auto 0;
       display: flex;
@@ -158,6 +160,22 @@
       padding: 26px 28px;
       box-shadow: var(--shadow-sm);
       border: 1px solid #e2e8f0;
+    }
+
+    .section-heading {
+      color: var(--primary-blue);
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
     }
 
     .hero-report-card {
@@ -309,6 +327,32 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 5px;
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-teal), var(--primary-blue));
+      border-radius: 999px;
     }
 
     .driver-gps-banner {
@@ -578,6 +622,12 @@
       gap: 16px;
     }
 
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
     .field-group {
       margin-bottom: 16px;
     }
@@ -708,6 +758,173 @@
       border-color: var(--dark-navy);
     }
 
+    .division-switcher {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .division-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .division-btn.active {
+      background: var(--primary-blue);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(48, 63, 146, 0.25);
+    }
+
+    .doc-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .sig-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      margin-top: 12px;
+    }
+
+    .sig-line {
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .gov-domain-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .gov-domain-header {
+      background: #e6f6f7;
+      color: var(--primary-blue);
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      border-bottom: 2px solid var(--primary-teal);
+    }
+
+    .gov-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .gov-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .custody-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .custody-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .custody-card:hover {
+      border-color: var(--primary-teal);
+      background: #f0fdfa;
+      transform: translateY(-2px);
+    }
+
+    .letter-paper {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .letter-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--primary-blue);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+    }
+
     .toast-msg {
       position: fixed;
       bottom: 22px;
@@ -724,7 +941,7 @@
     }
 
     @media (max-width: 900px) {
-      .kpi-grid-4, .gallery-grid, .stats-grid, .quick-launch-grid {
+      .kpi-grid-4, .gallery-grid, .stats-grid, .quick-launch-grid, .custody-grid-cards, .form-grid-3 {
         grid-template-columns: repeat(2, 1fr);
       }
       .form-grid-2, .slots-grid {
@@ -733,7 +950,7 @@
     }
 
     @media (max-width: 560px) {
-      .kpi-grid-4, .gallery-grid, .stats-grid, .quick-launch-grid {
+      .kpi-grid-4, .gallery-grid, .stats-grid, .quick-launch-grid, .custody-grid-cards, .form-grid-3 {
         grid-template-columns: 1fr;
       }
       .card-box, .hero-report-card {
@@ -756,11 +973,16 @@
 
       <nav class="nav-pills" aria-label="تنقل المنظومة">
         <button class="nav-pill active" data-view="home" onclick="switchView('home')"><i class="fa-solid fa-house"></i> الواجهة الأساسية</button>
-        <button class="nav-pill" data-view="admin" onclick="switchView('admin')"><i class="fa-solid fa-gauge-high"></i> الإدارة والداشبورد</button>
-        <button class="nav-pill" data-view="tanker-req" onclick="switchView('tanker-req')"><i class="fa-solid fa-truck-droplet"></i> طلب صهريج</button>
-        <button class="nav-pill" data-view="bottle-req" onclick="switchView('bottle-req')"><i class="fa-solid fa-bottle-water"></i> طلب عبوات (200 مل)</button>
-        <button class="nav-pill" data-view="tanker-driver" onclick="switchView('tanker-driver')"><i class="fa-solid fa-id-badge"></i> مندوب الصهريج</button>
-        <button class="nav-pill" data-view="bottle-driver" onclick="switchView('bottle-driver')"><i class="fa-solid fa-boxes-stacked"></i> مندوب العبوات</button>
+        <button class="nav-pill" data-view="orders" onclick="switchView('orders', 'tanker')"><i class="fa-solid fa-cart-shopping"></i> الطلبات</button>
+        <button class="nav-pill" data-view="drivers" onclick="switchView('drivers', 'tanker')"><i class="fa-solid fa-users-gear"></i> المناديب</button>
+        <button class="nav-pill" data-view="admin" onclick="switchView('admin')"><i class="fa-solid fa-gauge-high"></i> الداشبورد</button>
+        <button class="nav-pill" data-view="management" onclick="switchView('management')"><i class="fa-solid fa-sliders"></i> الإدارة</button>
+        <button class="nav-pill" data-view="hr" onclick="switchView('hr')"><i class="fa-solid fa-user-tie"></i> الموارد البشرية</button>
+        <button class="nav-pill" data-view="custody" onclick="switchView('custody')"><i class="fa-solid fa-wallet"></i> العهد والسلف</button>
+        <button class="nav-pill" data-view="governance" onclick="switchView('governance')"><i class="fa-solid fa-shield-halved"></i> الحوكمة والشواهد</button>
+        <button class="nav-pill" data-view="plans-impact" onclick="switchView('plans-impact')"><i class="fa-solid fa-chart-line"></i> الخطط والأثر</button>
+        <button class="nav-pill" data-view="field-projects" onclick="switchView('field-projects')"><i class="fa-solid fa-folder-open"></i> الميدان والمشاريع</button>
+        <button class="nav-pill" data-view="donors-office" onclick="switchView('donors-office')"><i class="fa-solid fa-file-signature"></i> الداعمون والمكتبية</button>
       </nav>
     </div>
   </header>
@@ -777,36 +999,52 @@
         <div class="teal-bar"></div>
 
         <div class="quick-launch-grid">
+          <button class="launch-btn" onclick="switchView('orders', 'tanker')">
+            <strong><i class="fa-solid fa-cart-shopping"></i> الطلبات</strong>
+            <span>تنقسم إلى قسم الصهريج (24 ألف طن) وقسم العبوات (200 مل)</span>
+          </button>
+          <button class="launch-btn" onclick="switchView('drivers', 'tanker')">
+            <strong><i class="fa-solid fa-users-gear"></i> المناديب</strong>
+            <span>تنقسم إلى قسم مندوب الصهريج وقسم مندوب العبوات</span>
+          </button>
           <button class="launch-btn" onclick="switchView('admin')">
-            <strong><i class="fa-solid fa-gauge-high"></i> صفحة الإدارة والداشبورد</strong>
+            <strong><i class="fa-solid fa-gauge-high"></i> الداشبورد</strong>
             <span>التقارير، تصدير Excel، موقع المندوب، الأرقام والتواصل</span>
           </button>
-          <button class="launch-btn" onclick="switchView('tanker-req')">
-            <strong><i class="fa-solid fa-truck-droplet"></i> طلب صهريج ماء</strong>
-            <span>24 ألف طن • 100 ر.س • 4 مواعيد يومياً</span>
+          <button class="launch-btn" onclick="switchView('management')">
+            <strong><i class="fa-solid fa-sliders"></i> الإدارة</strong>
+            <span>الخطط والأثر، المشاريع، الكراسات، المتبرعون وخطاب مرقم</span>
           </button>
-          <button class="launch-btn" onclick="switchView('bottle-req')">
-            <strong><i class="fa-solid fa-bottle-water"></i> طلب عبوات مياه (200 مل)</strong>
-            <span>20 أو 30 ربطة بدون تأكيد مسبق • أو تبرع للكميات الأكبر (5 ر.س للشدة)</span>
+          <button class="launch-btn" onclick="switchView('hr')">
+            <strong><i class="fa-solid fa-user-tie"></i> الموارد البشرية</strong>
+            <span>الحضور والانصراف وتقاريره، الإجازات، الإنذارات والعقوبات، والموظفين</span>
           </button>
-          <button class="launch-btn" onclick="switchView('tanker-driver')">
-            <strong><i class="fa-solid fa-truck"></i> صفحة مندوب الصهريج</strong>
-            <span>تتبع تلقائي للموقع عند الدخول وتحديث حالة التوصيل</span>
+          <button class="launch-btn" onclick="switchView('custody')">
+            <strong><i class="fa-solid fa-wallet"></i> نظام إدارة العهد والسلف المالية</strong>
+            <span>إنشاء العهد، كشف الحساب، إضافة الفواتير وتصدير Excel/PDF</span>
           </button>
-          <button class="launch-btn" onclick="switchView('bottle-driver')">
-            <strong><i class="fa-solid fa-box-open"></i> صفحة مندوب العبوات</strong>
-            <span>تتبع تلقائي للموقع عند الدخول وتنفيذ طلبات العبوات</span>
+          <button class="launch-btn" onclick="switchView('governance')">
+            <strong><i class="fa-solid fa-shield-halved"></i> الحوكمة - إدارة الشواهد والمستندات</strong>
+            <span>10 مجالات للامتثال والالتزام، رفع الشواهد، المعاينة وتصدير CSV</span>
           </button>
-          <button class="launch-btn" onclick="switchView('admin', 'contact')">
-            <strong><i class="fa-brands fa-whatsapp"></i> التواصل والدعم (0550444778)</strong>
-            <span>التواصل المضمّن داخل الإدارة والرسائل الجاهزة</span>
+          <button class="launch-btn" onclick="switchView('plans-impact')">
+            <strong><i class="fa-solid fa-chart-line"></i> إنجاز الخطة، عدادات الأثر وخطط الجمعية</strong>
+            <span>مؤشرات الإنجاز السنوي والأثر المائي والخطط المعتمدة</span>
+          </button>
+          <button class="launch-btn" onclick="switchView('field-projects')">
+            <strong><i class="fa-solid fa-folder-open"></i> التحديثات الميدانية، الكراسات وملفات المشاريع</strong>
+            <span>حركة الفرق الميدانية وكراسات المشاريع والملفات التشغيلية</span>
+          </button>
+          <button class="launch-btn" onclick="switchView('donors-office')">
+            <strong><i class="fa-solid fa-file-signature"></i> الداعمون، تقرير الداعمين، الإدارة المكتبية والتقييمات</strong>
+            <span>الخطابات، PDF، التوقيع الإلكتروني، العقود وتقييمات المستفيدين</span>
           </button>
         </div>
       </div>
 
       <div class="card-box">
-        <h3 style="color: var(--primary-blue); font-weight: 800; font-size: 1.35rem; margin-bottom: 6px;">مشاريعنا ومبادراتنا الميدانية</h3>
-       <div class="gallery-grid">
+        <h3 class="section-heading">مشاريعنا ومبادراتنا الميدانية</h3>
+        <div class="gallery-grid">
           <a href="https://www.ghadq.org.sa/projects/" target="_blank" rel="noopener" class="gallery-card">
             <img src="المساجد.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='المساجد.PNG';}else{this.style.display='none';}" alt="مشروع سقيا المساجد" />
             <div class="gallery-caption">مشروع سقيا المساجد</div>
@@ -858,8 +1096,311 @@
       </div>
     </section>
 
-    <!-- 2) صفحة الإدارة (الداشبورد والأرقام وكل شي من بيانات + التواصل المضمّن) -->
-    <section id="view-admin" class="view-section ">
+    <!-- خانة الطلبات الموحدة وتنقسم إلى قسمين: (1) الصهريج و (2) العبوات -->
+    <section id="view-orders" class="view-section">
+      <div class="card-box">
+        <h2 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 6px;">
+          <i class="fa-solid fa-cart-shopping"></i> الطلبات
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+          اختر القسم المطلوب لتقديم الطلب: <strong>قسم الصهريج</strong> أو <strong>قسم العبوات</strong>.
+        </p>
+
+        <div class="division-switcher" role="tablist" aria-label="أقسام الطلبات">
+          <button type="button" id="ordersDivBtn-tanker" class="division-btn active" onclick="switchOrderDivision('tanker')">
+            <i class="fa-solid fa-truck-droplet"></i> أولاً: قسم الصهريج
+          </button>
+          <button type="button" id="ordersDivBtn-bottle" class="division-btn" onclick="switchOrderDivision('bottle')">
+            <i class="fa-solid fa-bottle-water"></i> ثانياً: قسم العبوات
+          </button>
+        </div>
+
+        <div id="orderDiv-tanker">
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 6px; font-size: 1.12rem;">
+            <i class="fa-solid fa-truck-droplet"></i> طلب صهريج ماء (24 ألف طن • 100 ر.س)
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
+            الحد الأقصى 4 مواعيد يومياً عبر 4 فترات معتمدة مع التحويل البنكي على أحد الحسابين المعتمدين ورفع الإيصال.
+          </p>
+
+          <form id="tankerOrderForm" onsubmit="submitTankerOrder(event)">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>اسم المستفيد *</label>
+                <input type="text" id="t_name" class="field-input" required placeholder="الاسم الثلاثي" />
+              </div>
+              <div class="field-group">
+                <label>رقم الجوال *</label>
+                <input type="tel" id="t_phone" class="field-input" required placeholder="05xxxxxxxx" />
+              </div>
+              <div class="field-group">
+                <label>الحي / الموقع *</label>
+                <input type="text" id="t_district" class="field-input" required placeholder="مثال: حي الخالدية - الزلفي" />
+              </div>
+              <div class="field-group">
+                <label>تاريخ الموعد *</label>
+                <input type="date" id="t_date" class="field-input" required onchange="renderTankerSlots()" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>اختر الفترة الزمنية (الحد 4 مواعيد في اليوم) *</label>
+              <div id="tankerSlotsContainer" class="slots-grid"></div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>الموقع الجغرافي (GPS)</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="t_gps" class="field-input" placeholder="مثال: 26.2984, 44.8152" />
+                  <button type="button" class="btn-sm btn-cyan" onclick="captureFormGps('t_gps')"><i class="fa-solid fa-location-dot"></i> موقعي</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>صورة المنزل أو الخزان</label>
+                <input type="file" id="t_house_img" class="field-input" accept="image/*" />
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 18px;">
+              <div style="font-weight: 800; color: var(--primary-blue); margin-bottom: 10px;">
+                بيانات التحويل البنكي (المبلغ المطلوب: 100 ر.س لصهريج 24 ألف طن)
+              </div>
+              <div class="iban-box">
+                <div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">مصرف الراجحي — جمعية غدق لسقيا الماء</div>
+                  <div class="iban-code">SA0480000498608010770773</div>
+                </div>
+                <button type="button" class="btn-sm btn-light" onclick="copyText('SA0480000498608010770773')">نسخ الآيبان</button>
+              </div>
+              <div class="iban-box" style="margin-bottom: 14px;">
+                <div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">بنك البلاد — جمعية غدق لسقيا الماء</div>
+                  <div class="iban-code">SA7305000068206481558000</div>
+                </div>
+                <button type="button" class="btn-sm btn-light" onclick="copyText('SA7305000068206481558000')">نسخ الآيبان</button>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label>البنك المحول إليه *</label>
+                  <select id="t_bank" class="field-select" required>
+                    <option value="مصرف الراجحي">مصرف الراجحي</option>
+                    <option value="بنك البلاد">بنك البلاد</option>
+                  </select>
+                </div>
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label>إرفاق إيصال التحويل *</label>
+                  <input type="file" id="t_receipt" class="field-input" accept="image/*,.pdf" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-sm btn-blue" style="padding: 13px 22px; font-size: 0.98rem;">
+              <i class="fa-solid fa-paper-plane"></i> إرسال طلب الصهريج (100 ر.س)
+            </button>
+          </form>
+
+          <div id="tankerOrderResult" style="margin-top: 16px;"></div>
+        </div>
+
+        <div id="orderDiv-bottle" style="display: none;">
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 6px; font-size: 1.12rem;">
+            <i class="fa-solid fa-bottle-water"></i> طلب عبوات مياه (مقاس موحد 200 مل)
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">
+            العبوات موحدة بمقاس <strong>200 مل</strong> — الكمية المحددة للطلب المباشر <strong>20 أو 30 ربطة</strong> بدون تأكيد مسبق، ومن يحتاج كمية أكبر يمكنه التبرع بسعر <strong>5 ريال للشدة</strong> وإرفاق الإيصال.
+          </p>
+
+          <div class="free-banner" id="bottleInfoMessage">
+            <i class="fa-solid fa-circle-check" style="font-size: 1.35rem; color: #059669;"></i>
+            <span>
+              العبوات موحدة بمقاس <strong>200 مل</strong>: الطلب المباشر متاح باختيار <strong>20 أو 30 ربطة</strong> ويُعتمد فوراً بدون تأكيد مسبق — وفي حال الحاجة لكمية أكبر يمكن اختيار التبرع (سعر الشدة <strong>5 ريال</strong>) مع رفع إيصال التحويل.
+            </span>
+          </div>
+
+          <form id="bottleOrderForm" onsubmit="submitBottleOrder(event)">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>اسم المستفيد / الجهة *</label>
+                <input type="text" id="b_name" class="field-input" required placeholder="الاسم أو اسم المسجد / الجهة" />
+              </div>
+              <div class="field-group">
+                <label>رقم الجوال *</label>
+                <input type="tel" id="b_phone" class="field-input" required placeholder="05xxxxxxxx" />
+              </div>
+              <div class="field-group">
+                <label>مقاس العبوات الموحد *</label>
+                <input type="text" id="b_size" class="field-input" value="عبوات مياه 200 مل (مقاس موحد)" readonly style="background:#f8fafc; font-weight:800; color:var(--dark-navy);" />
+              </div>
+              <div class="field-group">
+                <label>آلية الطلب / الكمية *</label>
+                <select id="b_mode" class="field-select" onchange="toggleBottleDonationMode()">
+                  <option value="STANDARD">طلب مباشر (20 أو 30 ربطة — بدون تأكيد مسبق)</option>
+                  <option value="DONATION">كمية أكبر عبر التبرع (سعر الشدة 5 ريال — يتطلب إرفاق الإيصال)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="bottleStandardFields" class="form-grid-2">
+              <div class="field-group">
+                <label>الكمية المطلوبة (20 أو 30 ربطة) *</label>
+                <select id="b_qty_standard" class="field-select">
+                  <option value="20">20 ربطة (200 مل — بدون تأكيد مسبق)</option>
+                  <option value="30">30 ربطة (200 مل — بدون تأكيد مسبق)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>الحي / الموقع *</label>
+                <input type="text" id="b_district" class="field-input" required placeholder="مثال: حي الروضة - الزلفي" />
+              </div>
+            </div>
+
+            <div id="bottleDonationPanel" class="donation-panel">
+              <h4 style="color:#92400e; font-weight:800; margin-bottom:10px;">
+                <i class="fa-solid fa-hand-holding-heart"></i> تبرع للكميات الأكبر (سعر الشدة: 5 ريال)
+              </h4>
+              <p style="font-size:0.88rem; color:#78350f; margin-bottom:14px;">
+                سعر الشدة الواحدة <strong>5 ريال</strong>. يرجى تحديد عدد الشدات والتحويل على أحد الحسابين المعتمدين للجمعية وإرفاق إيصال التحويل.
+              </p>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label>عدد الشدات المطلوبة للتبرع *</label>
+                  <input type="number" id="b_bundles_qty" class="field-input" min="1" value="35" oninput="updateBottleDonationTotal()" />
+                </div>
+                <div class="field-group">
+                  <label>إجمالي مبلغ التبرع (5 ريال × عدد الشدات)</label>
+                  <input type="text" id="b_donation_total" class="field-input" value="175 ر.س" readonly style="background:#fef3c7; font-weight:800; color:#92400e;" />
+                </div>
+              </div>
+
+              <div class="iban-box">
+                <div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">مصرف الراجحي — جمعية غدق لسقيا الماء</div>
+                  <div class="iban-code">SA0480000498608010770773</div>
+                </div>
+                <button type="button" class="btn-sm btn-light" onclick="copyText('SA0480000498608010770773')">نسخ الآيبان</button>
+              </div>
+              <div class="iban-box" style="margin-bottom: 14px;">
+                <div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">بنك البلاد — جمعية غدق لسقيا الماء</div>
+                  <div class="iban-code">SA7305000068206481558000</div>
+                </div>
+                <button type="button" class="btn-sm btn-light" onclick="copyText('SA7305000068206481558000')">نسخ الآيبان</button>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group" style="margin-bottom:0;">
+                  <label>البنك المحول إليه *</label>
+                  <select id="b_bank" class="field-select">
+                    <option value="مصرف الراجحي">مصرف الراجحي</option>
+                    <option value="بنك البلاد">بنك البلاد</option>
+                  </select>
+                </div>
+                <div class="field-group" style="margin-bottom:0;">
+                  <label>إرفاق إيصال التحويل *</label>
+                  <input type="file" id="b_receipt" class="field-input" accept="image/*,.pdf" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>الموقع الجغرافي (GPS)</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="b_gps" class="field-input" placeholder="مثال: 26.2910, 44.8090" />
+                  <button type="button" class="btn-sm btn-cyan" onclick="captureFormGps('b_gps')"><i class="fa-solid fa-location-dot"></i> موقعي</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>ملاحظات التوصيل</label>
+                <input type="text" id="b_notes" class="field-input" placeholder="أي تفاصيل إضافية للتوصيل..." />
+              </div>
+            </div>
+
+            <button type="submit" id="bottleSubmitBtn" class="btn-sm btn-green" style="padding: 13px 22px; font-size: 0.98rem;">
+              <i class="fa-solid fa-bolt"></i> إرسال طلب العبوات (200 مل — بدون تأكيد مسبق)
+            </button>
+          </form>
+
+          <div id="bottleOrderResult" style="margin-top: 16px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- خانة المناديب الموحدة وتنقسم إلى قسمين: (1) مندوب الصهريج و (2) مندوب العبوات -->
+    <section id="view-drivers" class="view-section">
+      <div class="card-box">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <h2 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 4px;">
+              <i class="fa-solid fa-users-gear"></i> المناديب
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">
+              تنقسم إلى قسمين: <strong>مندوب الصهريج</strong> و<strong>مندوب العبوات</strong> — مع تفعيل تتبع الموقع تلقائياً.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-sm btn-cyan" onclick="refreshDriverGps(true)"><i class="fa-solid fa-rotate"></i> تحديث الموقع</button>
+            <button type="button" class="btn-sm btn-amber" onclick="shareDriverLocationWhatsapp()"><i class="fa-brands fa-whatsapp"></i> إرسال الموقع (0550444778)</button>
+          </div>
+        </div>
+
+        <div class="division-switcher" role="tablist" aria-label="أقسام المناديب">
+          <button type="button" id="driversDivBtn-tanker" class="division-btn active" onclick="switchDriverDivision('tanker')">
+            <i class="fa-solid fa-truck"></i> أولاً: مندوب الصهريج
+          </button>
+          <button type="button" id="driversDivBtn-bottle" class="division-btn" onclick="switchDriverDivision('bottle')">
+            <i class="fa-solid fa-box-open"></i> ثانياً: مندوب العبوات
+          </button>
+        </div>
+
+        <div id="driverDiv-tanker">
+          <div id="tankerDriverStatusBox" class="free-banner" style="background: #f0f9ff; border-color: #bae6fd; color: var(--dark-navy);"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>التاريخ والفترة</th>
+                  <th>العميل والجوال</th>
+                  <th>الحي / الموقع</th>
+                  <th>الحالة</th>
+                  <th>إجراءات المندوب</th>
+                </tr>
+              </thead>
+              <tbody id="tankerDriverTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="driverDiv-bottle" style="display: none;">
+          <div id="bottleDriverStatusBox" class="free-banner" style="background: #ecfdf5; border-color: #6ee7b7; color: #065f46;"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>التاريخ</th>
+                  <th>العميل والجوال</th>
+                  <th>المقاس والكمية</th>
+                  <th>الحي / الموقع</th>
+                  <th>الحالة</th>
+                  <th>إجراءات المندوب</th>
+                </tr>
+              </thead>
+              <tbody id="bottleDriverTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) الداشبورد -->
+    <section id="view-admin" class="view-section">
 
       <div class="hero-report-card">
         <div class="hero-report-header">
@@ -869,7 +1410,7 @@
               <span>التقرير اليومي والشامل للخدمات وتصدير Excel</span>
             </div>
             <div class="hero-report-subtitle" id="reportSubtitleText">
-              الصهريج: 24 ألف طن (100 ر.س • 4 مواعيد يومياً) • العبوات: موحدة 200 مل (20 أو 30 ربطة بدون تأكيد، أو تبرع 5 ر.س للشدة للكميات الأكبر)
+              الصهريج: 24 ألف طن (100 ر.س • 4 مواعيد يومياً) • العبوات: موحدة 200 مل (20 أو 30 ربطة بدون تأكيد، أو تبرع 5 ر.س للشدة)
             </div>
           </div>
 
@@ -918,7 +1459,7 @@
         </div>
       </div>
 
-      <!-- خانة موقع المندوب المباشر داخل صفحة الإدارة -->
+      <!-- خانة موقع المندوب المباشر داخل الداشبورد -->
       <div class="driver-gps-banner" id="adminDriverGpsCard">
         <div class="gps-meta">
           <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem;">
@@ -1038,309 +1579,1040 @@
       </div>
     </section>
 
-    <!-- 3) صفحة الطلبات — 1) الصهاريج -->
-    <section id="view-tanker-req" class="view-section">
+    <!-- خانة الإدارة -->
+    <section id="view-management" class="view-section">
       <div class="card-box">
-        <h2 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 6px;">
-          <i class="fa-solid fa-truck-droplet"></i> طلب صهريج ماء (24 ألف طن • 100 ر.س)
-        </h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
-          الحد الأقصى 4 مواعيد يومياً عبر 4 فترات معتمدة مع التحويل البنكي على أحد الحسابين المعتمدين ورفع الإيصال.
+        <h2 class="section-heading"><i class="fa-solid fa-sliders"></i> الإدارة</h2>
+        <p class="section-sub">
+          إنشاء وتعديل الخطط والأثر، إضافة وتعديل المشاريع والكراسات، إدارة المتبرعين، وإنشاء خطاب جاهز ومرقم.
         </p>
 
-        <form id="tankerOrderForm" onsubmit="submitTankerOrder(event)">
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label>اسم المستفيد *</label>
-              <input type="text" id="t_name" class="field-input" required placeholder="الاسم الثلاثي" />
-            </div>
-            <div class="field-group">
-              <label>رقم الجوال *</label>
-              <input type="tel" id="t_phone" class="field-input" required placeholder="05xxxxxxxx" />
-            </div>
-            <div class="field-group">
-              <label>الحي / الموقع *</label>
-              <input type="text" id="t_district" class="field-input" required placeholder="مثال: حي الخالدية - الزلفي" />
-            </div>
-            <div class="field-group">
-              <label>تاريخ الموعد *</label>
-              <input type="date" id="t_date" class="field-input" required onchange="renderTankerSlots()" />
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label>اختر الفترة الزمنية (الحد 4 مواعيد في اليوم) *</label>
-            <div id="tankerSlotsContainer" class="slots-grid"></div>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label>الموقع الجغرافي (GPS)</label>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="t_gps" class="field-input" placeholder="مثال: 26.2984, 44.8152" />
-                <button type="button" class="btn-sm btn-cyan" onclick="captureFormGps('t_gps')"><i class="fa-solid fa-location-dot"></i> موقعي</button>
-              </div>
-            </div>
-            <div class="field-group">
-              <label>صورة المنزل أو الخزان</label>
-              <input type="file" id="t_house_img" class="field-input" accept="image/*" />
-            </div>
-          </div>
-
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 18px;">
-            <div style="font-weight: 800; color: var(--primary-blue); margin-bottom: 10px;">
-              بيانات التحويل البنكي (المبلغ المطلوب: 100 ر.س لصهريج 24 ألف طن)
-            </div>
-            <div class="iban-box">
-              <div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">مصرف الراجحي — جمعية غدق لسقيا الماء</div>
-                <div class="iban-code">SA0480000498608010770773</div>
-              </div>
-              <button type="button" class="btn-sm btn-light" onclick="copyText('SA0480000498608010770773')">نسخ الآيبان</button>
-            </div>
-            <div class="iban-box" style="margin-bottom: 14px;">
-              <div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">بنك البلاد — جمعية غدق لسقيا الماء</div>
-                <div class="iban-code">SA7305000068206481558000</div>
-              </div>
-              <button type="button" class="btn-sm btn-light" onclick="copyText('SA7305000068206481558000')">نسخ الآيبان</button>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field-group" style="margin-bottom: 0;">
-                <label>البنك المحول إليه *</label>
-                <select id="t_bank" class="field-select" required>
-                  <option value="مصرف الراجحي">مصرف الراجحي</option>
-                  <option value="بنك البلاد">بنك البلاد</option>
-                </select>
-              </div>
-              <div class="field-group" style="margin-bottom: 0;">
-                <label>إرفاق إيصال التحويل *</label>
-                <input type="file" id="t_receipt" class="field-input" accept="image/*,.pdf" required />
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-sm btn-blue" style="padding: 13px 22px; font-size: 0.98rem;">
-            <i class="fa-solid fa-paper-plane"></i> إرسال طلب الصهريج (100 ر.س)
+        <div class="subtabs-row" role="tablist">
+          <button type="button" class="subtab-btn active" data-mgmt="plans" onclick="switchMgmtTab('plans')">
+            <i class="fa-solid fa-clipboard-list"></i> إنشاء وتعديل الخطط والأثر
           </button>
-        </form>
-
-        <div id="tankerOrderResult" style="margin-top: 16px;"></div>
-      </div>
-    </section>
-
-    <!-- 4) صفحة الطلبات — 2) العبوات (مقاس موحد 200 مل، اختيار مقفل 20 أو 30 ربطة بدون تأكيد، أو تبرع 5 ريال للشدة مع رفع الإيصال) -->
-    <section id="view-bottle-req" class="view-section">
-      <div class="card-box">
-        <h2 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 6px;">
-          <i class="fa-solid fa-bottle-water"></i> طلب عبوات مياه (مقاس موحد 200 مل)
-        </h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
-          العبوات موحدة بمقاس <strong>200 مل</strong> — الكمية المحددة للطلب المباشر <strong>20 أو 30 ربطة</strong> بدون تأكيد مسبق، ومن يحتاج كمية أكبر يمكنه التبرع بسعر <strong>5 ريال للشدة</strong> وإرفاق الإيصال.
-        </p>
-
-        <div class="free-banner" id="bottleInfoMessage">
-          <i class="fa-solid fa-circle-check" style="font-size: 1.35rem; color: #059669;"></i>
-          <span>
-            العبوات موحدة بمقاس <strong>200 مل</strong>: الطلب المباشر متاح باختيار <strong>20 أو 30 ربطة</strong> ويُعتمد فوراً بدون تأكيد مسبق — وفي حال الحاجة لكمية أكبر يمكن اختيار التبرع (سعر الشدة <strong>5 ريال</strong>) مع رفع إيصال التحويل.
-          </span>
+          <button type="button" class="subtab-btn" data-mgmt="projects" onclick="switchMgmtTab('projects')">
+            <i class="fa-solid fa-folder-plus"></i> إضافة وتعديل المشاريع
+          </button>
+          <button type="button" class="subtab-btn" data-mgmt="booklets" onclick="switchMgmtTab('booklets')">
+            <i class="fa-solid fa-book"></i> تعديل الكراسات
+          </button>
+          <button type="button" class="subtab-btn" data-mgmt="donors" onclick="switchMgmtTab('donors')">
+            <i class="fa-solid fa-hand-holding-heart"></i> المتبرعون والتعديل عليهم
+          </button>
+          <button type="button" class="subtab-btn" data-mgmt="letter" onclick="switchMgmtTab('letter')">
+            <i class="fa-solid fa-file-pen"></i> إنشاء خطاب جاهز ومرقم
+          </button>
         </div>
 
-        <form id="bottleOrderForm" onsubmit="submitBottleOrder(event)">
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label>اسم المستفيد / الجهة *</label>
-              <input type="text" id="b_name" class="field-input" required placeholder="الاسم أو اسم المسجد / الجهة" />
-            </div>
-            <div class="field-group">
-              <label>رقم الجوال *</label>
-              <input type="tel" id="b_phone" class="field-input" required placeholder="05xxxxxxxx" />
-            </div>
-            <div class="field-group">
-              <label>مقاس العبوات الموحد *</label>
-              <input type="text" id="b_size" class="field-input" value="عبوات مياه 200 مل (مقاس موحد)" readonly style="background:#f8fafc; font-weight:800; color:var(--dark-navy);" />
-            </div>
-            <div class="field-group">
-              <label>آلية الطلب / الكمية *</label>
-              <select id="b_mode" class="field-select" onchange="toggleBottleDonationMode()">
-                <option value="STANDARD">طلب مباشر (20 أو 30 ربطة — بدون تأكيد مسبق)</option>
-                <option value="DONATION">كمية أكبر عبر التبرع (سعر الشدة 5 ريال — يتطلب إرفاق الإيصال)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- الحقول القياسية: اختيار مقفل 20 أو 30 ربطة -->
-          <div id="bottleStandardFields" class="form-grid-2">
-            <div class="field-group">
-              <label>الكمية المطلوبة (20 أو 30 ربطة) *</label>
-              <select id="b_qty_standard" class="field-select">
-                <option value="20">20 ربطة (200 مل — بدون تأكيد مسبق)</option>
-                <option value="30">30 ربطة (200 مل — بدون تأكيد مسبق)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label>الحي / الموقع *</label>
-              <input type="text" id="b_district" class="field-input" required placeholder="مثال: حي الروضة - الزلفي" />
-            </div>
-          </div>
-
-          <!-- لوحة التبرع للكميات الأكبر (سعر الشدة 5 ريال + رفع الإيصال) -->
-          <div id="bottleDonationPanel" class="donation-panel">
-            <h4 style="color:#92400e; font-weight:800; margin-bottom:10px;">
-              <i class="fa-solid fa-hand-holding-heart"></i> تبرع للكميات الأكبر (سعر الشدة: 5 ريال)
-            </h4>
-            <p style="font-size:0.88rem; color:#78350f; margin-bottom:14px;">
-              سعر الشدة الواحدة <strong>5 ريال</strong>. يرجى تحديد عدد الشدات والتحويل على أحد الحسابين المعتمدين للجمعية وإرفاق إيصال التحويل.
-            </p>
-
+        <div id="mgmtTab-plans">
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-plus-circle"></i> إنشاء خطة جديدة للجمعية
+          </h3>
+          <form id="mgmtPlanCreateForm" onsubmit="addNewPlan(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
             <div class="form-grid-2">
               <div class="field-group">
-                <label>عدد الشدات المطلوبة للتبرع *</label>
-                <input type="number" id="b_bundles_qty" class="field-input" min="1" value="35" oninput="updateBottleDonationTotal()" />
+                <label>اسم الخطة *</label>
+                <input type="text" id="mp_title" class="field-input" required placeholder="مثال: خطة سقيا المساجد الصيفية" />
               </div>
               <div class="field-group">
-                <label>إجمالي مبلغ التبرع (5 ريال × عدد الشدات)</label>
-                <input type="text" id="b_donation_total" class="field-input" value="175 ر.س" readonly style="background:#fef3c7; font-weight:800; color:#92400e;" />
+                <label>النطاق *</label>
+                <input type="text" id="mp_scope" class="field-input" required placeholder="مثال: الزلفي والفروع" />
+              </div>
+              <div class="field-group">
+                <label>الفترة *</label>
+                <input type="text" id="mp_period" class="field-input" required placeholder="مثال: الربع الرابع 2026" />
+              </div>
+              <div class="field-group">
+                <label>نسبة الإنجاز (%) والحالة *</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="number" id="mp_progress" class="field-input" min="0" max="100" value="50" required />
+                  <select id="mp_status" class="field-select">
+                    <option value="قيد التنفيذ">قيد التنفيذ</option>
+                    <option value="متقدم">متقدم</option>
+                    <option value="مكتمل">مكتمل</option>
+                  </select>
+                </div>
               </div>
             </div>
+            <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-plus"></i> إضافة الخطة</button>
+          </form>
 
-            <div class="iban-box">
-              <div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">مصرف الراجحي — جمعية غدق لسقيا الماء</div>
-                <div class="iban-code">SA0480000498608010770773</div>
-              </div>
-              <button type="button" class="btn-sm btn-light" onclick="copyText('SA0480000498608010770773')">نسخ الآيبان</button>
-            </div>
-            <div class="iban-box" style="margin-bottom: 14px;">
-              <div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">بنك البلاد — جمعية غدق لسقيا الماء</div>
-                <div class="iban-code">SA7305000068206481558000</div>
-              </div>
-              <button type="button" class="btn-sm btn-light" onclick="copyText('SA7305000068206481558000')">نسخ الآيبان</button>
-            </div>
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-pen-to-square"></i> تعديل الخطط الحالية
+          </h3>
+          <div class="table-wrap" style="margin-bottom:22px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>اسم الخطة</th>
+                  <th>النطاق</th>
+                  <th>الفترة</th>
+                  <th>الإنجاز %</th>
+                  <th>الحالة</th>
+                  <th>حفظ / حذف</th>
+                </tr>
+              </thead>
+              <tbody id="mgmtPlansTableBody"></tbody>
+            </table>
+          </div>
 
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-gauge-high"></i> تعديل عدادات الأثر
+          </h3>
+          <form id="mgmtImpactForm" onsubmit="saveImpactCounters(event)" style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:16px; padding:16px;">
             <div class="form-grid-2">
-              <div class="field-group" style="margin-bottom:0;">
-                <label>البنك المحول إليه *</label>
-                <select id="b_bank" class="field-select">
-                  <option value="مصرف الراجحي">مصرف الراجحي</option>
-                  <option value="بنك البلاد">بنك البلاد</option>
+              <div class="field-group">
+                <label>نسبة إنجاز الخطة السنوية (%)</label>
+                <input type="number" id="imp_annualRate" class="field-input" min="0" max="100" required />
+              </div>
+              <div class="field-group">
+                <label>إجمالي المياه الموزعة (لتر)</label>
+                <input type="number" id="imp_waterLiters" class="field-input" min="0" required />
+              </div>
+              <div class="field-group">
+                <label>عدد المستفيدين المخدومين</label>
+                <input type="number" id="imp_beneficiaries" class="field-input" min="0" required />
+              </div>
+              <div class="field-group">
+                <label>نقاط السقيا والفروع النشطة</label>
+                <input type="text" id="imp_locationsLabel" class="field-input" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-sm btn-teal"><i class="fa-solid fa-floppy-disk"></i> حفظ تعديلات الأثر</button>
+          </form>
+        </div>
+
+        <div id="mgmtTab-projects" style="display:none;">
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-folder-plus"></i> إضافة مشروع جديد
+          </h3>
+          <form id="mgmtProjectAddForm" onsubmit="addNewProject(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>اسم المشروع *</label>
+                <input type="text" id="mpr_name" class="field-input" required placeholder="مثال: مشروع سقيا المراكز الصحية" />
+              </div>
+              <div class="field-group">
+                <label>المدير / المسؤول *</label>
+                <input type="text" id="mpr_manager" class="field-input" required placeholder="مثال: إدارة المشاريع" />
+              </div>
+              <div class="field-group">
+                <label>الميزانية التقديرية *</label>
+                <input type="text" id="mpr_budget" class="field-input" required placeholder="مثال: 250,000 ر.س" />
+              </div>
+              <div class="field-group">
+                <label>نسبة الإنجاز (%) والحالة *</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="number" id="mpr_progress" class="field-input" min="0" max="100" value="25" required />
+                  <select id="mpr_status" class="field-select">
+                    <option value="قائم">قائم</option>
+                    <option value="مكتمل">مكتمل</option>
+                    <option value="متوقف مؤقتاً">متوقف مؤقتاً</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-plus"></i> إضافة المشروع</button>
+          </form>
+
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-pen-to-square"></i> تعديل ملفات المشاريع
+          </h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>اسم المشروع</th>
+                  <th>المسؤول</th>
+                  <th>الميزانية</th>
+                  <th>الإنجاز %</th>
+                  <th>الحالة</th>
+                  <th>حفظ / حذف</th>
+                </tr>
+              </thead>
+              <tbody id="mgmtProjectsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mgmtTab-booklets" style="display:none;">
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-book-medical"></i> إضافة كراسة جديدة
+          </h3>
+          <form id="mgmtBookletAddForm" onsubmit="addNewBooklet(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>عنوان الكراسة *</label>
+                <input type="text" id="mbk_title" class="field-input" required placeholder="مثال: كراسة سقيا المساجد 2026" />
+              </div>
+              <div class="field-group">
+                <label>التصنيف *</label>
+                <input type="text" id="mbk_category" class="field-input" required placeholder="مثال: تعريفية / شراكات" />
+              </div>
+              <div class="field-group">
+                <label>الإصدار *</label>
+                <input type="text" id="mbk_version" class="field-input" required placeholder="مثال: v1.0" />
+              </div>
+              <div class="field-group">
+                <label>الحالة *</label>
+                <select id="mbk_status" class="field-select">
+                  <option value="معتمدة">معتمدة</option>
+                  <option value="محدثة">محدثة</option>
+                  <option value="مسودة">مسودة</option>
                 </select>
               </div>
-              <div class="field-group" style="margin-bottom:0;">
-                <label>إرفاق إيصال التحويل *</label>
-                <input type="file" id="b_receipt" class="field-input" accept="image/*,.pdf" />
+            </div>
+            <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-plus"></i> إضافة الكراسة</button>
+          </form>
+
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-pen-to-square"></i> تعديل الكراسات الحالية
+          </h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>عنوان الكراسة</th>
+                  <th>التصنيف</th>
+                  <th>الإصدار</th>
+                  <th>الحالة</th>
+                  <th>حفظ / حذف</th>
+                </tr>
+              </thead>
+              <tbody id="mgmtBookletsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mgmtTab-donors" style="display:none;">
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-user-plus"></i> إضافة متبرع / جهة مانحة جديدة
+          </h3>
+          <form id="mgmtDonorAddForm" onsubmit="addNewDonor(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:20px;">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>اسم المتبرع / الجهة *</label>
+                <input type="text" id="mdn_name" class="field-input" required placeholder="الاسم أو اسم الجهة" />
+              </div>
+              <div class="field-group">
+                <label>النوع *</label>
+                <select id="mdn_type" class="field-select">
+                  <option value="جهة مانحة">جهة مانحة</option>
+                  <option value="داعم عيني">داعم عيني</option>
+                  <option value="دعم دوري">دعم دوري</option>
+                  <option value="متبرع فردي">متبرع فردي</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>مجال الدعم *</label>
+                <input type="text" id="mdn_scope" class="field-input" required placeholder="مثال: سقيا المساجد والعبوات" />
+              </div>
+              <div class="field-group">
+                <label>حالة الشراكة *</label>
+                <select id="mdn_status" class="field-select">
+                  <option value="نشطة">نشطة</option>
+                  <option value="مستمرة">مستمرة</option>
+                  <option value="منتهية">منتهية</option>
+                </select>
               </div>
             </div>
-          </div>
+            <button type="submit" class="btn-sm btn-green"><i class="fa-solid fa-plus"></i> إضافة المتبرع</button>
+          </form>
 
+          <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+            <i class="fa-solid fa-user-pen"></i> تعديل بيانات المتبرعين
+          </h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم / الجهة</th>
+                  <th>النوع</th>
+                  <th>مجال الدعم</th>
+                  <th>الحالة</th>
+                  <th>حفظ / حذف</th>
+                </tr>
+              </thead>
+              <tbody id="mgmtDonorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mgmtTab-letter" style="display:none;">
           <div class="form-grid-2">
-            <div class="field-group">
-              <label>الموقع الجغرافي (GPS)</label>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="b_gps" class="field-input" placeholder="مثال: 26.2910, 44.8090" />
-                <button type="button" class="btn-sm btn-cyan" onclick="captureFormGps('b_gps')"><i class="fa-solid fa-location-dot"></i> موقعي</button>
+            <form id="letterGeneratorForm" onsubmit="saveNumberedLetter(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:18px;">
+              <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+                <i class="fa-solid fa-file-signature"></i> بيانات الخطاب الجاهز والمرقم
+              </h3>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label>رقم الصادر *</label>
+                  <div style="display:flex; gap:6px;">
+                    <input type="text" id="ltr_number" class="field-input" required />
+                    <button type="button" class="btn-sm btn-light" onclick="resetLetterAutoNumber()" title="توليد رقم تلقائي">تلقائي</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>التاريخ *</label>
+                  <input type="date" id="ltr_date" class="field-input" required oninput="updateLetterPreview()" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label>المرسل إليه *</label>
+                  <input type="text" id="ltr_to" class="field-input" required placeholder="مثال: سعادة مدير فرع الوزارة / الجهة" oninput="updateLetterPreview()" />
+                </div>
+                <div class="field-group">
+                  <label>الموضوع *</label>
+                  <input type="text" id="ltr_subject" class="field-input" required placeholder="مثال: إفادة وتنسيق مشاريع السقيا" oninput="updateLetterPreview()" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label>نص الخطاب *</label>
+                <textarea id="ltr_body" class="field-textarea" rows="5" required oninput="updateLetterPreview()">السلام عليكم ورحمة الله وبركاته،،
+إشارة إلى أعمال جمعية غدق لسقيا الماء بمحافظة الزلفي (ترخيص رقم 5525)، نرفق لسعادتكم ما يلزم بشأن الموضوع أعلاه، شاكرين ومقدرين تعاونكم المستمر.
+وتقبلوا فائق الاحترام والتقدير،،،</textarea>
+              </div>
+
+              <div class="field-group">
+                <label>الاعتماد / الموقّع *</label>
+                <input type="text" id="ltr_signer" class="field-input" value="الإدارة التنفيذية — جمعية غدق لسقيا الماء" required oninput="updateLetterPreview()" />
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-bookmark"></i> حفظ الخطاب في الإدارة المكتبية</button>
+                <button type="button" class="btn-sm btn-rose" onclick="exportLetterPDF()"><i class="fa-solid fa-file-pdf"></i> تصدير الخطاب PDF</button>
+              </div>
+            </form>
+
+            <div>
+              <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+                <i class="fa-solid fa-eye"></i> معاينة الخطاب المرقم
+              </h3>
+              <div id="letterPreviewPaper" class="letter-paper">
+                <div class="letter-meta-bar">
+                  <div>
+                    <div style="color:var(--primary-blue);">جمعية غدق لسقيا الماء — الزلفي</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">ترخيص رقم: 5525</div>
+                  </div>
+                  <div style="text-align:left;">
+                    <div>الرقم: <span id="prev_ltr_number" style="color:var(--primary-teal);">44/125</span></div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">التاريخ: <span id="prev_ltr_date">-</span></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom:10px; font-weight:800; color:var(--dark-navy);">
+                  المكرم / <span id="prev_ltr_to">-</span>
+                </div>
+                <div style="margin-bottom:14px; font-weight:800; color:var(--primary-blue); background:#f1f5f9; padding:8px 12px; border-radius:8px;">
+                  الموضوع: <span id="prev_ltr_subject">-</span>
+                </div>
+
+                <div id="prev_ltr_body" style="white-space:pre-line; font-size:0.92rem; color:var(--text-dark); margin-bottom:22px; min-height:110px;"></div>
+
+                <div style="border-top:1px dashed #cbd5e1; padding-top:12px; display:flex; justify-content:space-between; align-items:flex-end;">
+                  <div>
+                    <div id="prev_ltr_signer" style="font-weight:800; color:var(--dark-navy); font-size:0.9rem;"></div>
+                    <div class="sig-line" style="font-size:0.95rem; margin-top:4px; margin-bottom:0; border:none; padding:0;">معتمد إلكترونياً — جمعية غدق</div>
+                  </div>
+                  <span class="badge badge-done">خطاب مرقم</span>
+                </div>
               </div>
             </div>
-            <div class="field-group">
-              <label>ملاحظات التوصيل</label>
-              <input type="text" id="b_notes" class="field-input" placeholder="أي تفاصيل إضافية للتوصيل..." />
-            </div>
           </div>
-
-          <button type="submit" id="bottleSubmitBtn" class="btn-sm btn-green" style="padding: 13px 22px; font-size: 0.98rem;">
-            <i class="fa-solid fa-bolt"></i> إرسال طلب العبوات (200 مل — بدون تأكيد مسبق)
-          </button>
-        </form>
-
-        <div id="bottleOrderResult" style="margin-top: 16px;"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 5) صفحة المندوب — 1) الصهريج -->
-    <section id="view-tanker-driver" class="view-section">
+    <!-- خانة الموارد البشرية الجديدة -->
+    <section id="view-hr" class="view-section">
       <div class="card-box">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
           <div>
-            <h2 style="color: var(--primary-blue); font-weight: 800;">
-              <i class="fa-solid fa-truck-droplet"></i> صفحة مندوب الصهاريج
-            </h2>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">
-              يتم تفعيل تتبع موقع المندوب تلقائياً فور الدخول إلى هذه الصفحة.
+            <h2 class="section-heading" style="margin-bottom:4px;"><i class="fa-solid fa-user-tie"></i> الموارد البشرية</h2>
+            <p class="section-sub" style="margin-bottom:0;">
+              إدارة الحضور والانصراف وتقاريره، الإجازات، الإنذارات والعقوبات، وملفات الموظفين والرواتب.
             </p>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-sm btn-cyan" onclick="refreshDriverGps(true)"><i class="fa-solid fa-rotate"></i> تحديث الموقع</button>
-            <button type="button" class="btn-sm btn-amber" onclick="shareDriverLocationWhatsapp()"><i class="fa-brands fa-whatsapp"></i> إرسال الموقع (0550444778)</button>
+          <button type="button" class="btn-excel-hero" onclick="exportHrAttendanceExcel()">
+            <i class="fa-solid fa-file-excel"></i> تصدير تقرير الحضور والانصراف (Excel)
+          </button>
+        </div>
+
+        <div class="kpi-grid-4" id="hrKpiGrid"></div>
+
+        <div class="subtabs-row" role="tablist">
+          <button type="button" class="subtab-btn active" data-hr="attendance" onclick="switchHrTab('attendance')">
+            <i class="fa-solid fa-clock"></i> الحضور والانصراف وتقاريره
+          </button>
+          <button type="button" class="subtab-btn" data-hr="leaves" onclick="switchHrTab('leaves')">
+            <i class="fa-solid fa-calendar-check"></i> الإجازات
+          </button>
+          <button type="button" class="subtab-btn" data-hr="disciplinary" onclick="switchHrTab('disciplinary')">
+            <i class="fa-solid fa-triangle-exclamation"></i> الإنذارات والعقوبات
+          </button>
+          <button type="button" class="subtab-btn" data-hr="employees" onclick="switchHrTab('employees')">
+            <i class="fa-solid fa-id-card"></i> الموظفون والرواتب
+          </button>
+        </div>
+
+        <!-- 1) الحضور والانصراف وتقاريره -->
+        <div id="hrTab-attendance">
+          <form id="hrAttendanceForm" onsubmit="addAttendanceRecord(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:18px;">
+            <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+              <i class="fa-solid fa-fingerprint"></i> تسجيل حركة حضور وانصراف
+            </h3>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label>الموظف *</label>
+                <select id="hr_att_emp" class="field-select" required></select>
+              </div>
+              <div class="field-group">
+                <label>التاريخ *</label>
+                <input type="date" id="hr_att_date" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label>حالة اليوم *</label>
+                <select id="hr_att_status" class="field-select">
+                  <option value="حاضر">حاضر</option>
+                  <option value="متأخر">متأخر</option>
+                  <option value="غائب">غائب</option>
+                  <option value="مأمورية">مأمورية</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>وقت الحضور *</label>
+                <input type="time" id="hr_att_checkIn" class="field-input" value="08:00" required />
+              </div>
+              <div class="field-group">
+                <label>وقت الانصراف *</label>
+                <input type="time" id="hr_att_checkOut" class="field-input" value="16:00" required />
+              </div>
+              <div class="field-group">
+                <label>ملاحظات</label>
+                <input type="text" id="hr_att_notes" class="field-input" placeholder="مثال: دوام منتظم / استئذان" />
+              </div>
+            </div>
+            <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-plus"></i> حفظ سجل الحضور والانصراف</button>
+          </form>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <h3 style="color: var(--primary-blue); font-weight: 800; font-size: 1.05rem; margin:0;">
+              <i class="fa-solid fa-chart-bar"></i> تقرير الحضور والانصراف
+            </h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <input type="date" id="hrFilterDate" class="control-input" onchange="renderHrAll()" />
+              <select id="hrFilterEmp" class="control-select" onchange="renderHrAll()">
+                <option value="ALL">كل الموظفين</option>
+              </select>
+              <button type="button" class="btn-sm btn-light" onclick="resetHrAttendanceFilters()">عرض الكل</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>الموظف</th>
+                  <th>القسم</th>
+                  <th>الحضور</th>
+                  <th>الانصراف</th>
+                  <th>الساعات</th>
+                  <th>التأخير</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="hrAttendanceTableBody"></tbody>
+            </table>
           </div>
         </div>
 
-        <div id="tankerDriverStatusBox" class="free-banner" style="background: #f0f9ff; border-color: #bae6fd; color: var(--dark-navy);"></div>
+        <!-- 2) الإجازات -->
+        <div id="hrTab-leaves" style="display:none;">
+          <form id="hrLeaveForm" onsubmit="addLeaveRecord(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:18px;">
+            <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+              <i class="fa-solid fa-calendar-plus"></i> تسجيل طلب إجازة
+            </h3>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label>الموظف *</label>
+                <select id="hr_lv_emp" class="field-select" required></select>
+              </div>
+              <div class="field-group">
+                <label>نوع الإجازة *</label>
+                <select id="hr_lv_type" class="field-select">
+                  <option value="سنوية">سنوية</option>
+                  <option value="مرضية">مرضية</option>
+                  <option value="اضطرارية">اضطرارية</option>
+                  <option value="استثنائية">استثنائية</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>الحالة *</label>
+                <select id="hr_lv_status" class="field-select">
+                  <option value="بانتظار الاعتماد">بانتظار الاعتماد</option>
+                  <option value="معتمدة">معتمدة</option>
+                  <option value="مرفوضة">مرفوضة</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>من تاريخ *</label>
+                <input type="date" id="hr_lv_from" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label>إلى تاريخ *</label>
+                <input type="date" id="hr_lv_to" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label>السبب / ملاحظات</label>
+                <input type="text" id="hr_lv_reason" class="field-input" placeholder="سبب الإجازة أو ملاحظات" />
+              </div>
+            </div>
+            <button type="submit" class="btn-sm btn-green"><i class="fa-solid fa-plus"></i> إضافة الإجازة</button>
+          </form>
 
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الموظف</th>
+                  <th>النوع</th>
+                  <th>من تاريخ</th>
+                  <th>إلى تاريخ</th>
+                  <th>المدة</th>
+                  <th>الحالة</th>
+                  <th>إجراءات الاعتماد</th>
+                </tr>
+              </thead>
+              <tbody id="hrLeavesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3) الإنذارات والعقوبات -->
+        <div id="hrTab-disciplinary" style="display:none;">
+          <form id="hrDisciplinaryForm" onsubmit="addDisciplinaryRecord(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:18px;">
+            <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+              <i class="fa-solid fa-gavel"></i> إصدار إنذار أو عقوبة
+            </h3>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label>الموظف *</label>
+                <select id="hr_ds_emp" class="field-select" required></select>
+              </div>
+              <div class="field-group">
+                <label>التصنيف *</label>
+                <select id="hr_ds_category" class="field-select">
+                  <option value="إنذار">إنذار</option>
+                  <option value="عقوبة">عقوبة</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>الدرجة / الإجراء *</label>
+                <select id="hr_ds_level" class="field-select">
+                  <option value="إنذار شفوي">إنذار شفوي</option>
+                  <option value="إنذار كتابي أول">إنذار كتابي أول</option>
+                  <option value="إنذار كتابي ثاني">إنذار كتابي ثاني</option>
+                  <option value="خصم يوم راتب">خصم يوم راتب</option>
+                  <option value="خصم يومين راتب">خصم يومين راتب</option>
+                  <option value="لفت نظر رسمي">لفت نظر رسمي</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>تاريخ القرار *</label>
+                <input type="date" id="hr_ds_date" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label>الحالة *</label>
+                <select id="hr_ds_status" class="field-select">
+                  <option value="ساري">ساري</option>
+                  <option value="منفذ">منفذ</option>
+                  <option value="ملغى">ملغى</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>المخالفة / التفاصيل *</label>
+                <input type="text" id="hr_ds_reason" class="field-input" required placeholder="مثال: تأخر متكرر بدون عذر" />
+              </div>
+            </div>
+            <button type="submit" class="btn-sm btn-rose"><i class="fa-solid fa-plus"></i> تسجيل الإنذار / العقوبة</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>الموظف</th>
+                  <th>التصنيف</th>
+                  <th>الدرجة / العقوبة</th>
+                  <th>المخالفة</th>
+                  <th>الحالة</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="hrDisciplinaryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4) الموظفون والرواتب -->
+        <div id="hrTab-employees" style="display:none;">
+          <form id="hrEmployeeForm" onsubmit="addEmployeeRecord(event)" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:18px;">
+            <h3 style="color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; font-size: 1.05rem;">
+              <i class="fa-solid fa-user-plus"></i> إضافة موظف جديد
+            </h3>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label>اسم الموظف *</label>
+                <input type="text" id="hr_em_name" class="field-input" required placeholder="الاسم الكامل" />
+              </div>
+              <div class="field-group">
+                <label>المسمى الوظيفي *</label>
+                <input type="text" id="hr_em_role" class="field-input" required placeholder="مثال: منسق مشاريع" />
+              </div>
+              <div class="field-group">
+                <label>القسم / الوحدة *</label>
+                <input type="text" id="hr_em_dept" class="field-input" required placeholder="مثال: المشاريع / العمليات" />
+              </div>
+              <div class="field-group">
+                <label>الراتب الأساسي (ر.س) *</label>
+                <input type="number" id="hr_em_salary" class="field-input" min="0" value="6500" required />
+              </div>
+              <div class="field-group">
+                <label>تاريخ المباشرة *</label>
+                <input type="date" id="hr_em_hireDate" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label>حالة الموظف *</label>
+                <select id="hr_em_status" class="field-select">
+                  <option value="على رأس العمل">على رأس العمل</option>
+                  <option value="في إجازة">في إجازة</option>
+                  <option value="موقوف">موقوف</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-sm btn-teal"><i class="fa-solid fa-plus"></i> إضافة الموظف</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>المسمى الوظيفي</th>
+                  <th>القسم</th>
+                  <th>الراتب (ر.س)</th>
+                  <th>المباشرة</th>
+                  <th>الحالة</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="hrEmployeesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) نظام إدارة العهد والسلف المالية -->
+    <section id="view-custody" class="view-section">
+      <div class="card-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+          <div>
+            <h2 class="section-heading" style="margin-bottom:4px;"><i class="fa-solid fa-wallet"></i> نظام إدارة العهد والسلف المالية</h2>
+            <p class="section-sub" style="margin-bottom:0;">إعداد وإنشاء حسابات العهد المالية، متابعة الفواتير والمصروفات، وتصدير التقارير بصيغتي Excel وPDF.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="cust-tab-create" class="btn-sm btn-green" onclick="switchCustodySub('create')">+ إنشاء عهدة جديدة</button>
+            <button type="button" id="cust-tab-list" class="btn-sm btn-light" onclick="switchCustodySub('list')">📋 سجل العهد المالية</button>
+          </div>
+        </div>
+
+        <div id="custody-sub-create" style="max-width:760px;">
+          <form id="create-custody-form" onsubmit="handleCreateCustody(event)">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>رمز المرجع / العهدة *</label>
+                <input type="text" id="new-code" class="field-input" required placeholder="مثال: CUST-2026-01" />
+              </div>
+              <div class="field-group">
+                <label>نوع العهدة *</label>
+                <select id="new-type" class="field-select">
+                  <option value="عهدة مشتريات">عهدة مشتريات</option>
+                  <option value="عهدة تشغيل وصيانة">عهدة تشغيل وصيانة</option>
+                  <option value="عهدة مصاريف سفر">عهدة مصاريف سفر</option>
+                  <option value="عهدة مكتبية وإدارية">عهدة مكتبية وإدارية</option>
+                  <option value="عهدة طوارئ">عهدة طوارئ</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label>اسم المسؤول عن العهدة (المستلم) *</label>
+                <input type="text" id="new-custodian" class="field-input" required placeholder="اسم الشخص المسؤول" />
+              </div>
+              <div class="field-group">
+                <label>المبلغ الأولي (مدين / إيداع) *</label>
+                <input type="number" step="0.01" id="new-amount" class="field-input" required placeholder="0.00" />
+              </div>
+            </div>
+            <button type="submit" id="btn-save-custody" class="btn-sm btn-green" style="padding:11px 20px; font-size:0.92rem;">
+              <i class="fa-solid fa-cloud-arrow-up"></i> حفظ العهدة المالية
+            </button>
+          </form>
+        </div>
+
+        <div id="custody-sub-list" style="display:none;">
+          <div id="custody-cards-grid" class="custody-grid-cards"></div>
+        </div>
+
+        <div id="custody-sub-details" style="display:none;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; background:#f8fafc; padding:12px 16px; border-radius:12px; border:1px solid #e2e8f0;">
+            <button type="button" class="btn-sm btn-light" onclick="switchCustodySub('list')">→ العودة لسجل العهد</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm btn-green" onclick="exportCustodyExcel()"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+              <button type="button" class="btn-sm btn-rose" onclick="exportCustodyPDF()"><i class="fa-solid fa-file-pdf"></i> تصدير PDF</button>
+            </div>
+          </div>
+
+          <div id="custody-pdf-content" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; margin-bottom:18px;">
+            <div class="kpi-grid-4" style="grid-template-columns: repeat(5, 1fr);">
+              <div class="kpi-card" style="--accent: var(--primary-blue);">
+                <div class="kpi-label">رمز العهدة</div>
+                <div class="kpi-value" id="dash-code" style="font-size:1.15rem;">-</div>
+                <div class="kpi-sub" id="dash-type">-</div>
+              </div>
+              <div class="kpi-card" style="--accent: var(--primary-teal);">
+                <div class="kpi-label">المسؤول عن العهدة</div>
+                <div class="kpi-value" id="dash-custodian" style="font-size:1.1rem;">-</div>
+                <div class="kpi-sub">حساب عهدة معتمد</div>
+              </div>
+              <div class="kpi-card" style="--accent: var(--emerald);">
+                <div class="kpi-label">إجمالي المقبوضات (مدين)</div>
+                <div class="kpi-value" id="dash-received" style="font-size:1.2rem; color:#047857;">0.00 ر.س</div>
+                <div class="kpi-sub">الإيداعات والسلف</div>
+              </div>
+              <div class="kpi-card" style="--accent: var(--rose);">
+                <div class="kpi-label">إجمالي المصروفات (دائن)</div>
+                <div class="kpi-value" id="dash-spent" style="font-size:1.2rem; color:#be123c;">0.00 ر.س</div>
+                <div class="kpi-sub">الفواتير المعتمدة</div>
+              </div>
+              <div class="kpi-card" style="--accent: var(--sky-blue);">
+                <div class="kpi-label">الرصيد المتبقي</div>
+                <div class="kpi-value" id="dash-remaining" style="font-size:1.2rem; color:#1d4ed8;">0.00 ر.س</div>
+                <div class="kpi-sub">صافي العهدة</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>التاريخ</th>
+                    <th>البيان / الوصف</th>
+                    <th>المرفق</th>
+                    <th>المقبوضات (مدين)</th>
+                    <th>المصروفات (دائن)</th>
+                    <th>الرصيد</th>
+                    <th class="no-print">الإجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="custody-table-body"></tbody>
+                <tfoot>
+                  <tr style="background:#f1f5f9; font-weight:800;">
+                    <td colspan="4" style="text-align:left;">الإجمالي:</td>
+                    <td id="total-received-cell" style="color:#047857;">0.00 ر.س</td>
+                    <td id="total-spent-cell" style="color:#be123c;">0.00 ر.س</td>
+                    <td id="total-balance-cell" style="color:#1d4ed8;">0.00 ر.س</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div id="pdf-images-section" style="margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0;">
+              <h4 style="font-size:0.92rem; font-weight:800; color:var(--primary-blue); margin-bottom:10px;">الفواتير والمرفقات:</h4>
+              <div id="pdf-images-container" class="form-grid-2"></div>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:18px;">
+            <h4 style="color:var(--primary-blue); font-weight:800; margin-bottom:12px;">إضافة فاتورة / مصروف جديد</h4>
+            <form id="expense-form" onsubmit="handleAddExpense(event)">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label>تفاصيل الفاتورة / البيان *</label>
+                  <input type="text" id="exp-desc" class="field-input" required placeholder="أدخل تفاصيل الشراء أو المصروف..." />
+                </div>
+                <div class="field-group">
+                  <label>المبلغ المصروف (دائن) *</label>
+                  <input type="number" step="0.01" id="exp-amount" class="field-input" required placeholder="0.00" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group" style="margin-bottom:0;">
+                  <label>إرفاق الفاتورة (صورة)</label>
+                  <input type="file" id="exp-file" class="field-input" accept="image/*" />
+                </div>
+                <div class="field-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
+                  <button type="submit" id="btn-add-expense" class="btn-sm btn-rose" style="padding:11px 20px; width:100%; justify-content:center;">
+                    تسجيل المصروف
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) الحوكمة - نظام إدارة الشواهد والمستندات -->
+    <section id="view-governance" class="view-section">
+      <div class="card-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px;">
+          <div>
+            <h2 class="section-heading" style="margin-bottom:4px;"><i class="fa-solid fa-shield-halved"></i> معيار الامتثال والالتزام — إدارة الشواهد والمستندات</h2>
+            <p class="section-sub" style="margin-bottom:0;">إدارة الشواهد (10 مجالات)، إرفاق المستندات، المعاينة الفورية، وتصدير تقرير الشواهد بصيغة CSV/Excel.</p>
+          </div>
+          <button type="button" class="btn-excel-hero" onclick="exportGovernanceCSV()">
+            <i class="fa-solid fa-file-csv"></i> تنزيل تقرير الشواهد (CSV)
+          </button>
+        </div>
+
+        <div class="subtabs-row" id="gov-domain-pills"></div>
+        <div id="gov-domains-container"></div>
+      </div>
+    </section>
+
+    <!-- 5) إنجاز الخطة، عدادات الأثر وخطط الجمعية -->
+    <section id="view-plans-impact" class="view-section">
+      <div class="card-box">
+        <h2 class="section-heading"><i class="fa-solid fa-gauge-high"></i> إنجاز الخطة وعدادات الأثر</h2>
+        <p class="section-sub">متابعة نسب إنجاز الخطة السنوية وعدادات الأثر المائي للفروع (الزلفي، مكة، المدينة، الرياض، الرفيعة).</p>
+
+        <div class="kpi-grid-4" id="impactKpiGrid"></div>
+
+        <div class="form-grid-2">
+          <div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span>سقيا المساجد والجوامع</span><span>92%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span>سقيا الأسر والبر والرحلات</span><span>79%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:79%"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span>التحول الرقمي والحوكمة</span><span>88%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" style="min-width: 100%;">
+              <thead>
+                <tr><th>الفرع / المقر</th><th>الطلبات المنفذة</th><th>الأثر</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>المقر الرئيسي — الزلفي</td><td>310</td><td><span class="badge badge-done">مرتفع</span></td></tr>
+                <tr><td>فرع مكة المكرمة</td><td>245</td><td><span class="badge badge-done">مرتفع</span></td></tr>
+                <tr><td>فرع المدينة المنورة</td><td>190</td><td><span class="badge badge-confirmed">مستمر</span></td></tr>
+                <tr><td>فرع الرياض والرفيعة</td><td>215</td><td><span class="badge badge-confirmed">مستمر</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="section-heading"><i class="fa-solid fa-clipboard-list"></i> خطط الجمعية الاستراتيجية والتشغيلية</h3>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr>
-                <th>رقم الطلب</th>
-                <th>التاريخ والفترة</th>
-                <th>العميل والجوال</th>
-                <th>الحي / الموقع</th>
-                <th>الحالة</th>
-                <th>إجراءات المندوب</th>
-              </tr>
+              <tr><th>اسم الخطة</th><th>النطاق</th><th>الفترة</th><th>نسبة الإنجاز</th><th>الحالة</th></tr>
             </thead>
-            <tbody id="tankerDriverTableBody"></tbody>
+            <tbody id="plansDisplayTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 6) صفحة المندوب — 2) العبوات -->
-    <section id="view-bottle-driver" class="view-section">
+    <!-- 6) التحديثات الميدانية، الكراسات وملفات المشاريع -->
+    <section id="view-field-projects" class="view-section">
       <div class="card-box">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+        <h2 class="section-heading"><i class="fa-solid fa-satellite-dish"></i> التحديثات الميدانية</h2>
+        <div class="form-grid-2">
           <div>
-            <h2 style="color: var(--primary-blue); font-weight: 800;">
-              <i class="fa-solid fa-boxes-stacked"></i> صفحة مندوب العبوات
-            </h2>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">
-              يتم تفعيل تتبع موقع المندوب تلقائياً فور الدخول — عبوات موحدة 200 مل (20 أو 30 ربطة بدون تأكيد، أو تبرع 5 ر.س للشدة).
-            </p>
+            <div class="doc-item">
+              <div class="doc-top"><strong>تعبئة وصيانة برادات المساجد — الزلفي</strong><span class="badge badge-done">مكتمل</span></div>
+              <p style="font-size:0.86rem; color:var(--text-muted);">فحص فلاتر المياه وتعبئة الخزانات لـ 18 مسجداً مع توثيق الصور الميدانية.</p>
+            </div>
+            <div class="doc-item">
+              <div class="doc-top"><strong>توزيع عبوات السقيا للفرق والزوار — المدينة</strong><span class="badge badge-confirmed">جاري التنفيذ</span></div>
+              <p style="font-size:0.86rem; color:var(--text-muted);">إرسال شحنة 1,500 كرتون إلى نقاط التوزيع المعتمدة.</p>
+            </div>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-sm btn-cyan" onclick="refreshDriverGps(true)"><i class="fa-solid fa-rotate"></i> تحديث الموقع</button>
-            <button type="button" class="btn-sm btn-amber" onclick="shareDriverLocationWhatsapp()"><i class="fa-brands fa-whatsapp"></i> إرسال الموقع (0550444778)</button>
+          <div class="kpi-grid-4" style="grid-template-columns: repeat(2, 1fr); margin-bottom:0;">
+            <div class="kpi-card" style="--accent: var(--primary-teal);">
+              <div class="kpi-label">رحلات التوزيع اليوم</div>
+              <div class="kpi-value">27</div>
+              <div class="kpi-sub">صهاريج وعبوات</div>
+            </div>
+            <div class="kpi-card" style="--accent: var(--primary-blue);">
+              <div class="kpi-label">نقاط التغطية النشطة</div>
+              <div class="kpi-value">42</div>
+              <div class="kpi-sub">نقطة سقيا وتوزيع</div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div id="bottleDriverStatusBox" class="free-banner" style="background: #ecfdf5; border-color: #6ee7b7; color: #065f46;"></div>
-
+      <div class="card-box">
+        <h3 class="section-heading"><i class="fa-solid fa-book-open"></i> الكراسات</h3>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr>
-                <th>رقم الطلب</th>
-                <th>التاريخ</th>
-                <th>العميل والجوال</th>
-                <th>المقاس والكمية</th>
-                <th>الحي / الموقع</th>
-                <th>الحالة</th>
-                <th>إجراءات المندوب</th>
-              </tr>
+              <tr><th>عنوان الكراسة</th><th>التصنيف</th><th>الإصدار</th><th>الحالة</th></tr>
             </thead>
-            <tbody id="bottleDriverTableBody"></tbody>
+            <tbody id="bookletsDisplayTableBody"></tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="section-heading"><i class="fa-solid fa-folder-tree"></i> ملفات المشاريع</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>اسم المشروع</th><th>المدير / المسؤول</th><th>الميزانية التقديرية</th><th>الإنجاز</th><th>الحالة</th></tr>
+            </thead>
+            <tbody id="projectsDisplayTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) جهات المنح والداعمون، تقرير الداعمين، الإدارة المكتبية وتقييمات المستفيدين -->
+    <section id="view-donors-office" class="view-section">
+      <div class="card-box">
+        <h2 class="section-heading"><i class="fa-solid fa-handshake-angle"></i> جهات المنح والداعمون</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>الجهة المانحة / الداعم</th><th>النوع</th><th>مجال الدعم</th><th>حالة الشراكة</th></tr>
+            </thead>
+            <tbody id="donorsDisplayTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="section-heading"><i class="fa-solid fa-file-contract"></i> تقرير الداعمين</h3>
+        <div class="form-grid-2">
+          <div>
+            <p class="section-sub">ملخص الأثر المباشر للداعمين والجهات المانحة في تغذية مشاريع السقيا وتوثيق نسب الإنجاز والصرف.</p>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span>تغطية المشاريع المعتمدة بالدعم</span><span>89%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:89%"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span>إصدار تقارير الأثر للداعمين</span><span>95%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" style="min-width: 100%;">
+              <thead>
+                <tr><th>اسم التقرير</th><th>الفترة</th><th>الحالة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>تقرير أثر الداعمين — الربع الثالث</td><td>Q3 2026</td><td><span class="badge badge-done">منشور</span></td></tr>
+                <tr><td>تقرير صرف المنح والمشاريع</td><td>النصف الأول 2026</td><td><span class="badge badge-done">معتمد</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="section-heading"><i class="fa-solid fa-stamp"></i> الإدارة المكتبية (الخطابات، ملفات PDF، التوقيع الإلكتروني، العقود)</h3>
+        <div class="form-grid-2">
+          <div id="officeLettersList"></div>
+          <div>
+            <div class="doc-item">
+              <div class="doc-top"><strong>عقد توريد مياه وصيانة خزانات</strong><span class="badge badge-done">موقع إلكترونياً</span></div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">رقم العقد: CNT-2026-019 • المدة: 12 شهراً</div>
+            </div>
+            <div class="sig-box">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">نموذج التوقيع الإلكتروني المعتمد:</div>
+              <div class="sig-line">معتمد إلكترونياً — جمعية غدق لسقيا الماء</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">ختم الاعتماد الرقمي • ترخيص 5525</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="section-heading"><i class="fa-solid fa-star"></i> تقييمات المستفيدين</h3>
+        <div class="kpi-grid-4">
+          <div class="kpi-card" style="--accent: #f59e0b;">
+            <div class="kpi-label">متوسط رضا المستفيدين</div>
+            <div class="kpi-value">4.9 / 5</div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="kpi-card" style="--accent: var(--primary-blue);">
+            <div class="kpi-label">إجمالي التقييمات</div>
+            <div class="kpi-value">1,420</div>
+            <div class="kpi-sub">استبيانات وتقييمات مباشرة</div>
+          </div>
+          <div class="kpi-card" style="--accent: var(--primary-teal);">
+            <div class="kpi-label">سرعة الاستجابة للطلبات</div>
+            <div class="kpi-value">96%</div>
+            <div class="kpi-sub">ضمن الوقت المستهدف</div>
+          </div>
+          <div class="kpi-card" style="--accent: var(--emerald);">
+            <div class="kpi-label">جودة المياه والخدمة</div>
+            <div class="kpi-value">98%</div>
+            <div class="kpi-sub">تقييم إيجابي</div>
+          </div>
+        </div>
+
+        <div class="doc-item">
+          <div class="doc-top"><strong>مستفيد — الزلفي</strong><span class="stars">★★★★★</span></div>
+          <p style="font-size:0.88rem; color:var(--text-muted);">سرعة في الاستجابة وتنظيم ممتاز في توصيل السقيا للمسجد والحي.</p>
+        </div>
+        <div class="doc-item" style="margin-bottom:0;">
+          <div class="doc-top"><strong>مشرف نقطة سقيا — مكة المكرمة</strong><span class="stars">★★★★★</span></div>
+          <p style="font-size:0.88rem; color:var(--text-muted);">انتظام التوريد وجودة العبوات وتعاون واضح من فريق الجمعية.</p>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- نافذة معاينة الفواتير / المرفقات -->
+  <div id="image-modal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800; color:var(--primary-blue); font-size:1rem;">صورة الفاتورة المرفقة</h3>
+        <button type="button" onclick="closeDocModal()" class="btn-sm btn-light">إغلاق ×</button>
+      </div>
+      <img id="modal-img" src="" alt="المرفق" style="width:100%; max-height:380px; object-fit:contain; border-radius:10px; border:1px solid #e2e8f0;" />
+    </div>
+  </div>
+
   <div id="toastMsg" class="toast-msg"></div>
 
   <script>
-    const STORAGE_KEY = 'ghadaq_digital_system_v3';
+    const STORAGE_KEY = 'ghadaq_digital_system_full_v6';
     const CONTACT_WHATSAPP = '0550444778';
     const TANKER_CAPACITY_TONS = 24000;
     const TANKER_PRICE_SAR = 100;
@@ -1352,6 +2624,42 @@
       'الفترة 2 (10:30 - 13:30)',
       'الفترة 3 (14:00 - 17:00)',
       'الفترة 4 (17:30 - 20:30)'
+    ];
+
+    const domainsData = [
+      { id: "m1", title: "1. اللائحة الأساسية للجمعية", items: ["اللائحة الأساسية", "إجراءات تعديل اللائحة الأساسية (اجتماع الجمعية العمومية بالموافقة على التعديل + خطاب الرفع للمركز)"] },
+      { id: "m2", title: "2. الجمعية العمومية", items: ["سجل أعضاء الجمعية العمومية محدث (مع ضرورة وجود زيادة في الأعضاء خلال سنة 2025م)", "سجل اجتماعات الجمعية العمومية محدث", "محضر اجتماع الجمعية العمومية العادية 2026م (القوائم المالية 2025، التقرير السنوي 2025، الموازنة التقديرية 2026، الخطة التشغيلية 2026)", "إثبات رفع محضر الجمعية العمومية للمركز الوطني", "محضر اجتماع الجمعية العمومية غير العادية 2025م إن وجد (مع نسخة الدعوات وخطاب الرفع للمركز)", "القوائم المالية لسنة 2026م المعتمدة من الجمعية العمومية", "التقرير السنوي للبرامج والأنشطة لسنة 2025م المعتمد من الجمعية العمومية", "الموازنة التقديرية لسنة 2026م المعتمدة من الجمعية العمومية", "الخطة التشغيلية لسنة 2026م المعتمدة من الجمعية العمومية", "إبراء الذمة في حال وجود تغيير في مجلس الإدارة"] },
+      { id: "m3", title: "3. مجلس الإدارة", items: ["تقرير البرنامج التعريفي لمجلس الإدارة لعام 2025 أو 2026", "ملف المسؤول التنفيذي (قرار التعيين وإبلاغ المركز)", "ملف المدير المالي (قرار التعيين والمهام المكلف بها)", "سياسة تعارض المصالح ومحضر اعتماد السياسة من المجلس", "سياسة الإبلاغ عن المخالفات ومحضر اعتماد السياسة من المجلس", "سياسة تنظيم العلاقة مع المستفيدين ومحضر اعتماد السياسة من المجلس", "مصفوفة صلاحيات المجلس والصلاحيات الممنوحة من قبل المجلس", "سياسة المكافآت والامتيازات ومحضر اعتماد السياسة من الجمعية العمومية", "سياسة خصوصية البيانات ومحضر اعتماد السياسة من المجلس", "سياسة الاحتفاظ بالوثائق وإتلافها ومحضر اعتماد السياسة من المجلس", "سياسة جمع التبرعات ومحضر اعتماد السياسة من المجلس", "آلية إدارة المتطوعين المحدثة ومحضر اعتماد السياسة من المجلس", "لائحة الموارد البشرية المحدثة ومحضر اعتماد السياسة من المجلس", "إجراءات انتهاء دورة المجلس (دعوة الترشح، خطاب الإقفال، عرض الأسماء، الرفع للمركز)", "قرار تعيين المراجع الداخلي", "نظام الرقابة الداخلي ومحضر الاعتماد من المجلس", "تقرير متابعة تنفيذ قرارات الجمعية العمومية", "نماذج الإفصاح عن تعارض المصالح أعضاء المجلس والموظفين", "تقارير متابعة تنفيذ قرارات مجلس الإدارة", "محاضر اجتماعات مجلس الإدارة 2025م (لا تقل عن 4 اجتماعات)", "بيان محدث بمناصب أعضاء المجلس ووظائفهم خارج الجمعية والموافقات اللازمة"] },
+      { id: "m4", title: "4. الفروع والمكاتب", items: ["بيان بالمكاتب والفروع للجمعية (إن وجدت)", "موافقة المركز على إنشاء الفروع والمكاتب (إن وجدت)"] },
+      { id: "m5", title: "5. التقارير", items: ["عقد مراجع الحسابات الخارجي مع ترخيص المكتب", "القوائم المالية لعام 2025م المعتمدة من الجمعية العمومية مع خطاب الرفع للمركز", "التقرير السنوي للبرامج والأنشطة لعام 2025م المعتمد من الجمعية العمومية"] },
+      { id: "m6", title: "6. الأنظمة السرية والالتزام", items: ["تقييم المخاطر التأصلية والكاملة مع محضر مجلس الإدارة الذي نوقشت فيه", "دليل الإجراءات في حال وجود شبهة غسل أموال أو تمويل إرهاب", "تقرير البرنامج التوعوي عن غسل الأموال وتمويل إرهاب"] },
+      { id: "m7", title: "7. الأنشطة والفعاليات", items: ["شهادة تسجيل الجمعية", "التقرير السنوي عن البرامج والأنشطة", "موافقة الجهة المشرفة فنياً على تنفيذ البرامج والأنشطة", "قائمة البرامج وموافقة المركز لإقامتها خارج النطاق الإداري (إن وجدت)", "قائمة وموافقة المركز للأنشطة والخدمات المقدمة خارج المملكة (إن وجدت)"] },
+      { id: "m8", title: "8. الإيرادات والمصروفات والتملك", items: ["ترخيص جمع التبرعات وحسابات وتقارير التبرعات", "قائمة العقارات والاستثمارات وموافقة الجمعية العمومية على التملك (إن وجدت)"] },
+      { id: "m9", title: "9. الوثائق والسجلات", items: ["سجل المستفيدين وصورة من كيفية حفظه", "نسخة من بطاقات العضوية لأعضاء الجمعية العمومية وتقرير استلامهم"] },
+      { id: "m10", title: "10. تكوين اللجان", items: ["قائمة باللجان المكونة وقرارات التكوين واختصاصاتها ومحاضر اجتماعاتها", "قرار تشكيل لجنة المراجعة الداخلية", "قرار تشكيل لجنة الترشيحات والمكافآت"] }
+    ];
+
+    const govFileRecords = {};
+
+    const SUPABASE_URL = 'https://mrieddqxzmzlpodrnzyl.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1yaWVkZHF4em16bHBvZHJuenlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyODg0NTcsImV4cCI6MjEwNDg2NDQ1N30._PNBpDBjNOC2IUN9aZKhUobh-F9eWhHz0ZFg1WVSWGA';
+    const _supabase = (window.supabase && window.supabase.createClient)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let activeCustodyCode = null;
+    let activeItemsData = [];
+    let localCustodiesFallback = [
+      {
+        code: 'CUST-2026-01',
+        type: 'عهدة تشغيل وصيانة',
+        custodian: 'إدارة المشاريع والعمليات',
+        amount: 5000,
+        items: [
+          { id: 1, date: getTodayISO(), description: 'رصيد أول المدة (إدارة المشاريع والعمليات)', deposit: 5000, expense: 0, doc_url: null },
+          { id: 2, date: getTodayISO(), description: 'صيانة فلاتر وبرادات سقيا المساجد', deposit: 0, expense: 850, doc_url: null }
+        ]
+      }
     ];
 
     let state = {
@@ -1366,6 +2674,56 @@
         place: 'محافظة الزلفي — طريق الملك عبدالعزيز',
         updatedAt: new Date().toLocaleTimeString('ar-SA'),
         active: true
+      },
+      impact: {
+        annualRate: 84,
+        waterLiters: 4850000,
+        beneficiaries: 68400,
+        locationsLabel: '5 مواقع'
+      },
+      plans: [
+        { id: 1, title: 'الخطة الاستراتيجية لتوسيع نطاق السقيا', scope: 'جميع الفروع', period: '2025 – 2027', progress: 76, status: 'قيد التنفيذ' },
+        { id: 2, title: 'خطة سقيا المواسم والزوار', scope: 'مكة والمدينة والبر', period: 'موسمي', progress: 90, status: 'متقدم' },
+        { id: 3, title: 'خطة الاستدامة المالية وتنمية الموارد', scope: 'الإدارة والمشاريع', period: 'سنوي 2026', progress: 81, status: 'قيد التنفيذ' }
+      ],
+      projects: [
+        { id: 1, name: 'مشروع سقيا المساجد الذكية', manager: 'إدارة المشاريع', budget: '450,000 ر.س', progress: 85, status: 'قائم' },
+        { id: 2, name: 'مشروع محطات تحلية وتعبئة متنقلة', manager: 'العمليات والفروع', budget: '720,000 ر.س', progress: 68, status: 'قائم' },
+        { id: 3, name: 'مشروع سقيا الطرق والرحلات', manager: 'الفرق الميدانية', budget: '310,000 ر.س', progress: 100, status: 'مكتمل' }
+      ],
+      booklets: [
+        { id: 1, title: 'كراسة مشاريع سقيا غدق 2026', category: 'تعريفية / استثمارية', version: 'v3.2', status: 'معتمدة' },
+        { id: 2, title: 'كراسة سقيا الحرمين والزوار', category: 'موسمية', version: 'v2.0', status: 'معتمدة' },
+        { id: 3, title: 'كراسة الرعاية والمنح المؤسسية', category: 'شراكات', version: 'v1.5', status: 'محدثة' }
+      ],
+      donors: [
+        { id: 1, name: 'مؤسسة مانحة للتنمية المستدامة', type: 'جهة مانحة', scope: 'منحة مشاريع سقيا', status: 'نشطة' },
+        { id: 2, name: 'شركة وطنية للخدمات اللوجستية', type: 'داعم عيني', scope: 'نقل وتوزيع المياه', status: 'نشطة' },
+        { id: 3, name: 'مجموعة من الداعمين الأفراد', type: 'دعم دوري', scope: 'سقيا الأسر والمساجد', status: 'مستمرة' }
+      ],
+      letters: [
+        { id: 1, number: '44/112', date: '2026-12-06', to: 'الجهات والمنسقون', subject: 'خطاب إفادة وتنسيق فرعي', body: 'إفادة بتنسيق أعمال السقيا للفروع المعتمدة.', signer: 'الإدارة التنفيذية — جمعية غدق لسقيا الماء', badge: 'PDF جاهز' },
+        { id: 2, number: '44/118', date: '2026-12-04', to: 'الجهات المانحة والداعمة', subject: 'خطاب طلب دعم مشروع سقيا', body: 'طلب دعم واستدامة مشاريع السقيا للجمعية.', signer: 'الإدارة التنفيذية — جمعية غدق لسقيا الماء', badge: 'PDF مراجعة' }
+      ],
+      nextLetterSeq: 125,
+      hr: {
+        employees: [
+          { id: 1, name: 'سعود سعد العمار', role: 'المشاريع والعمليات والتقنية', dept: 'المشاريع', salary: 8500, hireDate: '2024-01-15', status: 'على رأس العمل' },
+          { id: 2, name: 'فهد عبدالله السالم', role: 'مشرف توزيع الصهاريج', dept: 'العمليات الميدانية', salary: 6200, hireDate: '2024-06-01', status: 'على رأس العمل' },
+          { id: 3, name: 'نورة محمد الدوسري', role: 'محاسبة ومالية', dept: 'الشؤون المالية', salary: 7000, hireDate: '2025-02-10', status: 'على رأس العمل' }
+        ],
+        attendance: [
+          { id: 1, date: getTodayISO(), empName: 'سعود سعد العمار', dept: 'المشاريع', checkIn: '07:55', checkOut: '16:05', hours: 8.2, lateMins: 0, status: 'حاضر', notes: 'انضباط كامل' },
+          { id: 2, date: getTodayISO(), empName: 'فهد عبدالله السالم', dept: 'العمليات الميدانية', checkIn: '08:18', checkOut: '16:00', hours: 7.7, lateMins: 18, status: 'متأخر', notes: 'تأخر 18 دقيقة' },
+          { id: 3, date: getTodayISO(), empName: 'نورة محمد الدوسري', dept: 'الشؤون المالية', checkIn: '08:00', checkOut: '16:00', hours: 8.0, lateMins: 0, status: 'حاضر', notes: '-' }
+        ],
+        leaves: [
+          { id: 1, empName: 'نورة محمد الدوسري', type: 'سنوية', fromDate: '2026-12-15', toDate: '2026-12-19', days: 5, status: 'معتمدة', reason: 'إجازة سنوية مجدولة' },
+          { id: 2, empName: 'فهد عبدالله السالم', type: 'اضطرارية', fromDate: '2026-12-10', toDate: '2026-12-10', days: 1, status: 'بانتظار الاعتماد', reason: 'مراجعة عائلية' }
+        ],
+        disciplinary: [
+          { id: 1, date: '2026-11-22', empName: 'فهد عبدالله السالم', category: 'إنذار', level: 'إنذار كتابي أول', reason: 'تأخر متكرر عن موعد التحرك الصباحي', status: 'ساري' }
+        ]
       }
     };
 
@@ -1456,7 +2814,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, localCustodiesFallback }));
       } catch (_) {}
     }
 
@@ -1465,11 +2823,24 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            driverGps: { ...state.driverGps, ...(parsed.driverGps || {}) }
-          };
+          if (parsed.state) {
+            state = {
+              ...state,
+              ...parsed.state,
+              driverGps: { ...state.driverGps, ...(parsed.state.driverGps || {}) },
+              impact: { ...state.impact, ...(parsed.state.impact || {}) },
+              hr: { ...state.hr, ...(parsed.state.hr || {}) }
+            };
+            if (Array.isArray(parsed.state.plans)) state.plans = parsed.state.plans;
+            if (Array.isArray(parsed.state.projects)) state.projects = parsed.state.projects;
+            if (Array.isArray(parsed.state.booklets)) state.booklets = parsed.state.booklets;
+            if (Array.isArray(parsed.state.donors)) state.donors = parsed.state.donors;
+            if (Array.isArray(parsed.state.letters)) state.letters = parsed.state.letters;
+            if (typeof parsed.state.nextLetterSeq === 'number') state.nextLetterSeq = parsed.state.nextLetterSeq;
+          }
+          if (Array.isArray(parsed.localCustodiesFallback) && parsed.localCustodiesFallback.length) {
+            localCustodiesFallback = parsed.localCustodiesFallback;
+          }
         }
       } catch (_) {}
 
@@ -1480,10 +2851,58 @@
         document.getElementById('t_date').value = state.selectedDate || getTodayISO();
         document.getElementById('reportServiceFilter').value = state.serviceFilter || 'ALL';
       }
+
+      document.getElementById('hr_att_date').value = getTodayISO();
+      document.getElementById('hrFilterDate').value = getTodayISO();
+      document.getElementById('hr_lv_from').value = getTodayISO();
+      document.getElementById('hr_lv_to').value = addDaysISO(getTodayISO(), 2);
+      document.getElementById('hr_ds_date').value = getTodayISO();
+      document.getElementById('hr_em_hireDate').value = getTodayISO();
+
+      initLetterFormDefaults();
       toggleBottleDonationMode();
     }
 
-    function switchView(viewName, adminSubTab) {
+    function switchOrderDivision(divName) {
+      const isTanker = divName === 'tanker';
+      document.getElementById('orderDiv-tanker').style.display = isTanker ? 'block' : 'none';
+      document.getElementById('orderDiv-bottle').style.display = isTanker ? 'none' : 'block';
+      document.getElementById('ordersDivBtn-tanker').classList.toggle('active', isTanker);
+      document.getElementById('ordersDivBtn-bottle').classList.toggle('active', !isTanker);
+      if (isTanker) renderTankerSlots();
+    }
+
+    function switchDriverDivision(divName) {
+      const isTanker = divName === 'tanker';
+      document.getElementById('driverDiv-tanker').style.display = isTanker ? 'block' : 'none';
+      document.getElementById('driverDiv-bottle').style.display = isTanker ? 'none' : 'block';
+      document.getElementById('driversDivBtn-tanker').classList.toggle('active', isTanker);
+      document.getElementById('driversDivBtn-bottle').classList.toggle('active', !isTanker);
+      startDriverAutoTracking();
+    }
+
+    function switchMgmtTab(tabName) {
+      document.querySelectorAll('[data-mgmt]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mgmt === tabName);
+      });
+      ['plans', 'projects', 'booklets', 'donors', 'letter'].forEach(key => {
+        const el = document.getElementById(`mgmtTab-${key}`);
+        if (el) el.style.display = key === tabName ? 'block' : 'none';
+      });
+      if (tabName === 'letter') updateLetterPreview();
+    }
+
+    function switchHrTab(tabName) {
+      document.querySelectorAll('[data-hr]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hr === tabName);
+      });
+      ['attendance', 'leaves', 'disciplinary', 'employees'].forEach(key => {
+        const el = document.getElementById(`hrTab-${key}`);
+        if (el) el.style.display = key === tabName ? 'block' : 'none';
+      });
+    }
+
+    function switchView(viewName, subParam) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.add('active');
@@ -1492,29 +2911,1175 @@
         pill.classList.toggle('active', pill.dataset.view === viewName);
       });
 
-      if (viewName === 'tanker-req') {
-        renderTankerSlots();
-      }
-
-      if (viewName === 'tanker-driver' || viewName === 'bottle-driver') {
-        startDriverAutoTracking();
-      }
-
-      if (viewName === 'admin' && adminSubTab) {
-        switchAdminSub(adminSubTab);
-      }
+      if (viewName === 'orders') switchOrderDivision(subParam === 'bottle' ? 'bottle' : 'tanker');
+      if (viewName === 'drivers') switchDriverDivision(subParam === 'bottle' ? 'bottle' : 'tanker');
+      if (viewName === 'admin' && subParam) switchAdminSub(subParam);
+      if (viewName === 'custody') loadCustodyList();
 
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchAdminSub(subName) {
-      document.querySelectorAll('.subtab-btn').forEach(btn => {
+      document.querySelectorAll('.subtab-btn[data-sub]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.sub === subName);
       });
       document.getElementById('adminSub-orders').style.display = subName === 'orders' ? 'block' : 'none';
       document.getElementById('adminSub-slots').style.display = subName === 'slots' ? 'block' : 'none';
       document.getElementById('adminSub-contact').style.display = subName === 'contact' ? 'block' : 'none';
+    }
+
+    // --- دوال الموارد البشرية ---
+    function computeWorkHoursAndLate(checkInStr, checkOutStr, status) {
+      if (status === 'غائب') return { hours: 0, lateMins: 0 };
+      const [inH, inM] = (checkInStr || '08:00').split(':').map(Number);
+      const [outH, outM] = (checkOutStr || '16:00').split(':').map(Number);
+      const startTotal = (inH || 8) * 60 + (inM || 0);
+      const endTotal = (outH || 16) * 60 + (outM || 0);
+      const diffMins = Math.max(0, endTotal - startTotal);
+      const hours = Number((diffMins / 60).toFixed(1));
+      const shiftStart = 8 * 60;
+      const lateMins = Math.max(0, startTotal - shiftStart);
+      return { hours, lateMins };
+    }
+
+    function addAttendanceRecord(e) {
+      e.preventDefault();
+      const empName = document.getElementById('hr_att_emp').value;
+      const emp = state.hr.employees.find(x => x.name === empName);
+      const date = document.getElementById('hr_att_date').value || getTodayISO();
+      const status = document.getElementById('hr_att_status').value;
+      const checkIn = document.getElementById('hr_att_checkIn').value || '08:00';
+      const checkOut = document.getElementById('hr_att_checkOut').value || '16:00';
+      const notes = document.getElementById('hr_att_notes').value.trim() || '-';
+      const calc = computeWorkHoursAndLate(checkIn, checkOut, status);
+
+      state.hr.attendance.unshift({
+        id: Date.now(),
+        date,
+        empName,
+        dept: emp ? emp.dept : 'الإدارة',
+        checkIn: status === 'غائب' ? '-' : checkIn,
+        checkOut: status === 'غائب' ? '-' : checkOut,
+        hours: calc.hours,
+        lateMins: calc.lateMins,
+        status,
+        notes
+      });
+
+      document.getElementById('hr_att_notes').value = '';
+      saveState();
+      renderAll();
+      showToast('تم حفظ سجل الحضور والانصراف');
+    }
+
+    function deleteAttendanceRecord(id) {
+      state.hr.attendance = state.hr.attendance.filter(a => a.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف سجل الحضور');
+    }
+
+    function resetHrAttendanceFilters() {
+      document.getElementById('hrFilterDate').value = '';
+      document.getElementById('hrFilterEmp').value = 'ALL';
+      renderHrAll();
+    }
+
+    function getFilteredAttendance() {
+      const fDate = document.getElementById('hrFilterDate').value;
+      const fEmp = document.getElementById('hrFilterEmp').value;
+      return state.hr.attendance.filter(a => {
+        const dOk = !fDate ? true : a.date === fDate;
+        const eOk = fEmp === 'ALL' ? true : a.empName === fEmp;
+        return dOk && eOk;
+      });
+    }
+
+    function exportHrAttendanceExcel() {
+      const rows = getFilteredAttendance();
+      if (!rows.length) {
+        showToast('لا توجد سجلات حضور لتصديرها');
+        return;
+      }
+      const data = rows.map(r => ({
+        'التاريخ': r.date,
+        'الموظف': r.empName,
+        'القسم': r.dept,
+        'وقت الحضور': r.checkIn,
+        'وقت الانصراف': r.checkOut,
+        'ساعات العمل': r.hours,
+        'دقائق التأخير': r.lateMins,
+        'الحالة': r.status,
+        'ملاحظات': r.notes
+      }));
+      const ws = XLSX.utils.json_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'تقرير_الحضور_والانصراف');
+      XLSX.writeFile(wb, `تقرير_الحضور_والانصراف_غدق_${getTodayISO()}.xlsx`);
+      showToast('تم تصدير تقرير الحضور والانصراف إلى Excel');
+    }
+
+    function addLeaveRecord(e) {
+      e.preventDefault();
+      const empName = document.getElementById('hr_lv_emp').value;
+      const type = document.getElementById('hr_lv_type').value;
+      const status = document.getElementById('hr_lv_status').value;
+      const fromDate = document.getElementById('hr_lv_from').value;
+      const toDate = document.getElementById('hr_lv_to').value;
+      const reason = document.getElementById('hr_lv_reason').value.trim() || '-';
+
+      const d1 = new Date(fromDate);
+      const d2 = new Date(toDate);
+      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+      const days = isNaN(diff) || diff < 1 ? 1 : diff;
+
+      state.hr.leaves.unshift({
+        id: Date.now(),
+        empName,
+        type,
+        fromDate,
+        toDate,
+        days,
+        status,
+        reason
+      });
+
+      document.getElementById('hr_lv_reason').value = '';
+      saveState();
+      renderAll();
+      showToast('تم إضافة طلب الإجازة');
+    }
+
+    function updateLeaveStatus(id, newStatus) {
+      const lv = state.hr.leaves.find(x => x.id === id);
+      if (!lv) return;
+      lv.status = newStatus;
+      saveState();
+      renderAll();
+      showToast(`تم تحديث حالة الإجازة إلى: ${newStatus}`);
+    }
+
+    function deleteLeaveRecord(id) {
+      state.hr.leaves = state.hr.leaves.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف سجل الإجازة');
+    }
+
+    function addDisciplinaryRecord(e) {
+      e.preventDefault();
+      state.hr.disciplinary.unshift({
+        id: Date.now(),
+        date: document.getElementById('hr_ds_date').value || getTodayISO(),
+        empName: document.getElementById('hr_ds_emp').value,
+        category: document.getElementById('hr_ds_category').value,
+        level: document.getElementById('hr_ds_level').value,
+        reason: document.getElementById('hr_ds_reason').value.trim(),
+        status: document.getElementById('hr_ds_status').value
+      });
+      document.getElementById('hr_ds_reason').value = '';
+      saveState();
+      renderAll();
+      showToast('تم تسجيل الإنذار / العقوبة');
+    }
+
+    function deleteDisciplinaryRecord(id) {
+      state.hr.disciplinary = state.hr.disciplinary.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف السجل');
+    }
+
+    function addEmployeeRecord(e) {
+      e.preventDefault();
+      state.hr.employees.push({
+        id: Date.now(),
+        name: document.getElementById('hr_em_name').value.trim(),
+        role: document.getElementById('hr_em_role').value.trim(),
+        dept: document.getElementById('hr_em_dept').value.trim(),
+        salary: Number(document.getElementById('hr_em_salary').value || 0),
+        hireDate: document.getElementById('hr_em_hireDate').value || getTodayISO(),
+        status: document.getElementById('hr_em_status').value
+      });
+      e.target.reset();
+      document.getElementById('hr_em_salary').value = 6500;
+      document.getElementById('hr_em_hireDate').value = getTodayISO();
+      saveState();
+      renderAll();
+      showToast('تمت إضافة الموظف بنجاح');
+    }
+
+    function deleteEmployeeRecord(id) {
+      state.hr.employees = state.hr.employees.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف الموظف');
+    }
+
+    function renderHrAll() {
+      const empNames = state.hr.employees.map(e => e.name);
+      const empOptionsHtml = empNames.map(n => `<option value="${n}">${n}</option>`).join('');
+
+      ['hr_att_emp', 'hr_lv_emp', 'hr_ds_emp'].forEach(selId => {
+        const el = document.getElementById(selId);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = empOptionsHtml || '<option value="موظف">موظف</option>';
+        if (prev && empNames.includes(prev)) el.value = prev;
+      });
+
+      const filterEmpEl = document.getElementById('hrFilterEmp');
+      const prevFilterEmp = filterEmpEl.value;
+      filterEmpEl.innerHTML = `<option value="ALL">كل الموظفين</option>${empOptionsHtml}`;
+      if (prevFilterEmp && (prevFilterEmp === 'ALL' || empNames.includes(prevFilterEmp))) {
+        filterEmpEl.value = prevFilterEmp;
+      }
+
+      const todayStr = getTodayISO();
+      const presentToday = state.hr.attendance.filter(a => a.date === todayStr && (a.status === 'حاضر' || a.status === 'متأخر' || a.status === 'مأمورية')).length;
+      const pendingLeaves = state.hr.leaves.filter(l => l.status === 'بانتظار الاعتماد').length;
+      const activeDisciplinary = state.hr.disciplinary.filter(d => d.status !== 'ملغى').length;
+
+      document.getElementById('hrKpiGrid').innerHTML = `
+        <div class="kpi-card" style="--accent: var(--primary-blue);">
+          <div class="kpi-label">إجمالي الموظفين</div>
+          <div class="kpi-value">${state.hr.employees.length}</div>
+          <div class="kpi-sub">المسجلون في المنظومة</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--emerald);">
+          <div class="kpi-label">الحضور اليوم</div>
+          <div class="kpi-value">${presentToday} / ${state.hr.employees.length}</div>
+          <div class="kpi-sub">بتاريخ ${todayStr}</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--amber);">
+          <div class="kpi-label">إجازات بانتظار الاعتماد</div>
+          <div class="kpi-value">${pendingLeaves}</div>
+          <div class="kpi-sub">إجمالي الإجازات: ${state.hr.leaves.length}</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--rose);">
+          <div class="kpi-label">الإنذارات والعقوبات</div>
+          <div class="kpi-value">${activeDisciplinary}</div>
+          <div class="kpi-sub">السجلات الفعالة</div>
+        </div>
+      `;
+
+      const filteredAtt = getFilteredAttendance();
+      document.getElementById('hrAttendanceTableBody').innerHTML = filteredAtt.length ? filteredAtt.map(a => `
+        <tr>
+          <td>${a.date}</td>
+          <td><strong>${a.empName}</strong></td>
+          <td>${a.dept}</td>
+          <td dir="ltr">${a.checkIn}</td>
+          <td dir="ltr">${a.checkOut}</td>
+          <td>${a.hours} س</td>
+          <td>${a.lateMins > 0 ? `<span class="badge badge-pending">${a.lateMins} د</span>` : '0 د'}</td>
+          <td><span class="badge ${a.status === 'حاضر' || a.status === 'مأمورية' ? 'badge-done' : (a.status === 'متأخر' ? 'badge-pending' : 'badge-rejected')}">${a.status}</span></td>
+          <td><button type="button" class="btn-sm btn-rose" onclick="deleteAttendanceRecord(${a.id})">حذف</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="9" style="text-align:center; padding:18px; color:#64748b;">لا توجد سجلات حضور مطابقة للتصفية.</td></tr>`;
+
+      document.getElementById('hrLeavesTableBody').innerHTML = state.hr.leaves.length ? state.hr.leaves.map(l => `
+        <tr>
+          <td><strong>${l.empName}</strong></td>
+          <td>${l.type}</td>
+          <td>${l.fromDate}</td>
+          <td>${l.toDate}</td>
+          <td>${l.days} يوم</td>
+          <td><span class="badge ${l.status === 'معتمدة' ? 'badge-done' : (l.status === 'مرفوضة' ? 'badge-rejected' : 'badge-pending')}">${l.status}</span></td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm btn-green" onclick="updateLeaveStatus(${l.id}, 'معتمدة')">اعتماد</button>
+            <button type="button" class="btn-sm btn-amber" onclick="updateLeaveStatus(${l.id}, 'مرفوضة')">رفض</button>
+            <button type="button" class="btn-sm btn-rose" onclick="deleteLeaveRecord(${l.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" style="text-align:center; padding:18px; color:#64748b;">لا توجد إجازات مسجلة.</td></tr>`;
+
+      document.getElementById('hrDisciplinaryTableBody').innerHTML = state.hr.disciplinary.length ? state.hr.disciplinary.map(d => `
+        <tr>
+          <td>${d.date}</td>
+          <td><strong>${d.empName}</strong></td>
+          <td><span class="badge ${d.category === 'عقوبة' ? 'badge-rejected' : 'badge-pending'}">${d.category}</span></td>
+          <td><strong>${d.level}</strong></td>
+          <td>${d.reason}</td>
+          <td><span class="badge ${d.status === 'ملغى' ? 'badge-confirmed' : 'badge-rejected'}">${d.status}</span></td>
+          <td><button type="button" class="btn-sm btn-rose" onclick="deleteDisciplinaryRecord(${d.id})">حذف</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" style="text-align:center; padding:18px; color:#64748b;">لا توجد إنذارات أو عقوبات مسجلة.</td></tr>`;
+
+      document.getElementById('hrEmployeesTableBody').innerHTML = state.hr.employees.length ? state.hr.employees.map(em => `
+        <tr>
+          <td><strong>${em.name}</strong></td>
+          <td>${em.role}</td>
+          <td>${em.dept}</td>
+          <td>${Number(em.salary || 0).toLocaleString('ar-SA')} ر.س</td>
+          <td>${em.hireDate}</td>
+          <td><span class="badge badge-done">${em.status}</span></td>
+          <td><button type="button" class="btn-sm btn-rose" onclick="deleteEmployeeRecord(${em.id})">حذف</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" style="text-align:center; padding:18px; color:#64748b;">لا يوجد موظفون مسجلون.</td></tr>`;
+    }
+
+    // --- دوال الإدارة (الخطط، المشاريع، الكراسات، المتبرعون، الخطاب المرقم) ---
+    function addNewPlan(e) {
+      e.preventDefault();
+      state.plans.push({
+        id: Date.now(),
+        title: document.getElementById('mp_title').value.trim(),
+        scope: document.getElementById('mp_scope').value.trim(),
+        period: document.getElementById('mp_period').value.trim(),
+        progress: Math.max(0, Math.min(100, Number(document.getElementById('mp_progress').value || 0))),
+        status: document.getElementById('mp_status').value
+      });
+      e.target.reset();
+      document.getElementById('mp_progress').value = 50;
+      saveState();
+      renderAll();
+      showToast('تمت إضافة الخطة الجديدة للجمعية');
+    }
+
+    function savePlanRow(id) {
+      const plan = state.plans.find(p => p.id === id);
+      if (!plan) return;
+      plan.title = document.getElementById(`pl-title-${id}`).value.trim();
+      plan.scope = document.getElementById(`pl-scope-${id}`).value.trim();
+      plan.period = document.getElementById(`pl-period-${id}`).value.trim();
+      plan.progress = Math.max(0, Math.min(100, Number(document.getElementById(`pl-prog-${id}`).value || 0)));
+      plan.status = document.getElementById(`pl-stat-${id}`).value;
+      saveState();
+      renderAll();
+      showToast('تم تحديث الخطة بنجاح');
+    }
+
+    function deletePlanRow(id) {
+      state.plans = state.plans.filter(p => p.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف الخطة');
+    }
+
+    function saveImpactCounters(e) {
+      e.preventDefault();
+      state.impact.annualRate = Math.max(0, Math.min(100, Number(document.getElementById('imp_annualRate').value || 0)));
+      state.impact.waterLiters = Math.max(0, Number(document.getElementById('imp_waterLiters').value || 0));
+      state.impact.beneficiaries = Math.max(0, Number(document.getElementById('imp_beneficiaries').value || 0));
+      state.impact.locationsLabel = document.getElementById('imp_locationsLabel').value.trim() || '5 مواقع';
+      saveState();
+      renderAll();
+      showToast('تم حفظ تعديلات عدادات الأثر');
+    }
+
+    function addNewProject(e) {
+      e.preventDefault();
+      state.projects.push({
+        id: Date.now(),
+        name: document.getElementById('mpr_name').value.trim(),
+        manager: document.getElementById('mpr_manager').value.trim(),
+        budget: document.getElementById('mpr_budget').value.trim(),
+        progress: Math.max(0, Math.min(100, Number(document.getElementById('mpr_progress').value || 0))),
+        status: document.getElementById('mpr_status').value
+      });
+      e.target.reset();
+      document.getElementById('mpr_progress').value = 25;
+      saveState();
+      renderAll();
+      showToast('تمت إضافة المشروع الجديد');
+    }
+
+    function saveProjectRow(id) {
+      const proj = state.projects.find(p => p.id === id);
+      if (!proj) return;
+      proj.name = document.getElementById(`pr-name-${id}`).value.trim();
+      proj.manager = document.getElementById(`pr-mgr-${id}`).value.trim();
+      proj.budget = document.getElementById(`pr-bud-${id}`).value.trim();
+      proj.progress = Math.max(0, Math.min(100, Number(document.getElementById(`pr-prog-${id}`).value || 0)));
+      proj.status = document.getElementById(`pr-stat-${id}`).value;
+      saveState();
+      renderAll();
+      showToast('تم تحديث ملف المشروع');
+    }
+
+    function deleteProjectRow(id) {
+      state.projects = state.projects.filter(p => p.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف المشروع');
+    }
+
+    function addNewBooklet(e) {
+      e.preventDefault();
+      state.booklets.push({
+        id: Date.now(),
+        title: document.getElementById('mbk_title').value.trim(),
+        category: document.getElementById('mbk_category').value.trim(),
+        version: document.getElementById('mbk_version').value.trim(),
+        status: document.getElementById('mbk_status').value
+      });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast('تمت إضافة الكراسة');
+    }
+
+    function saveBookletRow(id) {
+      const bk = state.booklets.find(b => b.id === id);
+      if (!bk) return;
+      bk.title = document.getElementById(`bk-title-${id}`).value.trim();
+      bk.category = document.getElementById(`bk-cat-${id}`).value.trim();
+      bk.version = document.getElementById(`bk-ver-${id}`).value.trim();
+      bk.status = document.getElementById(`bk-stat-${id}`).value;
+      saveState();
+      renderAll();
+      showToast('تم تحديث الكراسة');
+    }
+
+    function deleteBookletRow(id) {
+      state.booklets = state.booklets.filter(b => b.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف الكراسة');
+    }
+
+    function addNewDonor(e) {
+      e.preventDefault();
+      state.donors.push({
+        id: Date.now(),
+        name: document.getElementById('mdn_name').value.trim(),
+        type: document.getElementById('mdn_type').value,
+        scope: document.getElementById('mdn_scope').value.trim(),
+        status: document.getElementById('mdn_status').value
+      });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast('تمت إضافة المتبرع بنجاح');
+    }
+
+    function saveDonorRow(id) {
+      const dn = state.donors.find(d => d.id === id);
+      if (!dn) return;
+      dn.name = document.getElementById(`dn-name-${id}`).value.trim();
+      dn.type = document.getElementById(`dn-type-${id}`).value;
+      dn.scope = document.getElementById(`dn-scope-${id}`).value.trim();
+      dn.status = document.getElementById(`dn-stat-${id}`).value;
+      saveState();
+      renderAll();
+      showToast('تم تحديث بيانات المتبرع');
+    }
+
+    function deleteDonorRow(id) {
+      state.donors = state.donors.filter(d => d.id !== id);
+      saveState();
+      renderAll();
+      showToast('تم حذف المتبرع');
+    }
+
+    function initLetterFormDefaults() {
+      document.getElementById('ltr_number').value = `44/${state.nextLetterSeq}`;
+      document.getElementById('ltr_date').value = getTodayISO();
+      updateLetterPreview();
+    }
+
+    function resetLetterAutoNumber() {
+      document.getElementById('ltr_number').value = `44/${state.nextLetterSeq}`;
+      updateLetterPreview();
+      showToast('تم تعيين رقم الصادر التلقائي');
+    }
+
+    function updateLetterPreview() {
+      const numVal = document.getElementById('ltr_number').value.trim() || `44/${state.nextLetterSeq}`;
+      const dateVal = document.getElementById('ltr_date').value || getTodayISO();
+      const toVal = document.getElementById('ltr_to').value.trim() || 'الجهة المرسل إليها';
+      const subVal = document.getElementById('ltr_subject').value.trim() || 'موضوع الخطاب';
+      const bodyVal = document.getElementById('ltr_body').value;
+      const signerVal = document.getElementById('ltr_signer').value.trim() || 'جمعية غدق لسقيا الماء';
+
+      document.getElementById('prev_ltr_number').textContent = numVal;
+      document.getElementById('prev_ltr_date').textContent = dateVal;
+      document.getElementById('prev_ltr_to').textContent = toVal;
+      document.getElementById('prev_ltr_subject').textContent = subVal;
+      document.getElementById('prev_ltr_body').textContent = bodyVal;
+      document.getElementById('prev_ltr_signer').textContent = signerVal;
+    }
+
+    function saveNumberedLetter(e) {
+      e.preventDefault();
+      const number = document.getElementById('ltr_number').value.trim() || `44/${state.nextLetterSeq}`;
+      const date = document.getElementById('ltr_date').value || getTodayISO();
+      const to = document.getElementById('ltr_to').value.trim();
+      const subject = document.getElementById('ltr_subject').value.trim();
+      const body = document.getElementById('ltr_body').value;
+      const signer = document.getElementById('ltr_signer').value.trim();
+
+      state.letters.unshift({
+        id: Date.now(),
+        number,
+        date,
+        to,
+        subject,
+        body,
+        signer,
+        badge: 'PDF جاهز'
+      });
+
+      const parts = number.split('/');
+      const parsedSeq = parseInt(parts[parts.length - 1], 10);
+      if (!isNaN(parsedSeq) && parsedSeq >= state.nextLetterSeq) {
+        state.nextLetterSeq = parsedSeq + 1;
+      } else {
+        state.nextLetterSeq += 1;
+      }
+
+      saveState();
+      renderAll();
+      document.getElementById('ltr_number').value = `44/${state.nextLetterSeq}`;
+      updateLetterPreview();
+      showToast(`تم حفظ الخطاب المرقم (${number}) في الإدارة المكتبية`);
+    }
+
+    function exportLetterPDF() {
+      updateLetterPreview();
+      const element = document.getElementById('letterPreviewPaper');
+      const numClean = (document.getElementById('ltr_number').value.trim() || 'خطاب').replace(/[/\\]/g, '-');
+      html2pdf().set({
+        margin: 0.4,
+        filename: `خطاب_غدق_${numClean}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      }).from(element).save();
+    }
+
+    function renderManagementTablesAndViews() {
+      document.getElementById('imp_annualRate').value = state.impact.annualRate;
+      document.getElementById('imp_waterLiters').value = state.impact.waterLiters;
+      document.getElementById('imp_beneficiaries').value = state.impact.beneficiaries;
+      document.getElementById('imp_locationsLabel').value = state.impact.locationsLabel;
+
+      document.getElementById('impactKpiGrid').innerHTML = `
+        <div class="kpi-card" style="--accent: var(--primary-blue);">
+          <div class="kpi-label">نسبة إنجاز الخطة السنوية</div>
+          <div class="kpi-value">${state.impact.annualRate}%</div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>المستهدف السنوي</span><span>${state.impact.annualRate}%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${state.impact.annualRate}%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--primary-teal);">
+          <div class="kpi-label">إجمالي المياه الموزعة (لتر)</div>
+          <div class="kpi-value">${Number(state.impact.waterLiters || 0).toLocaleString('ar-SA')}</div>
+          <div class="kpi-sub">عبر الصهاريج والعبوات والمحطات</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--sky-blue);">
+          <div class="kpi-label">المستفيدون المخدومون</div>
+          <div class="kpi-value">${Number(state.impact.beneficiaries || 0).toLocaleString('ar-SA')}</div>
+          <div class="kpi-sub">أسر، مساجد، مراكز، وعابرو طرق</div>
+        </div>
+        <div class="kpi-card" style="--accent: var(--emerald);">
+          <div class="kpi-label">نقاط السقيا والفروع النشطة</div>
+          <div class="kpi-value">${state.impact.locationsLabel}</div>
+          <div class="kpi-sub">الزلفي، مكة، المدينة، الرياض، الرفيعة</div>
+        </div>
+      `;
+
+      document.getElementById('mgmtPlansTableBody').innerHTML = state.plans.map(p => `
+        <tr>
+          <td><input type="text" id="pl-title-${p.id}" class="field-input" value="${p.title}" /></td>
+          <td><input type="text" id="pl-scope-${p.id}" class="field-input" value="${p.scope}" /></td>
+          <td><input type="text" id="pl-period-${p.id}" class="field-input" value="${p.period}" /></td>
+          <td><input type="number" id="pl-prog-${p.id}" class="field-input" min="0" max="100" value="${p.progress}" style="width:82px;" /></td>
+          <td>
+            <select id="pl-stat-${p.id}" class="field-select">
+              <option value="قيد التنفيذ" ${p.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
+              <option value="متقدم" ${p.status === 'متقدم' ? 'selected' : ''}>متقدم</option>
+              <option value="مكتمل" ${p.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
+            </select>
+          </td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="btn-sm btn-green" onclick="savePlanRow(${p.id})">حفظ</button>
+            <button type="button" class="btn-sm btn-rose" onclick="deletePlanRow(${p.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('plansDisplayTableBody').innerHTML = state.plans.map(p => `
+        <tr>
+          <td>${p.title}</td>
+          <td>${p.scope}</td>
+          <td>${p.period}</td>
+          <td>${p.progress}%</td>
+          <td><span class="badge ${p.status === 'متقدم' || p.status === 'مكتمل' ? 'badge-done' : 'badge-confirmed'}">${p.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('mgmtProjectsTableBody').innerHTML = state.projects.map(pr => `
+        <tr>
+          <td><input type="text" id="pr-name-${pr.id}" class="field-input" value="${pr.name}" /></td>
+          <td><input type="text" id="pr-mgr-${pr.id}" class="field-input" value="${pr.manager}" /></td>
+          <td><input type="text" id="pr-bud-${pr.id}" class="field-input" value="${pr.budget}" /></td>
+          <td><input type="number" id="pr-prog-${pr.id}" class="field-input" min="0" max="100" value="${pr.progress}" style="width:82px;" /></td>
+          <td>
+            <select id="pr-stat-${pr.id}" class="field-select">
+              <option value="قائم" ${pr.status === 'قائم' ? 'selected' : ''}>قائم</option>
+              <option value="مكتمل" ${pr.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
+              <option value="متوقف مؤقتاً" ${pr.status === 'متوقف مؤقتاً' ? 'selected' : ''}>متوقف مؤقتاً</option>
+            </select>
+          </td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="btn-sm btn-green" onclick="saveProjectRow(${pr.id})">حفظ</button>
+            <button type="button" class="btn-sm btn-rose" onclick="deleteProjectRow(${pr.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('projectsDisplayTableBody').innerHTML = state.projects.map(pr => `
+        <tr>
+          <td>${pr.name}</td>
+          <td>${pr.manager}</td>
+          <td>${pr.budget}</td>
+          <td>${pr.progress}%</td>
+          <td><span class="badge ${pr.status === 'مكتمل' ? 'badge-done' : 'badge-confirmed'}">${pr.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('mgmtBookletsTableBody').innerHTML = state.booklets.map(bk => `
+        <tr>
+          <td><input type="text" id="bk-title-${bk.id}" class="field-input" value="${bk.title}" /></td>
+          <td><input type="text" id="bk-cat-${bk.id}" class="field-input" value="${bk.category}" /></td>
+          <td><input type="text" id="bk-ver-${bk.id}" class="field-input" value="${bk.version}" style="width:95px;" /></td>
+          <td>
+            <select id="bk-stat-${bk.id}" class="field-select">
+              <option value="معتمدة" ${bk.status === 'معتمدة' ? 'selected' : ''}>معتمدة</option>
+              <option value="محدثة" ${bk.status === 'محدثة' ? 'selected' : ''}>محدثة</option>
+              <option value="مسودة" ${bk.status === 'مسودة' ? 'selected' : ''}>مسودة</option>
+            </select>
+          </td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="btn-sm btn-green" onclick="saveBookletRow(${bk.id})">حفظ</button>
+            <button type="button" class="btn-sm btn-rose" onclick="deleteBookletRow(${bk.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bookletsDisplayTableBody').innerHTML = state.booklets.map(bk => `
+        <tr>
+          <td>${bk.title}</td>
+          <td>${bk.category}</td>
+          <td>${bk.version}</td>
+          <td><span class="badge ${bk.status === 'معتمدة' ? 'badge-done' : 'badge-confirmed'}">${bk.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('mgmtDonorsTableBody').innerHTML = state.donors.map(dn => `
+        <tr>
+          <td><input type="text" id="dn-name-${dn.id}" class="field-input" value="${dn.name}" /></td>
+          <td>
+            <select id="dn-type-${dn.id}" class="field-select">
+              <option value="جهة مانحة" ${dn.type === 'جهة مانحة' ? 'selected' : ''}>جهة مانحة</option>
+              <option value="داعم عيني" ${dn.type === 'داعم عيني' ? 'selected' : ''}>داعم عيني</option>
+              <option value="دعم دوري" ${dn.type === 'دعم دوري' ? 'selected' : ''}>دعم دوري</option>
+              <option value="متبرع فردي" ${dn.type === 'متبرع فردي' ? 'selected' : ''}>متبرع فردي</option>
+            </select>
+          </td>
+          <td><input type="text" id="dn-scope-${dn.id}" class="field-input" value="${dn.scope}" /></td>
+          <td>
+            <select id="dn-stat-${dn.id}" class="field-select">
+              <option value="نشطة" ${dn.status === 'نشطة' ? 'selected' : ''}>نشطة</option>
+              <option value="مستمرة" ${dn.status === 'مستمرة' ? 'selected' : ''}>مستمرة</option>
+              <option value="منتهية" ${dn.status === 'منتهية' ? 'selected' : ''}>منتهية</option>
+            </select>
+          </td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="btn-sm btn-green" onclick="saveDonorRow(${dn.id})">حفظ</button>
+            <button type="button" class="btn-sm btn-rose" onclick="deleteDonorRow(${dn.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('donorsDisplayTableBody').innerHTML = state.donors.map(dn => `
+        <tr>
+          <td>${dn.name}</td>
+          <td>${dn.type}</td>
+          <td>${dn.scope}</td>
+          <td><span class="badge ${dn.status === 'نشطة' ? 'badge-done' : 'badge-confirmed'}">${dn.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('officeLettersList').innerHTML = state.letters.map(lt => `
+        <div class="doc-item">
+          <div class="doc-top"><strong>${lt.subject}</strong><span class="badge badge-done">${lt.badge || 'PDF جاهز'}</span></div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">صادر رقم: ${lt.number} • إلى: ${lt.to} • التاريخ: ${lt.date}</div>
+        </div>
+      `).join('');
+    }
+
+    // --- دوال العهد والسلف المالية ---
+    async function handleCreateCustody(e) {
+      e.preventDefault();
+      const code = document.getElementById('new-code').value.trim();
+      const type = document.getElementById('new-type').value;
+      const custodian = document.getElementById('new-custodian').value.trim();
+      const amount = parseFloat(document.getElementById('new-amount').value);
+
+      const btn = document.getElementById('btn-save-custody');
+      btn.disabled = true;
+      btn.innerText = 'جاري الحفظ...';
+
+      let savedCloud = false;
+      if (_supabase) {
+        try {
+          const { error: custodyErr } = await _supabase
+            .from('custodies')
+            .insert([{ code, type, custodian, amount, total_amount: 0, remaining_amount: amount }]);
+          if (!custodyErr) {
+            savedCloud = true;
+            try {
+              await _supabase.from('imprest_items').insert([{
+                custody_code: code,
+                date: getTodayISO(),
+                description: `رصيد أول المدة (${custodian})`,
+                deposit: amount,
+                expense: 0.00
+              }]);
+            } catch (_) {}
+          }
+        } catch (_) {}
+      }
+
+      if (!savedCloud) {
+        localCustodiesFallback.unshift({
+          code,
+          type,
+          custodian,
+          amount,
+          items: [{
+            id: Date.now(),
+            date: getTodayISO(),
+            description: `رصيد أول المدة (${custodian})`,
+            deposit: amount,
+            expense: 0.00,
+            doc_url: null
+          }]
+        });
+        saveState();
+      }
+
+      e.target.reset();
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> حفظ العهدة المالية';
+      showToast('تمت إضافة العهدة بنجاح');
+      openCustodyDetails(code);
+    }
+
+    async function loadCustodyList() {
+      const grid = document.getElementById('custody-cards-grid');
+      let custodies = [...localCustodiesFallback];
+
+      if (_supabase) {
+        try {
+          const { data, error } = await _supabase.from('custodies').select('*').order('id', { ascending: false });
+          if (!error && Array.isArray(data) && data.length) {
+            let itemsMap = {};
+            try {
+              const { data: items } = await _supabase.from('imprest_items').select('*');
+              if (items) {
+                items.forEach(i => {
+                  if (!itemsMap[i.custody_code]) itemsMap[i.custody_code] = [];
+                  itemsMap[i.custody_code].push(i);
+                });
+              }
+            } catch (_) {}
+
+            custodies = data.map(c => ({
+              ...c,
+              items: itemsMap[c.code] || []
+            }));
+          }
+        } catch (_) {}
+      }
+
+      if (!custodies.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem; grid-column:1/-1; text-align:center; padding:20px;">لا توجد سجلات عهد مسجلة حالياً.</p>';
+        return;
+      }
+
+      grid.innerHTML = custodies.map(c => {
+        let deposit = parseFloat(c.amount || 0);
+        let spent = parseFloat(c.total_amount || 0);
+        if (Array.isArray(c.items) && c.items.length > 0) {
+          deposit = c.items.reduce((s, i) => s + parseFloat(i.deposit || 0), 0);
+          spent = c.items.reduce((s, i) => s + parseFloat(i.expense || 0), 0);
+        }
+        const rem = deposit - spent;
+        return `
+          <div onclick="openCustodyDetails('${c.code}')" class="custody-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="color:var(--dark-navy); font-size:0.95rem;">${c.code}</strong>
+              <span class="badge badge-confirmed">${c.type || 'عهدة'}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">المسؤول: <strong>${c.custodian || '-'}</strong></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:8px; font-size:0.84rem;">
+              <span>الرصيد المتبقي: <strong style="color:#047857;">${rem.toFixed(2)} ر.س</strong></span>
+              <span style="color:var(--primary-blue); font-weight:800;">عرض التفاصيل ←</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function openCustodyDetails(code) {
+      activeCustodyCode = code;
+      switchCustodySub('details');
+      await renderCustodyDetailsUI();
+    }
+
+    async function renderCustodyDetailsUI() {
+      if (!activeCustodyCode) return;
+
+      let custody = localCustodiesFallback.find(c => c.code === activeCustodyCode) || {
+        code: activeCustodyCode,
+        type: 'عهدة مالية',
+        custodian: '-',
+        amount: 0,
+        items: []
+      };
+      activeItemsData = Array.isArray(custody.items) ? [...custody.items] : [];
+
+      if (_supabase) {
+        try {
+          const { data: cData, error: cErr } = await _supabase.from('custodies').select('*').eq('code', activeCustodyCode).single();
+          if (!cErr && cData) {
+            custody = { ...custody, ...cData };
+            const { data: items } = await _supabase.from('imprest_items').select('*').eq('custody_code', activeCustodyCode);
+            if (Array.isArray(items) && items.length) {
+              activeItemsData = items;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (activeItemsData.length === 0) {
+        activeItemsData = [{
+          id: 'init',
+          date: getTodayISO(),
+          description: `رصيد أول المدة (${custody.custodian || ''})`,
+          deposit: parseFloat(custody.amount || 0),
+          expense: 0.00,
+          doc_url: null
+        }];
+      }
+
+      const tbody = document.getElementById('custody-table-body');
+      const pdfImgContainer = document.getElementById('pdf-images-container');
+      tbody.innerHTML = '';
+      pdfImgContainer.innerHTML = '';
+
+      let currentBalance = 0, totalDeposit = 0, totalExpense = 0;
+
+      activeItemsData.forEach((item, index) => {
+        const dep = Number(item.deposit || 0);
+        const exp = Number(item.expense || 0);
+        totalDeposit += dep;
+        totalExpense += exp;
+        currentBalance += (dep - exp);
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${item.date || '-'}</td>
+            <td><strong>${item.description}</strong></td>
+            <td>
+              ${item.doc_url ? `
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" onclick="viewCustodyDoc('${item.doc_url}')" class="btn-sm btn-light">عرض</button>
+                  <a href="${item.doc_url}" target="_blank" download class="btn-sm btn-cyan">تحميل</a>
+                </div>
+              ` : '<span style="color:var(--text-muted); font-size:0.8rem;">لا يوجد</span>'}
+            </td>
+            <td style="color:#047857; font-weight:800;">${dep > 0 ? dep.toFixed(2) + ' ر.س' : '-'}</td>
+            <td style="color:#be123c; font-weight:800;">${exp > 0 ? exp.toFixed(2) + ' ر.س' : '-'}</td>
+            <td style="color:#1d4ed8; font-weight:800;">${currentBalance.toFixed(2)} ر.س</td>
+            <td class="no-print">
+              ${item.id !== 'init' ? `<button type="button" onclick="deleteCustodyExpense('${item.id}')" class="btn-sm btn-rose">حذف</button>` : '-'}
+            </td>
+          </tr>
+        `;
+
+        if (item.doc_url) {
+          pdfImgContainer.innerHTML += `
+            <div class="doc-item" style="text-align:center;">
+              <div style="font-size:0.84rem; font-weight:700; margin-bottom:6px;">${item.description} (${exp.toFixed(2)} ر.س)</div>
+              <img src="${item.doc_url}" style="max-height:180px; max-width:100%; border-radius:8px;" />
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById('dash-code').innerText = custody.code;
+      document.getElementById('dash-type').innerText = custody.type || 'عهدة';
+      document.getElementById('dash-custodian').innerText = custody.custodian || '-';
+      document.getElementById('dash-received').innerText = totalDeposit.toFixed(2) + ' ر.س';
+      document.getElementById('dash-spent').innerText = totalExpense.toFixed(2) + ' ر.س';
+      document.getElementById('dash-remaining').innerText = currentBalance.toFixed(2) + ' ر.س';
+
+      document.getElementById('total-received-cell').innerText = totalDeposit.toFixed(2) + ' ر.س';
+      document.getElementById('total-spent-cell').innerText = totalExpense.toFixed(2) + ' ر.س';
+      document.getElementById('total-balance-cell').innerText = currentBalance.toFixed(2) + ' ر.س';
+    }
+
+    async function handleAddExpense(e) {
+      e.preventDefault();
+      if (!activeCustodyCode) return;
+
+      const desc = document.getElementById('exp-desc').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const fileInput = document.getElementById('exp-file');
+      const btn = document.getElementById('btn-add-expense');
+
+      btn.disabled = true;
+      btn.innerText = 'جاري التسجيل...';
+
+      let docUrl = null;
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        docUrl = URL.createObjectURL(file);
+        if (_supabase) {
+          try {
+            const fileExt = file.name.split('.').pop();
+            const filePath = `receipts/${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+            const { error: uploadErr } = await _supabase.storage.from('receipts').upload(filePath, file);
+            if (!uploadErr) {
+              const { data: pubData } = _supabase.storage.from('receipts').getPublicUrl(filePath);
+              if (pubData && pubData.publicUrl) docUrl = pubData.publicUrl;
+            }
+          } catch (_) {}
+        }
+      }
+
+      let savedCloud = false;
+      if (_supabase) {
+        try {
+          const { error } = await _supabase.from('imprest_items').insert([{
+            custody_code: activeCustodyCode,
+            date: getTodayISO(),
+            description: desc,
+            deposit: 0.00,
+            expense: amount,
+            doc_url: docUrl
+          }]);
+          if (!error) savedCloud = true;
+        } catch (_) {}
+      }
+
+      if (!savedCloud) {
+        let target = localCustodiesFallback.find(c => c.code === activeCustodyCode);
+        if (!target) {
+          target = { code: activeCustodyCode, type: 'عهدة مالية', custodian: '-', amount: 0, items: [] };
+          localCustodiesFallback.push(target);
+        }
+        if (!Array.isArray(target.items)) target.items = [];
+        target.items.push({
+          id: Date.now(),
+          date: getTodayISO(),
+          description: desc,
+          deposit: 0.00,
+          expense: amount,
+          doc_url: docUrl
+        });
+        saveState();
+      }
+
+      e.target.reset();
+      btn.disabled = false;
+      btn.innerText = 'تسجيل المصروف';
+      showToast('تم تسجيل المصروف بنجاح');
+      await renderCustodyDetailsUI();
+    }
+
+    async function deleteCustodyExpense(itemId) {
+      if (_supabase) {
+        try {
+          await _supabase.from('imprest_items').delete().eq('id', itemId);
+        } catch (_) {}
+      }
+      localCustodiesFallback.forEach(c => {
+        if (Array.isArray(c.items)) {
+          c.items = c.items.filter(i => String(i.id) !== String(itemId));
+        }
+      });
+      saveState();
+      renderCustodyDetailsUI();
+      showToast('تم حذف العملية');
+    }
+
+    function viewCustodyDoc(url) {
+      document.getElementById('modal-img').src = url;
+      document.getElementById('image-modal').classList.add('open');
+    }
+
+    function closeDocModal() {
+      document.getElementById('image-modal').classList.remove('open');
+    }
+
+    function exportCustodyExcel() {
+      if (!activeItemsData || !activeItemsData.length) return;
+      const exportData = activeItemsData.map((item, idx) => ({
+        '#': idx + 1,
+        'التاريخ': item.date,
+        'البيان': item.description,
+        'المقبوضات (مدين)': item.deposit,
+        'المصروفات (دائن)': item.expense,
+        'رابط المرفق': item.doc_url || 'لا يوجد'
+      }));
+      const worksheet = XLSX.utils.json_to_sheet(exportData);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'كشف_العهدة');
+      XLSX.writeFile(workbook, `تقرير_العهدة_${activeCustodyCode || 'غدق'}.xlsx`);
+      showToast('تم تصدير كشف العهدة إلى Excel');
+    }
+
+    function exportCustodyPDF() {
+      const element = document.getElementById('custody-pdf-content');
+      const noPrintElements = document.querySelectorAll('.no-print');
+      noPrintElements.forEach(el => el.style.display = 'none');
+      const opt = {
+        margin: 0.5,
+        filename: `تقرير_العهدة_${activeCustodyCode || 'غدق'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save().then(() => {
+        noPrintElements.forEach(el => el.style.display = '');
+      });
+    }
+
+    function initGovernanceUI() {
+      const pillsContainer = document.getElementById('gov-domain-pills');
+      const domainsContainer = document.getElementById('gov-domains-container');
+      if (!pillsContainer || !domainsContainer) return;
+
+      pillsContainer.innerHTML = '';
+      domainsContainer.innerHTML = '';
+
+      domainsData.forEach((domain, dIdx) => {
+        const pill = document.createElement('a');
+        pill.className = 'subtab-btn';
+        pill.href = `#gov-${domain.id}`;
+        pill.innerText = domain.title;
+        pillsContainer.appendChild(pill);
+
+        const card = document.createElement('div');
+        card.className = 'gov-domain-card';
+        card.id = `gov-${domain.id}`;
+
+        const header = document.createElement('div');
+        header.className = 'gov-domain-header';
+        header.innerText = domain.title;
+        card.appendChild(header);
+
+        domain.items.forEach((itemText, iIdx) => {
+          const key = `${dIdx}-${iIdx}`;
+          const row = document.createElement('div');
+          row.className = 'gov-item-row';
+
+          const title = document.createElement('div');
+          title.style.fontWeight = '700';
+          title.style.fontSize = '0.9rem';
+          title.style.flex = '1 1 360px';
+          title.innerText = itemText;
+
+          const controls = document.createElement('div');
+          controls.style.display = 'flex';
+          controls.style.alignItems = 'center';
+          controls.style.gap = '8px';
+          controls.style.flexWrap = 'wrap';
+
+          const inputId = `gov-file-${key}`;
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.id = inputId;
+          input.style.display = 'none';
+
+          const uploadBtn = document.createElement('label');
+          uploadBtn.htmlFor = inputId;
+          uploadBtn.className = 'btn-sm btn-teal';
+          uploadBtn.style.cursor = 'pointer';
+          uploadBtn.innerText = '📁 رفع المستند';
+
+          const previewLink = document.createElement('a');
+          previewLink.className = 'btn-sm btn-blue';
+          previewLink.target = '_blank';
+          previewLink.style.display = 'none';
+          previewLink.innerText = '👁️ معاينة الشاهد';
+
+          const statusSpan = document.createElement('span');
+          statusSpan.style.fontSize = '0.82rem';
+          statusSpan.style.color = 'var(--text-muted)';
+          statusSpan.innerText = 'لم يتم الإرفاق';
+
+          input.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const extIdx = file.name.lastIndexOf('.');
+            const ext = extIdx !== -1 ? file.name.substring(extIdx) : '';
+            const formattedName = itemText.replace(/[/\\?%*:|"<>]/g, '-') + ext;
+
+            govFileRecords[key] = {
+              domainTitle: domain.title,
+              itemText,
+              fileName: formattedName,
+              isUploaded: true
+            };
+
+            statusSpan.innerText = `تم الرفع: ${formattedName}`;
+            statusSpan.style.color = '#047857';
+            statusSpan.style.fontWeight = '800';
+
+            previewLink.href = URL.createObjectURL(file);
+            previewLink.style.display = 'inline-flex';
+            showToast(`تم إرفاق شاهد: ${domain.title}`);
+          });
+
+          controls.appendChild(uploadBtn);
+          controls.appendChild(previewLink);
+          controls.appendChild(input);
+          controls.appendChild(statusSpan);
+
+          row.appendChild(title);
+          row.appendChild(controls);
+          card.appendChild(row);
+        });
+
+        domainsContainer.appendChild(card);
+      });
+    }
+
+    function exportGovernanceCSV() {
+      let csvContent = '\uFEFF';
+      csvContent += 'المجال,اسم الشاهد / السؤال,حالة المستند,اسم الملف المرفق\n';
+
+      domainsData.forEach((domain, dIdx) => {
+        domain.items.forEach((itemText, iIdx) => {
+          const key = `${dIdx}-${iIdx}`;
+          const record = govFileRecords[key];
+          const colDomain = `"${domain.title.replace(/"/g, '""')}"`;
+          const colItem = `"${itemText.replace(/"/g, '""')}"`;
+          const colStatus = record && record.isUploaded ? `"مرفوع"` : `"غير مرفوع"`;
+          const colFile = record && record.isUploaded ? `"${record.fileName.replace(/"/g, '""')}"` : `"-"`;
+          csvContent += `${colDomain},${colItem},${colStatus},${colFile}\n`;
+        });
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'تقرير_شواهد_الحوكمة.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('تم تنزيل تقرير شواهد الحوكمة');
     }
 
     function setReportMode(mode) {
@@ -1742,6 +4307,7 @@
       const dateVal = document.getElementById('t_date').value || getTodayISO();
       const dayTankers = state.orders.filter(o => o.serviceType === 'TANKER' && o.date === dateVal);
       const container = document.getElementById('tankerSlotsContainer');
+      if (!container) return;
 
       container.innerHTML = TIME_SLOTS.map(slot => {
         const isBooked = dayTankers.some(t => t.slot === slot);
@@ -2048,11 +4614,15 @@
     function renderAll() {
       renderReportSection();
       renderAdminOrdersAndSlots();
+      renderManagementTablesAndViews();
+      renderHrAll();
       renderDriverGpsUI();
       renderDriverTables();
     }
 
     loadState();
+    initGovernanceUI();
+    renderTankerSlots();
     renderAll();
   </script>
 </body>
