@@ -1,4 +1,4 @@
-    :root {
+:root {
       --primary-blue: #303f92;
       --dark-navy: #0f172a;
       --primary-teal: #18aaa8;
@@ -960,3 +960,15 @@
       }
     }
   
+
+
+/* ===== شريط التنقل المجمّع ===== */
+.gx-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gx-group { position: relative; }
+.gx-menu { display: none; position: absolute; top: 100%; right: 0; min-width: 250px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: var(--shadow-md); padding: 6px; z-index: 300; margin-top: 6px; }
+.gx-menu::before { content: ""; position: absolute; top: -8px; left: 0; right: 0; height: 8px; }
+.gx-group.open .gx-menu { display: block; }
+@media (hover: hover) { .gx-group:hover .gx-menu { display: block; } }
+.gx-item { display: flex; width: 100%; align-items: center; text-align: right; background: none; border: none; padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: var(--primary-blue); cursor: pointer; }
+.gx-item:hover { background: #f0fdfa; }
+.gx-item.active { background: var(--primary-teal); color: #fff; }
