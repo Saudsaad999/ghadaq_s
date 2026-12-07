@@ -3762,9 +3762,10 @@
       fields: [['program', 'البرنامج / المنتج (الكود) *', S, productOpts], ['name', 'اسم المشروع *', T], ['manager', 'المدير المسؤول *', T], ['budget', 'ميزانية المشروع (ر.س) *', N], ['progress', 'نسبة الإنجاز المقترحة %', N], ['status', 'الحالة', S, STATUS], ['budgetFile', 'الموازنة التقديرية (مرفق)', F]],
       onAdd: r => state.projects.push({ id: Date.now(), name: `${r.name} [${(r.program || '').split(' | ')[0]}]`, manager: r.manager, budget: Number(r.budget || 0).toLocaleString('ar-SA') + ' ر.س', progress: Number(r.progress || 0), status: r.status === 'مكتمل' ? 'مكتمل' : (r.status === 'متوقف' ? 'متوقف مؤقتاً' : 'قائم') }) },
 
-    { id: 'donorsX', nav: 'الجهات المانحة', icon: 'fa-hand-holding-heart', title: 'الجهات المانحة والمتبرعون (تفصيلي)',
-      desc: 'بيانات الجهة المانحة وتقاريرها ومستنداتها وتاريخ فتح المنحة وإقفالها.',
-      fields: [['name', 'اسم الجهة *', T], ['supportType', 'نوع الدعم', S, ['نقدي', 'عيني', 'دوري', 'أخرى']], ['scope', 'مجال الدعم', S, ['مخصص', 'غير مخصص']], ['partnership', 'هل توجد شراكة؟', S, ['نعم', 'لا']], ['openDate', 'تاريخ فتح المنحة', D], ['closeDate', 'تاريخ الإقفال', D], ['rejectDate', 'تاريخ الرفض', D], ['receiveDate', 'تاريخ الاستلام', D], ['receipt', 'سند القبض', F], ['rep1', 'التقرير الأولي', F], ['rep2', 'التقرير المرحلي', F], ['rep3', 'التقرير النهائي', F], ['projFile', 'ملف المشروع', F]],
+    { id: 'donorsX', nav: 'الجهات المانحة', icon: 'fa-hand-holding-heart', title: 'المانحين — سجل الجهات المانحة',
+      desc: 'قاعدة بيانات الجهات المانحة: مجالات الدعم وطرق وشروط التقديم وملف PDF الشامل والتقارير.',
+      pdf: true,
+      fields: [['name', 'اسم الجهة *', T], ['areas', 'مجالات الدعم', T], ['apply', 'طريقة التقديم', A], ['terms', 'شروط التقديم', A], ['fullPdf', 'ملف PDF الشامل', F], ['supportType', 'نوع الدعم', S, ['نقدي', 'عيني', 'دوري', 'أخرى']], ['scope', 'مجال الدعم', S, ['مخصص', 'غير مخصص']], ['partnership', 'هل توجد شراكة؟', S, ['نعم', 'لا']], ['openDate', 'تاريخ فتح المنحة', D], ['closeDate', 'تاريخ الإقفال', D], ['rejectDate', 'تاريخ الرفض', D], ['receiveDate', 'تاريخ الاستلام', D], ['receipt', 'سند القبض', F], ['rep1', 'التقرير الأولي', F], ['rep2', 'التقرير المرحلي', F], ['rep3', 'التقرير النهائي', F], ['projFile', 'ملف المشروع', F]],
       onAdd: r => state.donors.push({ id: Date.now(), name: r.name, type: r.supportType === 'عيني' ? 'داعم عيني' : (r.supportType === 'دوري' ? 'دعم دوري' : 'جهة مانحة'), scope: r.scope || '-', status: r.closeDate ? 'منتهية' : 'نشطة' }) },
 
     { id: 'advancesX', nav: 'سلف الموظفين', icon: 'fa-money-bill-transfer', title: 'السلف (خاصة بالموظفين) — منفصلة عن العهد',
@@ -3775,8 +3776,8 @@
       desc: 'العمومية، مجلس الإدارة، اللجان، التنفيذية، الشركاء والداعمين.',
       fields: [['type', 'نوع الاجتماع *', S, ['الجمعية العمومية', 'مجلس الإدارة', 'اللجان', 'التنفيذية', 'الشركاء والداعمين']], ['date', 'التاريخ *', D], ['subject', 'الموضوع *', T], ['attendees', 'الحاضرون', A], ['decisions', 'القرارات', A], ['minutes', 'المحضر', F], ['signed', 'المحضر الموقّع / كشف التوقيع', F]] },
 
-    { id: 'reportsX', nav: 'التقرير السنوي', icon: 'fa-file-lines', title: 'متطلبات التقرير السنوي والملف التعريفي',
-      fields: [['year', 'السنة *', N], ['title', 'عنوان التقرير *', T], ['owner', 'المسؤول', S, emps], ['status', 'الحالة', S, ['مسودة', 'قيد المراجعة', 'معتمد', 'مرفوع للمركز']], ['file', 'ملف التقرير', F]] },
+    { id: 'reportsX', nav: 'التقرير السنوي', icon: 'fa-file-lines', title: 'التقارير الدورية والملف التعريفي',
+      fields: [['kind', 'النوع', S, ['تقرير سنوي', 'تقرير دوري', 'نشرة إعلامية']], ['year', 'السنة *', N], ['title', 'عنوان التقرير *', T], ['owner', 'المسؤول', S, emps], ['status', 'الحالة', S, ['مسودة', 'قيد المراجعة', 'معتمد', 'مرفوع للمركز']], ['file', 'ملف التقرير', F]] },
 
     { id: 'profileX', mergeInto: 'reportsX', nav: 'الملف التعريفي', icon: 'fa-id-badge', title: 'بيانات الملف التعريفي للجمعية',
       fields: [['item', 'البند *', S, ['الاسم', 'رقم الترخيص', 'الرؤية', 'الرسالة', 'القيم', 'الأهداف', 'العنوان', 'وسائل التواصل', 'أخرى']], ['value', 'القيمة / التفصيل *', A], ['file', 'مرفق', F]] },
@@ -3796,26 +3797,81 @@
       fields: [['party', 'الشريك / الجهة *', T], ['agreement', 'نوع الاتفاق', T], ['data', 'البيانات المشتركة', A], ['access', 'صلاحية الوصول', S, ['قراءة', 'قراءة وإدخال', 'إدارة']], ['reviewDate', 'تاريخ المراجعة', D], ['file', 'مرفق', F]] },
 
     { id: 'trainingX', nav: 'الدورات التدريبية', icon: 'fa-chalkboard-user', title: 'الدورات التدريبية',
-      fields: [['course', 'الدورة *', T], ['trainer', 'المدرب', T], ['date', 'التاريخ', D], ['hours', 'الساعات', N], ['count', 'عدد المشاركين', N], ['file', 'الشهادات / التوثيق', F]] },
+      fields: [['course', 'الدورة *', T], ['audience', 'الفئة', S, ['الموظفين', 'المستفيدين']], ['trainer', 'المدرب', T], ['date', 'التاريخ', D], ['hours', 'الساعات', N], ['count', 'عدد المشاركين', N], ['file', 'الشهادات / التوثيق', F]] },
 
-    { id: 'eventsX', nav: 'اللقاءات والفعاليات', icon: 'fa-calendar-star', title: 'اللقاءات والفعاليات المائية', intro: calHtml,
-      fields: [['event', 'الفعالية *', T], ['kind', 'النوع', S, ['لقاء', 'فعالية', 'ورشة', 'حملة']], ['date', 'التاريخ', D], ['place', 'المكان', T], ['count', 'الحضور', N], ['file', 'التوثيق', F]] },
+    { id: 'eventsX', nav: 'اللقاءات والفعاليات', icon: 'fa-calendar-star', title: 'الملتقيات والفعاليات التخصصية', intro: calHtml,
+      fields: [['event', 'الفعالية *', T], ['kind', 'النوع', S, ['ملتقى', 'مؤتمر', 'لقاء', 'فعالية', 'مبادرة', 'ورشة', 'حملة']], ['date', 'التاريخ', D], ['place', 'المكان', T], ['count', 'الحضور', N], ['file', 'التوثيق', F]] },
 
-    { id: 'beneficiaryX', nav: 'ملف المستفيد', icon: 'fa-user-group', title: 'ملف المستفيد',
+    { id: 'beneficiaryX', nav: 'ملف المستفيد', icon: 'fa-user-group', title: 'شؤون المستفيدين — السجل وآلية التقديم',
+      intro: () => `<div class="free-banner" style="display:block"><strong>طريقة التقديم</strong><ol style="padding-right:20px;margin-top:6px"><li>من قائمة «إدارة المشاريع» افتح «طلبات المستفيد».</li><li>اختر القسم: صهريج، أو عبوات، أو ثلاجات / آبار / محطة.</li><li>عبّئ الاسم ورقم الجوال والحي والموقع، وأرفق الإيصال إن طُلب.</li><li>أرسل الطلب واحتفظ برقمه، وتتم متابعته في «رحلة تسليم المستفيد».</li></ol></div>`,
       fields: [['name', 'الاسم *', T], ['nid', 'رقم الهوية', T], ['phone', 'الجوال', T], ['district', 'الحي', T], ['service', 'الخدمة', S, ['صهريج', 'عبوات', 'ثلاجة', 'بئر', 'أخرى']], ['family', 'عدد الأفراد', N], ['date', 'تاريخ التسجيل', D], ['notes', 'ملاحظات', A], ['file', 'مرفق', F]] }
+    ,{ id: 'kpiX', nav: 'المتابعة ومؤشرات الأداء', icon: 'fa-chart-line', title: 'المتابعة ومؤشرات الأداء (KPIs)',
+      desc: 'المستهدف والمتحقق ونسبة الإنجاز لكل إدارة.',
+      fields: [['dept', 'الإدارة *', S, ['الإدارة التنفيذية', 'إدارة المشاريع', 'الإدارة المالية', 'العلاقات العامة والإعلام', 'الموارد البشرية']], ['indicator', 'المؤشر *', T], ['period', 'الفترة', T], ['target', 'المستهدف *', N], ['actual', 'المتحقق', N], ['progress', 'سير العمل', S, STATUS]],
+      computed: [['نسبة الإنجاز', r => Number(r.target) > 0 ? Math.round(Number(r.actual || 0) / Number(r.target) * 100) + '%' : '-']] },
+    { id: 'govWaterX', nav: 'حوكمة المشاريع', icon: 'fa-handshake-angle', title: 'حوكمة تنفيذ المشاريع مع الجمعيات التخصصية في سقيا الماء',
+      fields: [['project', 'المشروع *', T], ['partner', 'الجمعية المتعاونة *', T], ['procedure', 'الإجراء / الضابط', A], ['owner', 'المسؤول', S, emps], ['status', 'الحالة', S, STATUS], ['file', 'الشاهد', F]] },
+    { id: 'govStudyX', nav: 'حوكمة الدراسات', icon: 'fa-clipboard-check', title: 'حوكمة الدراسات الميدانية',
+      fields: [['study', 'الدراسة *', T], ['procedure', 'إجراء الحوكمة', A], ['reviewer', 'المراجع', T], ['date', 'تاريخ المراجعة', D], ['status', 'الحالة', S, STATUS], ['file', 'مرفق', F]] },
+    { id: 'govReqX', nav: 'متطلبات الإسناد', icon: 'fa-list-check', title: 'متطلبات الإسناد لدى الجهات الحكومية',
+      fields: [['entity', 'الجهة الحكومية *', T], ['requirement', 'المتطلب *', T], ['terms', 'الشروط', A], ['docs', 'المستندات المطلوبة', A], ['how', 'آلية التقديم', T], ['status', 'الاستيفاء', S, ['غير مستوفى', 'قيد الاستيفاء', 'مستوفى']], ['file', 'مرفق', F]] },
+    { id: 'attendanceX', nav: 'الحضور والشهادات', icon: 'fa-certificate', title: 'سجلات الحضور والشهادات',
+      fields: [['session', 'الاجتماع / الدورة *', T], ['person', 'الاسم *', T], ['audience', 'الفئة', S, ['موظف', 'مستفيد', 'عضو']], ['date', 'التاريخ', D], ['attend', 'الحضور', S, ['حاضر', 'غائب', 'معتذر']], ['file', 'الشهادة', F]] },
+    { id: 'fieldFollowX', nav: 'المتابعة الميدانية', icon: 'fa-location-dot', title: 'المتابعة الميدانية لتنفيذ المشاريع',
+      fields: [['project', 'المشروع *', S, () => state.projects.map(p => p.name)], ['date', 'تاريخ الزيارة *', D], ['site', 'الموقع', T], ['visitor', 'المتابع', S, emps], ['progress', 'الإنجاز %', N], ['notes', 'الملاحظات والمعوقات', A], ['photo', 'صورة / تقرير', F]] },
+    { id: 'booksX', nav: 'الدراسات والكراسات', icon: 'fa-book', title: 'الدراسات وكراسات المشاريع',
+      fields: [['kind', 'النوع *', S, ['دراسة فنية', 'دراسة جدوى', 'كراسة الشروط والمواصفات']], ['title', 'العنوان *', T], ['project', 'المشروع', T], ['owner', 'المعدّ', T], ['status', 'الحالة', S, ['مسودة', 'قيد المراجعة', 'معتمدة', 'مطروحة']], ['file', 'الملف', F]] },
+    { id: 'finReportsX', nav: 'التقارير المالية', icon: 'fa-chart-pie', title: 'التقارير المالية الدورية',
+      fields: [['type', 'دورية التقرير *', S, ['شهري', 'ربع سنوي', 'نصف سنوي', 'سنوي']], ['year', 'السنة *', N], ['period', 'الفترة (مثال: الربع الأول)', T], ['status', 'الحالة', S, ['مسودة', 'قيد المراجعة', 'معتمد']], ['file', 'ملف التقرير', F]] },
+    { id: 'purchasesX', nav: 'المشتريات والمبيعات', icon: 'fa-cart-flatbed', title: 'المشتريات والمبيعات',
+      fields: [['type', 'نوع المستند *', S, ['أمر شراء', 'عرض سعر', 'فاتورة مورد', 'سجل مبيعات']], ['number', 'الرقم', T], ['party', 'المورد / العميل *', T], ['date', 'التاريخ', D], ['amount', 'المبلغ (ر.س) *', N], ['status', 'الحالة', S, ['جديد', 'معتمد', 'مدفوع', 'ملغى']], ['file', 'المستند', F]],
+      group: ['type', 'amount'] },
+    { id: 'donationsX', nav: 'التبرعات ومصارفها', icon: 'fa-hand-holding-dollar', title: 'التبرعات ومصارفها',
+      fields: [['date', 'التاريخ *', D], ['donor', 'المتبرع', T], ['amount', 'المبلغ (ر.س) *', N], ['channel', 'طريقة التبرع', S, ['تحويل بنكي', 'المتجر الإلكتروني', 'نقاط بيع', 'أخرى']], ['purpose', 'المصرف *', S, ['سقيا المساجد', 'سقيا الأسر', 'سقيا الحجاج والمعتمرين', 'الأجهزة والثلاجات', 'الآبار والمحطات', 'تبرع عام', 'الأوقاف']], ['project', 'المشروع', T], ['file', 'سند القبض', F]],
+      group: ['purpose', 'amount'] },
+    { id: 'cashX', nav: 'القوائم المالية والموازنة', icon: 'fa-money-bill-trend-up', title: 'التدفقات النقدية',
+      fields: [['year', 'السنة *', N], ['activity', 'النشاط *', S, ['تشغيلي', 'استثماري', 'تمويلي']], ['item', 'البند *', T], ['direction', 'الاتجاه', S, ['داخل', 'خارج']], ['amount', 'المبلغ (ر.س) *', N]],
+      summary: rows => rows.length ? ['تشغيلي', 'استثماري', 'تمويلي'].map(a => [`صافي التدفق ال${a} (كل السنوات)`, rows.filter(r => r.activity === a).reduce((s, r) => s + (r.direction === 'خارج' ? -1 : 1) * Number(r.amount || 0), 0)]) : [] },
+    { id: 'budgetX', nav: 'الموازنة التقديرية', icon: 'fa-calculator', title: 'الموازنة التقديرية',
+      fields: [['year', 'السنة *', N], ['kind', 'النوع', S, ['إيرادات', 'مصروفات']], ['item', 'البند *', T], ['estimated', 'التقديري (ر.س) *', N], ['actual', 'الفعلي (ر.س)', N]],
+      computed: [['المتبقي', r => (Number(r.estimated || 0) - Number(r.actual || 0)).toLocaleString('ar-SA')], ['نسبة التحقق', r => Number(r.estimated) > 0 ? Math.round(Number(r.actual || 0) / Number(r.estimated) * 100) + '%' : '-']] },
+    { id: 'storeX', nav: 'المتجر والاستثمار', icon: 'fa-store', title: 'المتجر الإلكتروني',
+      fields: [['type', 'العملية *', S, ['مبيعات المتجر', 'تبرع عبر المتجر']], ['date', 'التاريخ', D], ['desc', 'البيان *', T], ['amount', 'المبلغ (ر.س) *', N], ['file', 'مرفق', F]],
+      group: ['type', 'amount'] },
+    { id: 'investX', nav: 'الاستثمار', icon: 'fa-seedling', title: 'المحافظ والأصول الاستثمارية وعوائدها',
+      fields: [['asset', 'الأصل / المحفظة *', T], ['type', 'النوع', S, ['محفظة', 'عقار', 'وقف', 'وديعة', 'أخرى']], ['value', 'القيمة (ر.س) *', N], ['ret', 'العائد (ر.س)', N], ['date', 'التاريخ', D], ['file', 'مرفق', F]],
+      computed: [['نسبة العائد', r => Number(r.value) > 0 ? (Number(r.ret || 0) / Number(r.value) * 100).toFixed(1) + '%' : '-']] },
+    { id: 'partnersX', nav: 'الشراكات', icon: 'fa-handshake', title: 'الشراكات ومذكرات التفاهم',
+      fields: [['party', 'الجهة *', T], ['sector', 'القطاع', S, ['حكومي', 'خاص', 'غير ربحي']], ['kind', 'النوع', S, ['شراكة', 'مذكرة تفاهم']], ['from', 'من تاريخ', D], ['to', 'إلى تاريخ', D], ['scope', 'مجال التعاون', A], ['status', 'الحالة', S, ['قيد الإعداد', 'سارية', 'منتهية']], ['file', 'نسخة الاتفاقية', F]] },
+    { id: 'webX', nav: 'الموقع والمحتوى', icon: 'fa-globe', title: 'الموقع الإلكتروني وإدارة المحتوى',
+      intro: () => `<p style="margin-bottom:14px"><a class="btn-sm btn-teal" href="https://www.ghadq.org.sa/" target="_blank" rel="noopener">فتح الموقع الرسمي</a></p>`,
+      fields: [['kind', 'نوع المحتوى *', S, ['خبر', 'تحديث', 'قصة أثر']], ['title', 'العنوان *', T], ['date', 'التاريخ', D], ['body', 'النص', A], ['status', 'حالة النشر', S, ['مسودة', 'جاهز', 'منشور']], ['file', 'صورة / مرفق', F]] }
   ];
 
+
   /* ===== محرك النماذج والجداول ===== */
-  function readFile(f) {
-    return new Promise(res => {
-      if (!f) return res(null);
-      if (f.size > 600 * 1024) return res({ name: f.name, data: null });
-      const r = new FileReader();
-      r.onload = () => res({ name: f.name, data: r.result });
-      r.onerror = () => res({ name: f.name, data: null });
-      r.readAsDataURL(f);
-    });
+  const openDB = () => new Promise((res, rej) => {
+    const q = indexedDB.open('ghadq_files', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('files');
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  });
+  async function readFile(f) {
+    if (!f) return null;
+    try {
+      const db = await openDB(), key = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      await new Promise((res, rej) => { const t = db.transaction('files', 'readwrite'); t.objectStore('files').put(f, key); t.oncomplete = res; t.onerror = t.onabort = () => rej(t.error); });
+      return { name: f.name, key };
+    } catch (_) { showToast('تعذر حفظ المرفق في هذا المتصفح'); return { name: f.name, data: null }; }
   }
+  window.gxOpenFile = async (key, name) => {
+    const db = await openDB();
+    const q = db.transaction('files').objectStore('files').get(key);
+    q.onsuccess = () => {
+      if (!q.result) return showToast('المرفق غير موجود على هذا الجهاز');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(q.result); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
+  };
   const fid = (m, k) => `gx_${m.id}_${k}`;
   function opts(f) { const o = typeof f[3] === 'function' ? f[3]() : (f[3] || []); return o.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(''); }
   function fieldHtml(m, f) {
@@ -3827,6 +3883,7 @@
     return `<div class="field-group"><label>${esc(f[1])}</label>${inp}</div>`;
   }
   function cell(f, v) {
+    if (f[2] === F && v && v.key) return `<button type="button" class="btn-sm btn-light" data-file="${esc(v.key)}" data-name="${esc(v.name)}" onclick="gxOpenFile(this.dataset.file,this.dataset.name)">${esc(v.name)}</button>`;
     if (f[2] === F) return v ? (v.data ? `<a class="btn-sm btn-light" href="${v.data}" download="${esc(v.name)}">${esc(v.name)}</a>` : `<small>${esc(v.name)}</small>`) : '-';
     return esc(v == null || v === '' ? '-' : v);
   }
@@ -3836,8 +3893,10 @@
         <div class="form-grid-3">${m.fields.map(f => fieldHtml(m, f)).join('')}</div>
         <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-plus"></i> إضافة</button>
         <button type="button" class="btn-sm btn-green" id="gxx_${m.id}"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+        ${m.pdf ? `<button type="button" class="btn-sm btn-rose" id="gxp_${m.id}"><i class="fa-solid fa-file-pdf"></i> تصدير السجل PDF</button>` : ''}
       </form>
-      <div class="table-wrap"><table class="data-table"><thead><tr>${m.fields.map(f => `<th>${esc(f[1].replace(' *', ''))}</th>`).join('')}<th>حذف</th></tr></thead><tbody id="gxt_${m.id}"></tbody></table></div>`;
+      <div class="kpi-grid-4" id="gxs_${m.id}" style="margin-bottom:12px"></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr>${m.fields.map(f => `<th>${esc(f[1].replace(' *', ''))}</th>`).join('')}${(m.computed || []).map(c => `<th>${c[0]}</th>`).join('')}<th>حذف</th></tr></thead><tbody id="gxt_${m.id}"></tbody></table></div>`;
     document.getElementById('gxf_' + m.id).addEventListener('submit', async e => {
       e.preventDefault();
       const r = { id: Date.now() };
@@ -3857,6 +3916,16 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data), 'بيانات');
       XLSX.writeFile(wb, `${m.id}_${getTodayISO()}.xlsx`);
     };
+    if (m.pdf) document.getElementById('gxp_' + m.id).onclick = () => {
+      const rows = X[m.id] || [];
+      if (!rows.length) return showToast('لا توجد بيانات');
+      if (!window.html2pdf) return showToast('تعذر تحميل مكتبة PDF');
+      const cols = m.fields.filter(f => f[2] !== F);
+      const el = document.createElement('div');
+      el.dir = 'rtl';
+      el.innerHTML = `<h2 style="color:#303f92;margin-bottom:10px">سجل المانحين — جمعية غدق لسقيا الماء</h2>` + rows.map((r, i) => `<table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px;page-break-inside:avoid">${cols.map(f => `<tr><th style="border:1px solid #cbd5e1;padding:4px;width:30%;text-align:right">${esc(f[1].replace(' *', ''))}</th><td style="border:1px solid #cbd5e1;padding:4px">${esc(r[f[0]] || '-')}</td></tr>`).join('')}</table>`).join('');
+      html2pdf().set({ margin: 10, filename: `سجل_المانحين_${getTodayISO()}.pdf`, html2canvas: { scale: 2 } }).from(el).save();
+    };
     render(m);
   }
   function render(m) {
@@ -3865,10 +3934,13 @@
     // تحديث القوائم الديناميكية (الموظفون)
     m.fields.forEach(f => { if (f[2] === S && typeof f[3] === 'function') { const el = document.getElementById(fid(m, f[0])); if (el) { const p = el.value; el.innerHTML = opts(f); if (p) el.value = p; } } });
     const rows = X[m.id] || [];
-    tb.innerHTML = rows.length ? rows.map(r => `<tr>${m.fields.map(f => `<td>${cell(f, r[f[0]])}</td>`).join('')}<td><button type="button" class="btn-sm btn-rose" onclick="gxDel('${m.id}',${r.id})">حذف</button></td></tr>`).join('')
-      : `<tr><td colspan="${m.fields.length + 1}" style="text-align:center;padding:18px;color:#64748b">لا توجد سجلات.</td></tr>`;
+    let sums = m.summary ? m.summary(rows) : [];
+    if (m.group) sums = Object.entries(rows.reduce((a, r) => { a[r[m.group[0]]] = (a[r[m.group[0]]] || 0) + Number(r[m.group[1]] || 0); return a; }, {}));
+    document.getElementById('gxs_' + m.id).innerHTML = sums.map(s => `<div class="kpi-card"><div class="kpi-label">${esc(s[0])}</div><div class="kpi-value">${Number(s[1]).toLocaleString('ar-SA')} <small>ر.س</small></div></div>`).join('');
+    tb.innerHTML = rows.length ? rows.map(r => `<tr>${m.fields.map(f => `<td>${cell(f, r[f[0]])}</td>`).join('')}${(m.computed || []).map(c => `<td><strong>${c[1](r)}</strong></td>`).join('')}<td><button type="button" class="btn-sm btn-rose" onclick="gxDel('${m.id}',${r.id})">حذف</button></td></tr>`).join('')
+      : `<tr><td colspan="${m.fields.length + 1 + (m.computed || []).length}" style="text-align:center;padding:18px;color:#64748b">لا توجد سجلات.</td></tr>`;
   }
-  window.gxDel = (mid, id) => { X[mid] = (X[mid] || []).filter(r => r.id !== id); persist(); const m = ALL.find(x => x.id === mid); if (m) render(m); showToast('تم الحذف'); };
+  window.gxDel = (mid, id) => { if (!confirm('تأكيد الحذف؟')) return; X[mid] = (X[mid] || []).filter(r => r.id !== id); persist(); const m = ALL.find(x => x.id === mid); if (m) render(m); renderAll(); showToast('تم الحذف'); };
 
   /* ===== حقن الصفحات والتنقل ===== */
   const main = document.querySelector('main.page-container');
@@ -3888,14 +3960,25 @@
   });
 
   /* ===== شريط التنقل المجمّع ===== */
+  // دمج الصفحات المترابطة في صفحة واحدة
+  [['governance', ['govWaterX', 'digGovX', 'govStudyX']],
+   ['gx-govPrepX', ['govReqX', 'govProjectsX']],
+   ['gx-meetingsX', ['trainingX', 'attendanceX']],
+   ['plans-impact', ['studiesX']],
+   ['custody', ['advancesX']],
+   ['gx-cashX', ['budgetX']],
+   ['gx-storeX', ['investX']]].forEach(([to, from]) => from.forEach(id => {
+    const target = document.getElementById('view-' + to), src = document.getElementById('view-gx-' + id);
+    while (src.firstChild) target.appendChild(src.firstChild);
+    src.remove();
+  }));
+
   const GROUPS = [
-    ['الأساسيات والإدارة', 'fa-layer-group', [['home', 'الواجهة الأساسية'], ['admin', 'الداشبورد'], ['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['drivers', 'المناديب', 'tanker'], ['orders', 'الطلبات', 'tanker'], ['donors-office', 'الداعمون والمكتبية']]],
-    ['المشاريع والميدان', 'fa-diagram-project', [['gx-projectsX', 'المشاريع والأكواد'], ['field-projects', 'الميدان والمشاريع'], ['gx-donorsX', 'الجهات المانحة'], ['plans-impact', 'الخطط والأثر'], ['gx-beneficiaryX', 'ملف المستفيد']]],
-    ['التقارير والملف التعريفي', 'fa-file-lines', [['gx-reportsX', 'متطلبات التقرير السنوي والملف التعريفي']]],
-    ['العُهد والسلف', 'fa-wallet', [['custody', 'العُهد'], ['gx-advancesX', 'سلف الموظفين']]],
-    ['الإسناد الحكومي', 'fa-landmark', [['gx-govPrepX', 'ملف تجهيز الإسناد الحكومي'], ['gx-govProjectsX', 'ملفات المشاريع للإسناد الحكومي']]],
-    ['اللقاءات والفعاليات', 'fa-people-roof', [['gx-meetingsX', 'الاجتماعات'], ['gx-trainingX', 'الدورات التدريبية'], ['gx-eventsX', 'اللقاءات والفعاليات وتقويم المياه']]],
-    ['الحوكمة والتحول الرقمي', 'fa-shield-halved', [['governance', 'الحوكمة والشواهد'], ['gx-digGovX', 'حوكمة العمليات الرقمية'], ['gx-digitalX', 'التحول الرقمي'], ['gx-studiesX', 'الدراسات التخصصية']]]
+    ['الرئيسية', 'fa-house', [['home', 'صفحة العنوان'], ['admin', 'لوحة المعلومات']]],
+    ['الإدارة التنفيذية', 'fa-user-tie', [['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['gx-kpiX', 'المتابعة ومؤشرات الأداء'], ['gx-donorsX', 'المانحين'], ['donors-office', 'الداعمون والمكتبية'], ['gx-digitalX', 'التحول الرقمي'], ['governance', 'الحوكمة'], ['gx-govPrepX', 'الإسناد الحكومي والمتطلبات'], ['gx-meetingsX', 'الاجتماعات والدورات'], ['plans-impact', 'الخطط والدراسات']]],
+    ['إدارة المشاريع', 'fa-diagram-project', [['orders', 'طلبات المستفيد'], ['gx-beneficiaryX', 'شؤون المستفيدين'], ['journey', 'رحلة تسليم المستفيد'], ['drivers', 'التسليم الميداني والمناديب'], ['gx-projectsX', 'مشاريع الجمعية والأكواد'], ['gx-fieldFollowX', 'المتابعة الميدانية'], ['field-projects', 'التحديثات وملفات المشاريع'], ['gx-booksX', 'الدراسات وكراسات المشاريع']]],
+    ['الإدارة المالية', 'fa-wallet', [['gx-finReportsX', 'التقارير وميزان المراجعة'], ['custody', 'العُهد والسُلف'], ['gx-purchasesX', 'المشتريات والمبيعات'], ['gx-donationsX', 'التبرعات ومصارفها'], ['gx-cashX', 'القوائم المالية والموازنة'], ['warehouse', 'المخزون والمستودعات'], ['gx-storeX', 'المتجر والاستثمار']]],
+    ['العلاقات العامة والإعلام', 'fa-bullhorn', [['gx-reportsX', 'التقارير والملف التعريفي'], ['gx-eventsX', 'الملتقيات والفعاليات'], ['gx-partnersX', 'الشراكات ومذكرات التفاهم'], ['gx-webX', 'الموقع وإدارة المحتوى']]]
   ];
   const gnav = document.getElementById('gx-nav');
   gnav.innerHTML = GROUPS.map((g, gi) => `<div class="gx-group" data-g="${gi}"><button type="button" class="nav-pill gx-gbtn"><i class="fa-solid ${g[1]}"></i> ${g[0]} <i class="fa-solid fa-chevron-down" style="font-size:.65rem"></i></button><div class="gx-menu">${g[2].map(i => `<button type="button" class="gx-item" data-view="${i[0]}" data-sub="${i[2] || ''}">${i[1]}</button>`).join('')}</div></div>`).join('');
@@ -3966,6 +4049,412 @@
   const oRA = window.renderAll;
   window.renderAll = function () { oRA(); dash(); };
   markNav('home');
+  renderAll();
+})();
+</script>
+<script>
+/* ===== المستودعات (آلية warch) + رحلة المستفيد + المالية + الداشبورد ===== */
+(function () {
+  const KEY = 'ghadq_stock_v1';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => Number(n || 0).toLocaleString('ar-SA');
+  const $ = id => document.getElementById(id);
+  const today = () => getTodayISO();
+  const DONE = 'تم التسليم';
+
+  const initial = () => ({
+    role: 'admin', wh: 20000, car: 5000, fld: 0, perBundle: 40,
+    orders: [{ id: 1, date: today(), site: 'الفرع الشمالي', qty: 2000, driver: 'فهد', recv: 'أحمد', st: 'جاهز للتسليم', ref: '' }],
+    logs: [
+      { date: today(), act: '1- تعبئة مستودع الجمعية', qty: 20000, info: 'رصيد أولي' },
+      { date: today(), act: '2- تحميل للسيارة', qty: 5000, info: 'رصيد أولي' }
+    ],
+    moves: [], journey: {}, ledger: []
+  });
+  let W = initial();
+  try { W = Object.assign(W, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {}
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(W)); } catch (_) { showToast('تعذر الحفظ: مساحة التخزين ممتلئة'); } };
+  const addon = k => { try { return JSON.parse(localStorage.getItem('ghadq_addon_v1') || '{}')[k] || []; } catch (_) { return []; } };
+
+  const main = document.querySelector('main.page-container');
+  function page(id, html) {
+    const s = document.createElement('section');
+    s.id = 'view-' + id; s.className = 'view-section'; s.innerHTML = html;
+    main.appendChild(s);
+    return s;
+  }
+  const table = (heads, bodyId) => `<div class="table-wrap"><table class="data-table"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody id="${bodyId}"></tbody></table></div>`;
+  const empty = (n, t) => `<tr><td colspan="${n}" style="text-align:center;padding:18px;color:#64748b">${t || 'لا توجد سجلات.'}</td></tr>`;
+  const kpi = (label, value, sub, color) => `<div class="kpi-card" style="--accent:${color || 'var(--sky-blue)'}"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub || ''}</div></div>`;
+  const field = (label, html) => `<div class="field-group"><label>${label}</label>${html}</div>`;
+  const inp = (id, type, extra) => `<input id="${id}" type="${type}" class="field-input" ${extra || ''}>`;
+  function excel(rows, name) {
+    if (!rows.length) return showToast('لا توجد بيانات');
+    if (!window.XLSX) return showToast('تعذر تحميل مكتبة Excel');
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'بيانات');
+    XLSX.writeFile(wb, `${name}_${today()}.xlsx`);
+  }
+
+  /* =================== المستودعات =================== */
+  page('warehouse', `
+    <div class="card-box">
+      <h2 class="section-heading"><i class="fa-solid fa-warehouse"></i> المخزون والمستودعات</h2>
+      <p class="section-sub">عبوات 200 مل بالدفعات الثلاث، وجرد بقية المواد، مع الربط بالطلبات والمشاريع.</p>
+      <div class="report-controls-bar" style="margin-bottom:16px">
+        <strong>الصلاحية:</strong>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn" data-role="admin">الأدمن</button>
+          <button type="button" class="mode-btn" data-role="driver">مندوب النقل</button>
+          <button type="button" class="mode-btn" data-role="delivery">مسؤول التسليم</button>
+        </div>
+        <label class="wh-admin" style="font-weight:700;font-size:.85rem">العبوات في الربطة: <input type="number" id="wh_per" class="control-input" min="1" style="width:90px"></label>
+        <button type="button" class="btn-sm btn-rose wh-admin" id="wh_reset">تصفير</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-tile"><div class="stat-num" id="b_wh">0</div><div class="stat-lbl">1- مستودع الجمعية (عبوة 200 مل)</div></div>
+        <div class="stat-tile"><div class="stat-num" id="b_car">0</div><div class="stat-lbl">2- بالسيارة</div></div>
+        <div class="stat-tile"><div class="stat-num" id="b_fld">0</div><div class="stat-lbl">3- التوزيع الميداني</div></div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="report-controls-bar" style="margin-bottom:12px">
+        <strong>تصفية التاريخ:</strong>
+        <label>من: <input type="date" id="f_from" class="control-input"></label>
+        <label>إلى: <input type="date" id="f_to" class="control-input"></label>
+        <button type="button" class="btn-sm btn-light" id="f_all">الكل</button>
+        <span class="badge badge-confirmed" id="sum_orders"></span>
+        <span class="badge badge-bottle" id="sum_logs"></span>
+        <button type="button" class="btn-sm btn-green" id="wh_xlsx"><i class="fa-solid fa-file-excel"></i> تصدير الحركات</button>
+      </div>
+      <strong id="updates_title"></strong>
+      <ul id="updates_list" style="padding-right:20px;max-height:200px;overflow:auto;font-size:.9rem"></ul>
+    </div>
+
+    <div class="card-box" id="sec_stock">
+      <h3 class="section-heading">تعبئة المستودع / تحميل للسيارة (200 مل)</h3>
+      <div class="form-grid-2">
+        ${field('الحركة', '<select id="s_type" class="field-select"><option value="refill">1- تعبئة مستودع الجمعية</option><option value="load">2- تحميل من المستودع إلى السيارة</option></select>')}
+        ${field('عدد العبوات', inp('s_qty', 'number', 'min="1" placeholder="مثال 2500"'))}
+        ${field('التاريخ', inp('s_date', 'date'))}
+        ${field('ملاحظة / سيارة', inp('s_note', 'text'))}
+      </div>
+      <button type="button" class="btn-sm btn-blue" id="s_go">تنفيذ</button>
+      <div id="s_msg" style="margin-top:8px;font-weight:700"></div>
+    </div>
+
+    <div class="card-box" id="sec_order">
+      <h3 class="section-heading">إضافة طلب (200 مل)</h3>
+      <div class="form-grid-3">
+        ${field('الموقع / الجهة', inp('o_site', 'text'))}
+        ${field('عدد العبوات', inp('o_qty', 'number', 'min="1"'))}
+        ${field('التاريخ', inp('o_date', 'date'))}
+        ${field('النقل', inp('o_driver', 'text', 'value="فهد"'))}
+        ${field('التسليم', inp('o_recv', 'text', 'value="أحمد"'))}
+        ${field('المشروع المرتبط', '<select id="o_project" class="field-select"></select>')}
+      </div>
+      <button type="button" class="btn-sm btn-blue" id="o_go">إضافة الطلب</button>
+    </div>
+
+    <div class="card-box">
+      <h3 class="section-heading">طلبات الصرف (حسب التاريخ)</h3>
+      ${table(['#', 'التاريخ', 'الموقع', 'الكمية', 'المشروع / الطلب', 'النقل', 'التسليم', 'الحالة', 'إجراءات'], 't_orders')}
+    </div>
+    <div class="card-box">
+      <h3 class="section-heading">تقرير / سجل الحركات (حسب التاريخ)</h3>
+      ${table(['التاريخ', 'الحركة', 'الكمية (200 مل)', 'البيان'], 't_logs')}
+    </div>
+
+    <div class="card-box">
+      <h3 class="section-heading"><i class="fa-solid fa-boxes-stacked"></i> جرد بقية المواد (إدخال وصرف)</h3>
+      <div class="wh-admin">
+        <div class="form-grid-3">
+          ${field('المادة', inp('m_item', 'text', 'list="m_items" placeholder="ثلاجة، مضخة، خزان..."') + '<datalist id="m_items"></datalist>')}
+          ${field('الحركة', '<select id="m_type" class="field-select"><option>إدخال</option><option>صرف</option></select>')}
+          ${field('الكمية', inp('m_qty', 'number', 'min="1"'))}
+          ${field('التاريخ', inp('m_date', 'date'))}
+          ${field('الربط بطلب / مشروع', '<select id="m_link" class="field-select"></select>')}
+          ${field('ملاحظة', inp('m_note', 'text'))}
+        </div>
+        <button type="button" class="btn-sm btn-blue" id="m_go" style="margin-bottom:14px">تسجيل الحركة</button>
+      </div>
+      <div class="kpi-grid-4" id="m_balances"></div>
+      ${table(['التاريخ', 'المادة', 'الحركة', 'الكمية', 'الربط', 'ملاحظة'], 't_moves')}
+    </div>`);
+
+  const inRange = d => { const a = $('f_from').value, b = $('f_to').value; return !d || ((!a || d >= a) && (!b || d <= b)); };
+  const log = (act, qty, info, date) => W.logs.unshift({ date: date || today(), act, qty, info });
+  const nextId = () => W.orders.reduce((m, o) => Math.max(m, o.id), 0) + 1;
+  const reserved = () => W.orders.filter(o => o.st !== DONE).reduce((s, o) => s + o.qty, 0);
+  const refKey = o => `${o.id}|${o.phone || ''}`;
+  const linked = key => W.orders.find(o => o.ref === key);
+
+  function deliver(o) {
+    if (o.st === DONE) return true;
+    if (W.car < o.qty) { showToast(`رصيد السيارة (${fmt(W.car)}) لا يكفي لتسليم ${fmt(o.qty)} عبوة — حمّل السيارة من المستودع أولاً`); return false; }
+    W.car -= o.qty; W.fld += o.qty; o.st = DONE;
+    log('3- توزيع ميداني (خصم من السيارة)', o.qty, `طلب #${o.id} - ${o.site}`);
+    if (o.ref) {
+      const sys = state.orders.find(x => refKey(x) === o.ref);
+      if (sys) { sys.status = 'تم التوصيل'; saveState(); }
+    }
+    persist();
+    return true;
+  }
+
+  function drawWarehouse() {
+    $('b_wh').textContent = fmt(W.wh); $('b_car').textContent = fmt(W.car); $('b_fld').textContent = fmt(W.fld);
+    $('wh_per').value = W.perBundle;
+    document.querySelectorAll('#view-warehouse [data-role]').forEach(b => b.classList.toggle('active', b.dataset.role === W.role));
+    document.querySelectorAll('#view-warehouse .wh-admin').forEach(e => e.style.display = W.role === 'admin' ? '' : 'none');
+    $('sec_stock').style.display = W.role === 'delivery' ? 'none' : '';
+    $('sec_order').style.display = W.role === 'admin' ? '' : 'none';
+
+    const keep = (id, html) => { const el = $(id), v = el.value; el.innerHTML = html; if (v) el.value = v; };
+    const projects = state.projects.map(p => `<option>${esc(p.name)}</option>`).join('');
+    keep('o_project', '<option value="">— بدون —</option>' + projects);
+    keep('m_link', '<option value="">— بدون —</option>' + projects + state.orders.map(o => `<option>طلب #${esc(o.id)}</option>`).join(''));
+
+    const orders = W.orders.filter(o => inRange(o.date)), logs = W.logs.filter(l => inRange(l.date));
+    $('t_orders').innerHTML = orders.map(o => {
+      const b = (act, cls, label) => `<button type="button" class="btn-sm ${cls}" data-act="${act}" data-id="${o.id}">${label}</button> `;
+      let acts = '';
+      if (o.st !== DONE) {
+        if (W.role !== 'delivery') acts += b('way', 'btn-blue', 'في الطريق') + b('ready', 'btn-amber', 'جاهز');
+        if (W.role !== 'driver') acts += b('done', 'btn-green', 'تأكيد التسليم');
+        if (W.role === 'admin') acts += b('edit', 'btn-light', 'تعديل الكمية');
+      }
+      if (W.role === 'admin') acts += b('del', 'btn-rose', 'حذف');
+      const link = o.ref ? 'طلب #' + o.ref.split('|')[0] : (o.project || '-');
+      return `<tr><td>${o.id}</td><td>${esc(o.date)}</td><td>${esc(o.site)}</td><td>${fmt(o.qty)}</td><td>${esc(link)}</td><td>${esc(o.driver)}</td><td>${esc(o.recv)}</td><td><span class="badge ${o.st === DONE ? 'badge-done' : 'badge-pending'}">${esc(o.st)}</span></td><td>${acts || '-'}</td></tr>`;
+    }).join('') || empty(9);
+    $('t_logs').innerHTML = logs.map(l => `<tr><td>${esc(l.date)}</td><td>${esc(l.act)}</td><td>${fmt(l.qty)}</td><td>${esc(l.info)}</td></tr>`).join('') || empty(4);
+    $('sum_orders').textContent = `الطلبات: ${fmt(orders.reduce((s, o) => s + o.qty, 0))} عبوة`;
+    $('sum_logs').textContent = `الحركات: ${fmt(logs.reduce((s, l) => s + l.qty, 0))} عبوة`;
+    const a = $('f_from').value, z = $('f_to').value;
+    $('updates_title').textContent = `تحديثات التاريخ (${a || z ? `من ${a || 'البداية'} إلى ${z || 'النهاية'}` : 'كل التواريخ'}):`;
+    $('updates_list').innerHTML = logs.map(l => `<li>[${esc(l.date)}] ${esc(l.act)} — <strong>${fmt(l.qty)} عبوة (200 مل)</strong> (${esc(l.info)})</li>`).join('') || '<li>لا توجد تحديثات أو حركات مسجلة في هذا التاريخ.</li>';
+
+    const bal = balances();
+    $('m_items').innerHTML = Object.keys(bal).map(k => `<option value="${esc(k)}">`).join('');
+    $('m_balances').innerHTML = Object.entries(bal).map(([k, v]) => kpi(esc(k), fmt(v), 'الرصيد الحالي', 'var(--primary-teal)')).join('');
+    $('t_moves').innerHTML = W.moves.filter(m => inRange(m.date)).map(m => `<tr><td>${esc(m.date)}</td><td>${esc(m.item)}</td><td>${esc(m.type)}</td><td>${fmt(m.qty)}</td><td>${esc(m.link || '-')}</td><td>${esc(m.note || '-')}</td></tr>`).join('') || empty(6);
+  }
+  const balances = () => W.moves.reduce((a, m) => { a[m.item] = (a[m.item] || 0) + (m.type === 'إدخال' ? m.qty : -m.qty); return a; }, {});
+
+  ['s_date', 'o_date', 'm_date'].forEach(id => $(id).value = today());
+  ['f_from', 'f_to'].forEach(id => $(id).onchange = drawWarehouse);
+  $('f_all').onclick = () => { $('f_from').value = $('f_to').value = ''; drawWarehouse(); };
+  document.querySelectorAll('#view-warehouse [data-role]').forEach(b => b.onclick = () => { W.role = b.dataset.role; persist(); drawWarehouse(); });
+  $('wh_per').onchange = () => { const v = parseInt($('wh_per').value, 10); if (v > 0) { W.perBundle = v; persist(); } renderAll(); };
+  $('wh_reset').onclick = () => {
+    if (!confirm('سيتم مسح طلبات وحركات المستودع وإرجاع الأرصدة للبداية. متابعة؟')) return;
+    const f = initial();
+    Object.assign(W, { wh: f.wh, car: f.car, fld: 0, orders: [], logs: [], moves: [] });
+    persist(); renderAll();
+  };
+  $('wh_xlsx').onclick = () => excel(W.logs.filter(l => inRange(l.date)).map(l => ({ 'التاريخ': l.date, 'الحركة': l.act, 'الكمية': l.qty, 'البيان': l.info })), 'حركات_المستودع');
+  $('s_go').onclick = () => {
+    const msg = $('s_msg'), q = parseInt($('s_qty').value, 10), dt = $('s_date').value || today(), info = $('s_note').value || '-';
+    if (!q || q <= 0) { msg.textContent = 'اكتب رقم صحيح'; return; }
+    if ($('s_type').value === 'refill') { W.wh += q; log('1- تعبئة مستودع الجمعية', q, info, dt); msg.textContent = `تمت تعبئة المستودع بـ ${fmt(q)} عبوة`; }
+    else {
+      if (W.wh < q) { msg.textContent = 'رصيد المستودع لا يكفي'; return; }
+      W.wh -= q; W.car += q; log('2- تحميل للسيارة', q, info, dt); msg.textContent = `تم تحميل ${fmt(q)} عبوة للسيارة`;
+    }
+    $('s_qty').value = ''; persist(); renderAll();
+  };
+  $('o_go').onclick = () => {
+    const q = parseInt($('o_qty').value, 10);
+    if (!q || q <= 0) return showToast('اكتب عدد العبوات');
+    const o = { id: nextId(), date: $('o_date').value || today(), site: $('o_site').value || 'موقع توزيع', qty: q, driver: $('o_driver').value || 'فهد', recv: $('o_recv').value || 'أحمد', project: $('o_project').value, st: 'جديد', ref: '' };
+    W.orders.unshift(o); log('إنشاء طلب #' + o.id, q, o.site, o.date);
+    $('o_site').value = $('o_qty').value = ''; persist(); renderAll();
+  };
+  $('t_orders').onclick = e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const o = W.orders.find(x => x.id === Number(b.dataset.id)); if (!o) return;
+    const act = b.dataset.act;
+    if (act === 'way') o.st = 'في الطريق';
+    if (act === 'ready') o.st = 'جاهز للتسليم';
+    if (act === 'done' && !deliver(o)) return;
+    if (act === 'edit') { const n = parseInt(prompt('الكمية الجديدة (200 مل):', o.qty), 10); if (n > 0) o.qty = n; }
+    if (act === 'del') { if (!confirm('حذف الطلب #' + o.id + '؟')) return; W.orders = W.orders.filter(x => x !== o); }
+    persist(); renderAll();
+  };
+  $('m_go').onclick = () => {
+    const item = $('m_item').value.trim(), q = parseInt($('m_qty').value, 10), type = $('m_type').value;
+    if (!item || !q || q <= 0) return showToast('أدخل المادة والكمية');
+    if (type === 'صرف' && (balances()[item] || 0) < q) return showToast('الرصيد لا يكفي للصرف');
+    W.moves.unshift({ date: $('m_date').value || today(), item, type, qty: q, link: $('m_link').value, note: $('m_note').value });
+    $('m_qty').value = $('m_note').value = ''; persist(); renderAll();
+  };
+
+  /* =================== رحلة تسليم المستفيد =================== */
+  const STAGES = ['استقبال الطلب', 'التأكد من الطلب', 'الربط بالمخزون', 'تسليم العميل', 'تقييم الرحلة'];
+  page('journey', `
+    <div class="card-box">
+      <h2 class="section-heading"><i class="fa-solid fa-route"></i> رحلة تسليم المستفيد (5 مراحل)</h2>
+      <p class="section-sub">استقبال الطلب ← التأكد من الطلب ← الربط بالمخزون ← تسليم العميل ← تقييم الرحلة. طلبات العبوات تُخصم من المستودع تلقائياً.</p>
+      <div class="kpi-grid-4" id="j_kpi"></div>
+      ${table(['الطلب', 'المستفيد', 'الخدمة', 'المراحل', 'الإجراء التالي'], 't_journey')}
+    </div>`);
+
+  function journeys() {
+    const sys = state.orders.map(o => ({ key: refKey(o), id: o.id, name: o.customerName, type: o.serviceType === 'TANKER' ? 'صهريج' : 'عبوات', status: o.status, o }));
+    const ext = addon('ordersX').map(o => ({ key: 'EXT|' + o.id, id: 'EXT-' + String(o.id).slice(-4), name: o.name, type: o.kind, status: o.status, o: null }));
+    return sys.concat(ext).map(r => {
+      const j = W.journey[r.key] || {};
+      let step = j.step || 1;
+      if (r.status === 'تم التوصيل' || r.status === 'مكتمل') step = Math.max(step, 4);
+      else if (/مؤكد|^معتمد|بانتظار التوصيل|قيد التنفيذ/.test(r.status || '')) step = Math.max(step, 2);
+      const w = linked(r.key);
+      if (w) step = Math.max(step, w.st === DONE ? 4 : 3);
+      else if (r.type === 'عبوات' && step === 3) step = 2;
+      if (j.rating) step = 5;
+      return Object.assign(r, { step, rating: j.rating, comment: j.comment, w, rejected: r.status === 'مرفوض' });
+    });
+  }
+  function drawJourney() {
+    const list = journeys();
+    const rated = list.filter(r => r.rating);
+    $('j_kpi').innerHTML = kpi('إجمالي الرحلات', fmt(list.length), '', 'var(--primary-blue)') +
+      kpi('قيد المعالجة', fmt(list.filter(r => r.step < 4 && !r.rejected).length), 'قبل التسليم', 'var(--amber)') +
+      kpi('تم تسليمها', fmt(list.filter(r => r.step >= 4).length), '', 'var(--emerald)') +
+      kpi('متوسط التقييم', rated.length ? (rated.reduce((s, r) => s + r.rating, 0) / rated.length).toFixed(1) + ' / 5' : '-', `${fmt(rated.length)} تقييم`, 'var(--primary-teal)');
+    $('t_journey').innerHTML = list.map(r => {
+      const chips = STAGES.map((s, i) => `<span class="badge ${i < r.step ? 'badge-done' : 'badge-pending'}" style="margin:2px">${i + 1}. ${s}</span>`).join('');
+      const btn = (label, cls) => `<button type="button" class="btn-sm ${cls}" data-key="${esc(r.key)}">${label}</button>`;
+      let next;
+      if (r.rejected) next = '<span class="badge badge-rejected">مرفوض</span>';
+      else if (r.step === 1) next = btn('تأكيد الطلب', 'btn-blue');
+      else if (r.step === 2) next = btn(r.type === 'عبوات' ? `ربط بالمخزون (${fmt(r.o.quantity * W.perBundle)} عبوة)` : 'ربط / تخصيص', 'btn-teal');
+      else if (r.step === 3) next = btn('تأكيد التسليم', 'btn-green');
+      else if (r.step === 4) next = `<select class="control-select" data-rate="${esc(r.key)}"><option value="">قيّم الرحلة...</option>${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select>` + (r.type === 'عبوات' && !r.w ? '<div><small>سُلّم دون خصم من المخزون</small></div>' : '');
+      else next = `<span class="stars">${'★'.repeat(r.rating)}</span><div><small>${esc(r.comment || '')}</small></div>`;
+      return `<tr><td><strong>#${esc(r.id)}</strong></td><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${chips}</td><td>${next}</td></tr>`;
+    }).join('') || empty(5);
+  }
+  const setJ = (key, patch) => { W.journey[key] = Object.assign(W.journey[key] || {}, patch); persist(); };
+  $('t_journey').addEventListener('click', e => {
+    const b = e.target.closest('button[data-key]'); if (!b) return;
+    const r = journeys().find(x => x.key === b.dataset.key); if (!r) return;
+    if (r.step === 1) {
+      setJ(r.key, { step: 2 });
+      if (r.o) { r.o.status = 'مؤكد'; saveState(); }
+    } else if (r.step === 2) {
+      if (r.type === 'عبوات') {
+        const qty = r.o.quantity * W.perBundle, free = W.wh + W.car - reserved();
+        if (qty > free) return showToast(`المتاح غير المحجوز ${fmt(free)} عبوة فقط — عبّئ المستودع أولاً`);
+        const id = nextId();
+        W.orders.unshift({ id, date: r.o.date, site: `${r.name} - ${r.o.district}`, qty, driver: 'فهد', recv: 'أحمد', st: 'جديد', ref: r.key });
+        log('إنشاء طلب #' + id, qty, 'ربط طلب المستفيد #' + r.id);
+      }
+      setJ(r.key, { step: 3 });
+    } else if (r.step === 3) {
+      if (r.w && !deliver(r.w)) return;
+      setJ(r.key, { step: 4 });
+      if (r.o) { r.o.status = 'تم التوصيل'; saveState(); }
+    }
+    renderAll(); showToast('تم تحديث مرحلة الرحلة');
+  });
+  $('t_journey').addEventListener('change', e => {
+    const s = e.target.closest('[data-rate]'); if (!s || !s.value) return;
+    setJ(s.dataset.rate, { step: 5, rating: Number(s.value), comment: prompt('ملاحظات على الرحلة (اختياري):') || '' });
+    renderAll();
+  });
+
+  /* ===== مزامنة أزرار الطلبات الأصلية مع المستودع ===== */
+  const oUpd = window.updateOrderStatus;
+  window.updateOrderStatus = function (id, st) {
+    const o = state.orders.find(x => x.id === id);
+    const w = o && linked(refKey(o));
+    if (w && st === 'تم التوصيل' && !deliver(w)) return;
+    if (w && w.st === DONE && st !== 'تم التوصيل') return showToast('الطلب سُلّم وخُصم من المخزون ولا يمكن إرجاعه');
+    oUpd(id, st);
+  };
+  const dropOrphans = () => {
+    const keys = new Set(state.orders.map(refKey));
+    const before = W.orders.length;
+    W.orders = W.orders.filter(w => !w.ref || w.st === DONE || w.ref.startsWith('EXT|') || keys.has(w.ref));
+    if (W.orders.length !== before) persist();
+  };
+
+  /* =================== ميزان المراجعة والقوائم المالية =================== */
+  const CLASSES = ['أصول', 'خصوم', 'صافي الأصول', 'إيرادات', 'مصروفات'];
+  const finRep = $('view-gx-finReportsX');
+  finRep.insertAdjacentHTML('beforeend', `
+    <div class="card-box">
+      <h3 class="section-heading"><i class="fa-solid fa-scale-balanced"></i> ميزان المراجعة</h3>
+      <div class="form-grid-3">
+        ${field('السنة المالية', inp('tb_year', 'number', 'min="2000"'))}
+        ${field('رمز الحساب', inp('tb_code', 'text'))}
+        ${field('اسم الحساب', inp('tb_name', 'text'))}
+        ${field('التصنيف', `<select id="tb_cls" class="field-select">${CLASSES.map(c => `<option>${c}</option>`).join('')}</select>`)}
+        ${field('رصيد مدين', inp('tb_debit', 'number', 'min="0" step="any"'))}
+        ${field('رصيد دائن', inp('tb_credit', 'number', 'min="0" step="any"'))}
+      </div>
+      <button type="button" class="btn-sm btn-blue" id="tb_add">إضافة حساب</button>
+      <button type="button" class="btn-sm btn-green" id="tb_xlsx"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+      <div id="tb_check" style="margin:12px 0"></div>
+      ${table(['السنة', 'الرمز', 'الحساب', 'التصنيف', 'مدين', 'دائن', 'حذف'], 't_tb')}
+    </div>`);
+  const stm = $('view-gx-cashX');
+  stm.insertAdjacentHTML('afterbegin', `
+    <div class="card-box">
+      <h2 class="section-heading"><i class="fa-solid fa-file-invoice-dollar"></i> قائمة المركز المالي وقائمة الأنشطة</h2>
+      <p class="section-sub">تُحسب تلقائياً من ميزان المراجعة للسنة المختارة (قبل قيود الإقفال).</p>
+      <label style="font-weight:700">السنة: <select id="st_year" class="control-select"></select></label>
+      <div class="form-grid-2" style="margin-top:12px"><div id="st_pos"></div><div id="st_act"></div></div>
+    </div>`);
+  $('tb_year').value = new Date().getFullYear();
+  $('tb_add').onclick = () => {
+    const name = $('tb_name').value.trim(), d = Number($('tb_debit').value || 0), c = Number($('tb_credit').value || 0);
+    if (!name || (!d && !c)) return showToast('أدخل اسم الحساب والرصيد');
+    W.ledger.push({ id: Date.now(), year: $('tb_year').value, code: $('tb_code').value, name, cls: $('tb_cls').value, debit: d, credit: c });
+    ['tb_code', 'tb_name', 'tb_debit', 'tb_credit'].forEach(i => $(i).value = '');
+    persist(); renderAll();
+  };
+  $('tb_xlsx').onclick = () => excel(W.ledger.map(r => ({ 'السنة': r.year, 'الرمز': r.code, 'الحساب': r.name, 'التصنيف': r.cls, 'مدين': r.debit, 'دائن': r.credit })), 'ميزان_المراجعة');
+  $('t_tb').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return; W.ledger = W.ledger.filter(r => r.id !== Number(b.dataset.del)); persist(); renderAll(); };
+  $('tb_year').oninput = () => drawFinance();
+  $('st_year').onchange = () => drawFinance();
+
+  const money = n => Number(n || 0).toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+  function drawFinance() {
+    const rows = W.ledger.filter(r => String(r.year) === String($('tb_year').value));
+    const d = rows.reduce((s, r) => s + r.debit, 0), c = rows.reduce((s, r) => s + r.credit, 0);
+    $('tb_check').innerHTML = !rows.length ? '' : `<span class="badge ${Math.abs(d - c) < 0.005 ? 'badge-done' : 'badge-rejected'}">إجمالي المدين ${money(d)} • إجمالي الدائن ${money(c)} • ${Math.abs(d - c) < 0.005 ? 'متطابق' : 'غير متطابق، الفرق ' + money(Math.abs(d - c))}</span>`;
+    $('t_tb').innerHTML = rows.map(r => `<tr><td>${esc(r.year)}</td><td>${esc(r.code || '-')}</td><td>${esc(r.name)}</td><td>${r.cls}</td><td>${money(r.debit)}</td><td>${money(r.credit)}</td><td><button type="button" class="btn-sm btn-rose" data-del="${r.id}">حذف</button></td></tr>`).join('') || empty(7);
+
+    const years = [...new Set(W.ledger.map(r => String(r.year)).concat(String(new Date().getFullYear())))].sort().reverse();
+    const sel = $('st_year').value || years[0];
+    $('st_year').innerHTML = years.map(y => `<option>${esc(y)}</option>`).join(''); $('st_year').value = sel;
+    const led = W.ledger.filter(r => String(r.year) === sel);
+    const sum = cls => led.filter(r => r.cls === cls).reduce((s, r) => s + (cls === 'أصول' || cls === 'مصروفات' ? r.debit - r.credit : r.credit - r.debit), 0);
+    const A = sum('أصول'), L = sum('خصوم'), N = sum('صافي الأصول'), R = sum('إيرادات'), E = sum('مصروفات');
+    const box = (title, lines) => `<div class="table-wrap"><table class="data-table" style="min-width:0"><thead><tr><th colspan="2">${title}</th></tr></thead><tbody>${lines.map(l => `<tr><td>${l[0]}</td><td><strong>${money(l[1])}</strong></td></tr>`).join('')}</tbody></table></div>`;
+    $('st_pos').innerHTML = box('قائمة المركز المالي', [['إجمالي الأصول', A], ['إجمالي الخصوم', L], ['صافي الأصول (متضمناً فائض الفترة)', N + R - E], ['الخصوم + صافي الأصول', L + N + R - E]]);
+    $('st_act').innerHTML = box('قائمة الأنشطة', [['الإيرادات', R], ['المصروفات', E], [R >= E ? 'الفائض' : 'العجز', R - E]]);
+  }
+
+  /* =================== ملخص الداشبورد =================== */
+  document.querySelector('#view-admin > .card-box').insertAdjacentHTML('afterend', '<div class="card-box"><h3 class="section-heading"><i class="fa-solid fa-gauge-high"></i> الميدان والمستودع والإدارات</h3><div class="kpi-grid-4" id="d_ops"></div><div id="d_depts"></div></div>');
+  function drawDash() {
+    const j = journeys();
+    $('d_ops').innerHTML = kpi('رصيد المستودع', fmt(W.wh), 'عبوة 200 مل', 'var(--primary-blue)') +
+      kpi('بالسيارة', fmt(W.car), `الموزع ميدانياً: ${fmt(W.fld)}`, 'var(--primary-teal)') +
+      kpi('طلبات قيد المعالجة', fmt(j.filter(r => r.step < 4 && !r.rejected).length), `من ${fmt(j.length)} طلب`, 'var(--amber)') +
+      kpi('متوسط إنجاز المشاريع', (state.projects.length ? Math.round(state.projects.reduce((s, p) => s + Number(p.progress || 0), 0) / state.projects.length) : 0) + '%', '', 'var(--emerald)');
+    const dept = {};
+    addon('kpiX').forEach(r => { const t = Number(r.target); if (t > 0) (dept[r.dept] = dept[r.dept] || []).push(Math.min(100, Number(r.actual || 0) / t * 100)); });
+    $('d_depts').innerHTML = Object.entries(dept).map(([n, a]) => { const p = Math.round(a.reduce((s, v) => s + v, 0) / a.length); return `<div class="progress-wrap"><div class="progress-meta"><span>${esc(n)}</span><span>${p}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div></div>`; }).join('')
+      || '<p class="section-sub">نسب إنجاز الإدارات تظهر هنا بعد إدخالها في صفحة «المتابعة ومؤشرات الأداء».</p>';
+  }
+
+  const oRA = window.renderAll;
+  window.renderAll = function () { oRA(); dropOrphans(); drawWarehouse(); drawJourney(); drawFinance(); drawDash(); };
   renderAll();
 })();
 </script>
