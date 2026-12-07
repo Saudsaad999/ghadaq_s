@@ -24,7 +24,12 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-page);
+      background-color: #0e7490;
+      background-image: url('bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: var(--text-dark);
       line-height: 1.65;
       overflow-x: hidden;
@@ -959,8 +964,6 @@
         padding: 18px 16px;
       }
     }
-  
-
 
 /* ===== شريط التنقل المجمّع ===== */
 .gx-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
