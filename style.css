@@ -1005,6 +1005,7 @@
 #gx-nav .gx-gbtn.active { border-color: #a7f3d0; background: linear-gradient(180deg, #10b981 0%, #0f766e 100%); }
 #gx-nav .gx-menu { margin-top: 0; max-height: 70vh; overflow-y: auto; }
 #gx-nav .gx-group:nth-last-child(-n+2) .gx-menu { right: auto; left: 0; }
+#gx-nav .gx-single .gx-menu { display: none; }
 @media (max-width: 700px) {
   #gx-nav .gx-group { position: static; }
   #gx-nav .gx-menu, #gx-nav .gx-group:nth-last-child(-n+2) .gx-menu { right: 8px; left: 8px; }
