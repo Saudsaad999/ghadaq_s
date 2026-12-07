@@ -3974,17 +3974,18 @@
   }));
 
   const GROUPS = [
-    ['الرئيسية', 'fa-house', [['home', 'صفحة العنوان'], ['admin', 'لوحة المعلومات']]],
+    ['الرئيسية', 'fa-house', [['home', 'الرئيسية']]],
     ['الإدارة التنفيذية', 'fa-user-tie', [['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['gx-kpiX', 'المتابعة ومؤشرات الأداء'], ['gx-donorsX', 'المانحين'], ['donors-office', 'الداعمون والمكتبية'], ['gx-digitalX', 'التحول الرقمي'], ['governance', 'الحوكمة'], ['gx-govPrepX', 'الإسناد الحكومي والمتطلبات'], ['gx-meetingsX', 'الاجتماعات والدورات'], ['plans-impact', 'الخطط والدراسات']]],
     ['إدارة المشاريع', 'fa-diagram-project', [['orders', 'طلبات المستفيد'], ['gx-beneficiaryX', 'شؤون المستفيدين'], ['journey', 'رحلة تسليم المستفيد'], ['drivers', 'التسليم الميداني والمناديب'], ['gx-projectsX', 'مشاريع الجمعية والأكواد'], ['gx-fieldFollowX', 'المتابعة الميدانية'], ['field-projects', 'التحديثات وملفات المشاريع'], ['gx-booksX', 'الدراسات وكراسات المشاريع']]],
     ['الإدارة المالية', 'fa-wallet', [['gx-finReportsX', 'التقارير وميزان المراجعة'], ['custody', 'العُهد والسُلف'], ['gx-purchasesX', 'المشتريات والمبيعات'], ['gx-donationsX', 'التبرعات ومصارفها'], ['gx-cashX', 'القوائم المالية والموازنة'], ['warehouse', 'المخزون والمستودعات'], ['gx-storeX', 'المتجر والاستثمار']]],
     ['العلاقات العامة والإعلام', 'fa-bullhorn', [['gx-reportsX', 'التقارير والملف التعريفي'], ['gx-eventsX', 'الملتقيات والفعاليات'], ['gx-partnersX', 'الشراكات ومذكرات التفاهم'], ['gx-webX', 'الموقع وإدارة المحتوى']]]
   ];
   const gnav = document.getElementById('gx-nav');
-  gnav.innerHTML = GROUPS.map((g, gi) => `<div class="gx-group" data-g="${gi}"><button type="button" class="nav-pill gx-gbtn"><i class="fa-solid ${g[1]}"></i> ${g[0]} <i class="fa-solid fa-chevron-down" style="font-size:.65rem"></i></button><div class="gx-menu">${g[2].map(i => `<button type="button" class="gx-item" data-view="${i[0]}" data-sub="${i[2] || ''}">${i[1]}</button>`).join('')}</div></div>`).join('');
+  gnav.innerHTML = GROUPS.map((g, gi) => `<div class="gx-group${g[2].length === 1 ? ' gx-single' : ''}" data-g="${gi}"><button type="button" class="nav-pill gx-gbtn"><i class="fa-solid ${g[1]}"></i> ${g[0]} ${g[2].length > 1 ? '<i class="fa-solid fa-chevron-down" style="font-size:.65rem"></i>' : ''}</button><div class="gx-menu">${g[2].map(i => `<button type="button" class="gx-item" data-view="${i[0]}" data-sub="${i[2] || ''}">${i[1]}</button>`).join('')}</div></div>`).join('');
   gnav.addEventListener('click', e => {
     const it = e.target.closest('.gx-item'), gb = e.target.closest('.gx-gbtn');
     if (it) { gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); switchView(it.dataset.view, it.dataset.sub || undefined); }
+    else if (gb && gb.parentElement.classList.contains('gx-single')) { gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); switchView(gb.parentElement.querySelector('.gx-item').dataset.view); }
     else if (gb) { const grp = gb.parentElement, was = grp.classList.contains('open'); gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); if (!was) grp.classList.add('open'); }
   });
   document.addEventListener('click', e => { if (!e.target.closest('.gx-group')) gnav.querySelectorAll('.gx-group').forEach(x => x.classList.remove('open')); });
@@ -4452,6 +4453,18 @@
     $('d_depts').innerHTML = Object.entries(dept).map(([n, a]) => { const p = Math.round(a.reduce((s, v) => s + v, 0) / a.length); return `<div class="progress-wrap"><div class="progress-meta"><span>${esc(n)}</span><span>${p}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div></div>`; }).join('')
       || '<p class="section-sub">نسب إنجاز الإدارات تظهر هنا بعد إدخالها في صفحة «المتابعة ومؤشرات الأداء».</p>';
   }
+
+  /* ===== الصفحة الرئيسية: العنوان ثم لوحة المعلومات ===== */
+  const home = $('view-home'), adm = $('view-admin'), contact = home.lastElementChild;
+  while (adm.firstChild) home.appendChild(adm.firstChild);
+  home.appendChild(contact);
+  adm.remove();
+  const oSwitch = window.switchView;
+  window.switchView = function (v, s) {
+    if (v !== 'admin') return oSwitch(v, s);
+    oSwitch('home');
+    if (s) switchAdminSub(s);
+  };
 
   const oRA = window.renderAll;
   window.renderAll = function () { oRA(); dropOrphans(); drawWarehouse(); drawJourney(); drawFinance(); drawDash(); };
