@@ -3964,7 +3964,7 @@
   [['governance', ['govWaterX', 'digGovX', 'govStudyX']],
    ['gx-govPrepX', ['govReqX', 'govProjectsX']],
    ['gx-meetingsX', ['trainingX', 'attendanceX']],
-   ['plans-impact', ['studiesX']],
+   ['gx-booksX', ['studiesX']],
    ['custody', ['advancesX']],
    ['gx-cashX', ['budgetX']],
    ['gx-storeX', ['investX']]].forEach(([to, from]) => from.forEach(id => {
@@ -3975,7 +3975,7 @@
 
   const GROUPS = [
     ['الرئيسية', 'fa-house', [['home', 'الرئيسية']]],
-    ['الإدارة التنفيذية', 'fa-user-tie', [['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['gx-kpiX', 'المتابعة ومؤشرات الأداء'], ['gx-donorsX', 'المانحين'], ['donors-office', 'الداعمون والمكتبية'], ['gx-digitalX', 'التحول الرقمي'], ['governance', 'الحوكمة'], ['gx-govPrepX', 'الإسناد الحكومي والمتطلبات'], ['gx-meetingsX', 'الاجتماعات والدورات'], ['plans-impact', 'الخطط والدراسات']]],
+    ['الإدارة التنفيذية', 'fa-user-tie', [['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['gx-kpiX', 'المتابعة ومؤشرات الأداء'], ['gx-donorsX', 'المانحين'], ['donors-office', 'الداعمون والمكتبية'], ['gx-digitalX', 'التحول الرقمي'], ['governance', 'الحوكمة'], ['gx-govPrepX', 'الإسناد الحكومي والمتطلبات'], ['gx-meetingsX', 'الاجتماعات والدورات']]],
     ['إدارة المشاريع', 'fa-diagram-project', [['orders', 'طلبات المستفيد'], ['gx-beneficiaryX', 'شؤون المستفيدين'], ['journey', 'رحلة تسليم المستفيد'], ['drivers', 'التسليم الميداني والمناديب'], ['gx-projectsX', 'مشاريع الجمعية والأكواد'], ['gx-fieldFollowX', 'المتابعة الميدانية'], ['field-projects', 'التحديثات وملفات المشاريع'], ['gx-booksX', 'الدراسات وكراسات المشاريع']]],
     ['الإدارة المالية', 'fa-wallet', [['gx-finReportsX', 'التقارير وميزان المراجعة'], ['custody', 'العُهد والسُلف'], ['gx-purchasesX', 'المشتريات والمبيعات'], ['gx-donationsX', 'التبرعات ومصارفها'], ['gx-cashX', 'القوائم المالية والموازنة'], ['warehouse', 'المخزون والمستودعات'], ['gx-storeX', 'المتجر والاستثمار']]],
     ['العلاقات العامة والإعلام', 'fa-bullhorn', [['gx-reportsX', 'التقارير والملف التعريفي'], ['gx-eventsX', 'الملتقيات والفعاليات'], ['gx-partnersX', 'الشراكات ومذكرات التفاهم'], ['gx-webX', 'الموقع وإدارة المحتوى']]]
@@ -4457,10 +4457,15 @@
   /* ===== الصفحة الرئيسية: العنوان ثم لوحة المعلومات ===== */
   const home = $('view-home'), adm = $('view-admin'), contact = home.lastElementChild;
   while (adm.firstChild) home.appendChild(adm.firstChild);
-  home.appendChild(contact);
   adm.remove();
+  // إنجاز الخطة وخطط الجمعية: بعد ملخصات المؤشرات مباشرة
+  const plans = $('view-plans-impact'), anchor = $('d_ops').closest('.card-box');
+  [...plans.children].reverse().forEach(el => anchor.after(el));
+  plans.remove();
+  home.appendChild(contact);
   const oSwitch = window.switchView;
   window.switchView = function (v, s) {
+    if (v === 'plans-impact') return oSwitch('home');
     if (v !== 'admin') return oSwitch(v, s);
     oSwitch('home');
     if (s) switchAdminSub(s);
