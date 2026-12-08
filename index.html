@@ -4515,11 +4515,8 @@
     if (!s.enabled) return;
     const ops = sorted().filter(o => o.visible), open = ops.filter(o => o.status === 'متاحة');
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h3 class="section-heading" style="margin:0"><i class="fa-solid fa-hands-holding-child"></i> ${esc(s.heading)}</h3>
-        <button type="button" class="btn-sm btn-light" onclick="switchView('volunteer')"><i class="fa-solid fa-pen"></i> تعديل الخانات</button>
-      </div>
-      ${s.intro ? `<p class="section-sub" style="margin-top:8px">${esc(s.intro)}</p>` : ''}
+      <h3 class="section-heading"><i class="fa-solid fa-hands-holding-child"></i> ${esc(s.heading)}</h3>
+      ${s.intro ? `<p class="section-sub">${esc(s.intro)}</p>` : ''}
       <div class="vol-grid">${ops.map(o => {
         const n = regCount(o.id), pct = o.seats ? Math.min(100, Math.round(n / o.seats * 100)) : 0, src = imgSrc(o.img);
         return `<div class="vol-card">
