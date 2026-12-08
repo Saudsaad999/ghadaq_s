@@ -4506,11 +4506,21 @@
   /* ---------------- 1) القسم في الواجهة الرئيسية ---------------- */
   const home = $('view-home');
   const gallery = home.querySelector('.gallery-grid').closest('.card-box');
-  gallery.insertAdjacentHTML('afterend', '<div class="card-box" id="vol_public"></div>');
+  gallery.insertAdjacentHTML('afterend', '<div class="card-box" id="vol_public"></div><div class="vol-stats" id="vol_stats"></div>');
+  const STATS_DEF = { show: true, title: 'التطوع في أرقام', sub: 'أثر متطوعينا في سقيا الماء', volunteers: 395, hours: 17545, ops: 23, value: 1555754 };
+  const stats = () => Object.assign({}, STATS_DEF, V.settings.stats || {});
+  const STAT_ITEMS = [['volunteers', 'fa-people-group', 'متطوع ومتطوعة'], ['hours', 'fa-clock', 'ساعة تطوعية'], ['ops', 'fa-hand-holding-heart', 'فرصة تطوعية'], ['value', 'fa-chart-line', 'ر.س عائد اقتصادي']];
+  function drawStats() {
+    const t = stats(), el = $('vol_stats');
+    el.style.display = t.show ? '' : 'none';
+    el.innerHTML = `<h3>${esc(t.title)}</h3>${t.sub ? `<p>${esc(t.sub)}</p>` : ''}
+      <div class="vol-stats-grid">${STAT_ITEMS.map(i => `<div class="vol-stat"><span class="vol-stat-ico"><i class="fa-solid ${i[1]}"></i></span><strong>${Number(t[i[0]] || 0).toLocaleString('en-US')}</strong><small>${i[2]}</small></div>`).join('')}</div>`;
+  }
   const box = $('vol_public');
 
   function drawPublic() {
     const s = V.settings;
+    drawStats();
     box.style.display = s.enabled ? '' : 'none';
     if (!s.enabled) return;
     const ops = sorted().filter(o => o.visible), open = ops.filter(o => o.status === 'متاحة');
@@ -4578,6 +4588,16 @@
         ${field('الظهور في الواجهة', '<select id="vs_enabled" class="field-select"><option value="1">ظاهر</option><option value="0">مخفي</option></select>')}
         <div></div>
         ${field('النص التعريفي', '<textarea id="vs_intro" class="field-textarea" rows="2" maxlength="400"></textarea>', true)}
+      </div>
+      <h3 class="section-heading" style="font-size:1.05rem;margin-top:6px"><i class="fa-solid fa-chart-simple"></i> شريط «التطوع في أرقام»</h3>
+      <div class="form-grid-3">
+        ${field('عنوان الشريط', '<input id="vs_st_title" class="field-input" maxlength="60">')}
+        ${field('النص الفرعي', '<input id="vs_st_sub" class="field-input" maxlength="100">')}
+        ${field('الظهور في الواجهة', '<select id="vs_st_show" class="field-select"><option value="1">ظاهر</option><option value="0">مخفي</option></select>')}
+        ${field('عدد المتطوعين', '<input id="vs_st_volunteers" type="number" min="0" class="field-input">')}
+        ${field('الساعات التطوعية', '<input id="vs_st_hours" type="number" min="0" class="field-input">')}
+        ${field('الفرص التطوعية', '<input id="vs_st_ops" type="number" min="0" class="field-input">')}
+        ${field('العائد الاقتصادي (ر.س)', '<input id="vs_st_value" type="number" min="0" class="field-input">')}
       </div>
       <button type="button" class="btn-sm btn-blue" id="vs_save">حفظ الإعدادات</button>
       <button type="button" class="btn-sm btn-light" onclick="switchView('home')"><i class="fa-solid fa-eye"></i> معاينة في الواجهة</button>
@@ -4647,7 +4667,9 @@
     persist(); resetForm(); drawAll();
   };
   $('vs_save').onclick = () => {
-    V.settings = { heading: $('vs_heading').value.trim() || 'فرص التطوع', intro: $('vs_intro').value.trim(), enabled: $('vs_enabled').value === '1' };
+    const n = id => Math.max(0, Number($(id).value) || 0);
+    V.settings = { heading: $('vs_heading').value.trim() || 'فرص التطوع', intro: $('vs_intro').value.trim(), enabled: $('vs_enabled').value === '1',
+      stats: { show: $('vs_st_show').value === '1', title: $('vs_st_title').value.trim() || STATS_DEF.title, sub: $('vs_st_sub').value.trim(), volunteers: n('vs_st_volunteers'), hours: n('vs_st_hours'), ops: n('vs_st_ops'), value: n('vs_st_value') } };
     persist(); drawAll(); showToast('تم حفظ إعدادات القسم');
   };
   $('vo_rows').onclick = e => {
@@ -4701,7 +4723,9 @@
 
   function drawAdmin() {
     const s = V.settings, act = document.activeElement;
-    if (!sec.contains(act) || !act.id || !act.id.startsWith('vs_')) { $('vs_heading').value = s.heading; $('vs_intro').value = s.intro; $('vs_enabled').value = s.enabled ? '1' : '0'; }
+    if (!sec.contains(act) || !act.id || !act.id.startsWith('vs_')) { $('vs_heading').value = s.heading; $('vs_intro').value = s.intro; $('vs_enabled').value = s.enabled ? '1' : '0';
+      const t = stats(); $('vs_st_title').value = t.title; $('vs_st_sub').value = t.sub; $('vs_st_show').value = t.show ? '1' : '0';
+      ['volunteers', 'hours', 'ops', 'value'].forEach(k => $('vs_st_' + k).value = t[k]); }
     if (!editing && !$('vo_form').contains(act)) $('vo_order').value = V.ops.length + 1;
     $('vo_rows').innerHTML = sorted().map(o => `<tr>
       <td style="white-space:nowrap">${esc(o.order)} <button type="button" class="btn-sm btn-light" data-act="up" data-id="${o.id}" title="أعلى">▲</button><button type="button" class="btn-sm btn-light" data-act="down" data-id="${o.id}" title="أسفل">▼</button></td>
