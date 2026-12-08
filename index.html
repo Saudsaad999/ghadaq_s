@@ -4599,7 +4599,7 @@
 
   /* ---------------- 2) صفحة الإدارة ---------------- */
   const menu = [...document.querySelectorAll('#gx-nav .gx-group')].find(g => g.textContent.includes('الإدارة التنفيذية')).querySelector('.gx-menu');
-  menu.insertAdjacentHTML('beforeend', '<button type="button" class="gx-item" data-view="volunteer">التطوع وخانات الواجهة</button>');
+  menu.insertAdjacentHTML('beforeend', '<button type="button" class="gx-item" data-view="volunteer">التطوع</button>');
   const field = (label, html, wide) => `<div class="field-group"${wide ? ' style="grid-column:1/-1"' : ''}><label>${label}</label>${html}</div>`;
   const sec = document.createElement('section');
   sec.id = 'view-volunteer'; sec.className = 'view-section';
