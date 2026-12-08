@@ -3964,7 +3964,7 @@
   [['governance', ['govWaterX', 'digGovX', 'govStudyX']],
    ['gx-govPrepX', ['govReqX', 'govProjectsX']],
    ['gx-meetingsX', ['trainingX', 'attendanceX']],
-   ['gx-booksX', ['studiesX']],
+   ['plans-impact', ['studiesX']],
    ['custody', ['advancesX']],
    ['gx-cashX', ['budgetX']],
    ['gx-storeX', ['investX']]].forEach(([to, from]) => from.forEach(id => {
@@ -3975,7 +3975,7 @@
 
   const GROUPS = [
     ['الرئيسية', 'fa-house', [['home', 'الرئيسية']]],
-    ['الإدارة التنفيذية', 'fa-user-tie', [['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['gx-kpiX', 'المتابعة ومؤشرات الأداء'], ['gx-donorsX', 'المانحين'], ['donors-office', 'الداعمون والمكتبية'], ['gx-digitalX', 'التحول الرقمي'], ['governance', 'الحوكمة'], ['gx-govPrepX', 'الإسناد الحكومي والمتطلبات'], ['gx-meetingsX', 'الاجتماعات والدورات']]],
+    ['الإدارة التنفيذية', 'fa-user-tie', [['management', 'الإدارة'], ['letters', 'الخطابات'], ['hr', 'الموارد البشرية'], ['gx-kpiX', 'المتابعة ومؤشرات الأداء'], ['gx-donorsX', 'المانحين'], ['donors-office', 'الداعمون والمكتبية'], ['gx-digitalX', 'التحول الرقمي'], ['governance', 'الحوكمة'], ['gx-govPrepX', 'الإسناد الحكومي والمتطلبات'], ['gx-meetingsX', 'الاجتماعات والدورات'], ['plans-impact', 'الخطط والدراسات']]],
     ['إدارة المشاريع', 'fa-diagram-project', [['orders', 'طلبات المستفيد'], ['gx-beneficiaryX', 'شؤون المستفيدين'], ['journey', 'رحلة تسليم المستفيد'], ['drivers', 'التسليم الميداني والمناديب'], ['gx-projectsX', 'مشاريع الجمعية والأكواد'], ['gx-fieldFollowX', 'المتابعة الميدانية'], ['field-projects', 'التحديثات وملفات المشاريع'], ['gx-booksX', 'الدراسات وكراسات المشاريع']]],
     ['الإدارة المالية', 'fa-wallet', [['gx-finReportsX', 'التقارير وميزان المراجعة'], ['custody', 'العُهد والسُلف'], ['gx-purchasesX', 'المشتريات والمبيعات'], ['gx-donationsX', 'التبرعات ومصارفها'], ['gx-cashX', 'القوائم المالية والموازنة'], ['warehouse', 'المخزون والمستودعات'], ['gx-storeX', 'المتجر والاستثمار']]],
     ['العلاقات العامة والإعلام', 'fa-bullhorn', [['gx-reportsX', 'التقارير والملف التعريفي'], ['gx-eventsX', 'الملتقيات والفعاليات'], ['gx-partnersX', 'الشراكات ومذكرات التفاهم'], ['gx-webX', 'الموقع وإدارة المحتوى']]]
@@ -4457,15 +4457,10 @@
   /* ===== الصفحة الرئيسية: العنوان ثم لوحة المعلومات ===== */
   const home = $('view-home'), adm = $('view-admin'), contact = home.lastElementChild;
   while (adm.firstChild) home.appendChild(adm.firstChild);
-  adm.remove();
-  // إنجاز الخطة وخطط الجمعية: بعد ملخصات المؤشرات مباشرة
-  const plans = $('view-plans-impact'), anchor = $('d_ops').closest('.card-box');
-  [...plans.children].reverse().forEach(el => anchor.after(el));
-  plans.remove();
   home.appendChild(contact);
+  adm.remove();
   const oSwitch = window.switchView;
   window.switchView = function (v, s) {
-    if (v === 'plans-impact') return oSwitch('home');
     if (v !== 'admin') return oSwitch(v, s);
     oSwitch('home');
     if (s) switchAdminSub(s);
@@ -4476,5 +4471,267 @@
   renderAll();
 })();
 </script>
+<script>
+/* ===== التطوع: خانات الفرص في الواجهة + التسجيل + التعديل من الإدارة (محفوظ في المتصفح) ===== */
+(function () {
+  const KEY = 'ghadq_volunteer_v1';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const today = () => getTodayISO();
+  const OP_STATUS = ['متاحة', 'قريباً', 'مكتملة'];
+  const REG_STATUS = ['جديد', 'مقبول', 'معتذر', 'حضر وأتمّ التطوع'];
+  const IMAGES = [['', 'بدون صورة'], ['المساجد.png', 'سقيا المساجد'], ['الحج.png', 'سقيا الحجاج والمعتمرين'], ['الميادين الصحية.png', 'الميادين الصحية'], ['اجهزة تبريد.png', 'أجهزة التبريد'], ['الصهاريج.png', 'سقيا الصهاريج'], ['الميادين التعليمية التطوعية.PNG', 'الميادين التعليمية التطوعية']];
+
+  const seed = () => ({
+    settings: { enabled: true, heading: 'فرص التطوع', intro: 'انضم إلى فريق متطوعي جمعية غدق لسقيا الماء، اختر الفرصة المناسبة لك وسجّل بياناتك وسنتواصل معك.' },
+    ops: [
+      { id: 1, order: 1, title: 'سقيا المساجد في رمضان', desc: 'توزيع عبوات المياه على المصلين في مساجد الزلفي وقت الإفطار.', location: 'مساجد محافظة الزلفي', when: 'يومياً في رمضان — قبل المغرب', hours: 2, seats: 30, status: 'متاحة', img: 'المساجد.png', visible: true },
+      { id: 2, order: 2, title: 'سقيا الحجاج والمعتمرين', desc: 'المشاركة مع فرق الجمعية الميدانية في سقيا ضيوف الرحمن.', location: 'مكة المكرمة — المشاعر', when: 'موسم الحج', hours: 8, seats: 15, status: 'قريباً', img: 'الحج.png', visible: true },
+      { id: 3, order: 3, title: 'الميادين التعليمية التطوعية', desc: 'تجهيز نقاط السقيا في المدارس والحلقات والمناسبات التعليمية.', location: 'المدارس وحلقات التحفيظ', when: 'أيام الأسبوع — الفترة الصباحية', hours: 3, seats: 20, status: 'متاحة', img: 'الميادين التعليمية التطوعية.PNG', visible: true }
+    ],
+    regs: [
+      { id: 101, date: today(), name: 'عبدالله محمد', phone: '0550000001', gender: 'ذكر', district: 'الزلفي', opId: 1, notes: 'متاح بعد العصر', status: 'مقبول', hours: 4 },
+      { id: 102, date: today(), name: 'نورة سعد', phone: '0550000002', gender: 'أنثى', district: 'الزلفي', opId: 3, notes: '', status: 'جديد', hours: 0 }
+    ]
+  });
+  let V = seed();
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) V = Object.assign(V, s); } catch (_) {}
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (_) { showToast('مساحة التخزين ممتلئة، صغّر الصور المرفوعة'); } };
+  const opById = id => V.ops.find(o => o.id === Number(id));
+  const sorted = () => V.ops.slice().sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  const regCount = id => V.regs.filter(r => r.opId === id && r.status !== 'معتذر').length;
+  const badge = s => `<span class="badge ${s === 'متاحة' ? 'badge-done' : s === 'قريباً' ? 'badge-pending' : 'badge-rejected'}">${esc(s)}</span>`;
+  const imgSrc = v => /^data:image\/(jpeg|png|webp);base64,/.test(v || '') || IMAGES.some(i => i[0] && i[0] === v) ? v : '';
+
+  /* ---------------- 1) القسم في الواجهة الرئيسية ---------------- */
+  const home = $('view-home');
+  const gallery = home.querySelector('.gallery-grid').closest('.card-box');
+  gallery.insertAdjacentHTML('afterend', '<div class="card-box" id="vol_public"></div>');
+  const box = $('vol_public');
+
+  function drawPublic() {
+    const s = V.settings;
+    box.style.display = s.enabled ? '' : 'none';
+    if (!s.enabled) return;
+    const ops = sorted().filter(o => o.visible), open = ops.filter(o => o.status === 'متاحة');
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 class="section-heading" style="margin:0"><i class="fa-solid fa-hands-holding-child"></i> ${esc(s.heading)}</h3>
+        <button type="button" class="btn-sm btn-light" onclick="switchView('volunteer')"><i class="fa-solid fa-pen"></i> تعديل الخانات</button>
+      </div>
+      ${s.intro ? `<p class="section-sub" style="margin-top:8px">${esc(s.intro)}</p>` : ''}
+      <div class="vol-grid">${ops.map(o => {
+        const n = regCount(o.id), pct = o.seats ? Math.min(100, Math.round(n / o.seats * 100)) : 0, src = imgSrc(o.img);
+        return `<div class="vol-card">
+          ${src ? `<div class="vol-img"><img src="${esc(src)}" alt="${esc(o.title)}" onerror="this.parentElement.remove()"></div>` : ''}
+          <div class="vol-body">
+            <div class="vol-top"><strong>${esc(o.title)}</strong>${badge(o.status)}</div>
+            ${o.desc ? `<p class="vol-desc">${esc(o.desc)}</p>` : ''}
+            <ul class="vol-meta">
+              ${o.location ? `<li><i class="fa-solid fa-location-dot"></i> ${esc(o.location)}</li>` : ''}
+              ${o.when ? `<li><i class="fa-regular fa-calendar"></i> ${esc(o.when)}</li>` : ''}
+              ${o.hours ? `<li><i class="fa-regular fa-clock"></i> ${esc(o.hours)} ساعات</li>` : ''}
+            </ul>
+            ${o.seats ? `<div class="progress-wrap" style="margin:0"><div class="progress-meta"><span>المسجلون</span><span>${n} / ${esc(o.seats)}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>` : ''}
+            ${o.status === 'متاحة' ? `<button type="button" class="btn-sm btn-teal" style="align-self:flex-start" data-join="${o.id}"><i class="fa-solid fa-hand-holding-heart"></i> سجّل الآن</button>` : ''}
+          </div>
+        </div>`;
+      }).join('') || '<p class="section-sub" style="margin:0">لا توجد فرص تطوع معروضة حالياً.</p>'}</div>
+      ${open.length ? `<form id="vol_form" class="vol-form" style="display:none">
+        <h4 class="section-heading" style="font-size:1.05rem"><i class="fa-solid fa-user-plus"></i> نموذج التسجيل في التطوع</h4>
+        <div class="form-grid-3">
+          <div class="field-group"><label>الفرصة *</label><select id="vf_op" class="field-select">${open.map(o => `<option value="${o.id}">${esc(o.title)}</option>`).join('')}</select></div>
+          <div class="field-group"><label>الاسم *</label><input id="vf_name" class="field-input" required maxlength="80"></div>
+          <div class="field-group"><label>الجوال *</label><input id="vf_phone" class="field-input" required placeholder="05xxxxxxxx" dir="ltr"></div>
+          <div class="field-group"><label>الجنس</label><select id="vf_gender" class="field-select"><option>ذكر</option><option>أنثى</option></select></div>
+          <div class="field-group"><label>المدينة / الحي *</label><input id="vf_district" class="field-input" required maxlength="120"></div>
+          <div class="field-group"><label>المهارات أو الأوقات المناسبة</label><input id="vf_notes" class="field-input" maxlength="300"></div>
+        </div>
+        <button type="submit" class="btn-sm btn-blue"><i class="fa-solid fa-paper-plane"></i> إرسال التسجيل</button>
+        <button type="button" class="btn-sm btn-light" id="vf_cancel">إلغاء</button>
+      </form>` : ''}`;
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-join]');
+    if (b && $('vol_form')) { $('vol_form').style.display = 'block'; $('vf_op').value = b.dataset.join; $('vol_form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (e.target.id === 'vf_cancel') $('vol_form').style.display = 'none';
+  });
+  box.addEventListener('submit', e => {
+    if (e.target.id !== 'vol_form') return;
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    if (!/^05\d{8}$/.test(v('vf_phone'))) return showToast('رقم الجوال غير صحيح، اكتبه مثل 05xxxxxxxx');
+    const op = opById(v('vf_op'));
+    V.regs.unshift({ id: Date.now(), date: today(), name: v('vf_name'), phone: v('vf_phone'), gender: v('vf_gender'), district: v('vf_district'), opId: op.id, notes: v('vf_notes'), status: 'جديد', hours: 0 });
+    persist(); drawAll();
+    showToast(`تم تسجيلك في «${op.title}» — شكراً لك`);
+  });
+
+  /* ---------------- 2) صفحة الإدارة ---------------- */
+  const menu = [...document.querySelectorAll('#gx-nav .gx-group')].find(g => g.textContent.includes('الإدارة التنفيذية')).querySelector('.gx-menu');
+  menu.insertAdjacentHTML('beforeend', '<button type="button" class="gx-item" data-view="volunteer">التطوع وخانات الواجهة</button>');
+  const field = (label, html, wide) => `<div class="field-group"${wide ? ' style="grid-column:1/-1"' : ''}><label>${label}</label>${html}</div>`;
+  const sec = document.createElement('section');
+  sec.id = 'view-volunteer'; sec.className = 'view-section';
+  sec.innerHTML = `
+    <div class="card-box">
+      <h2 class="section-heading"><i class="fa-solid fa-hands-holding-child"></i> التطوع — إعدادات القسم في الواجهة</h2>
+      <div class="form-grid-3">
+        ${field('عنوان القسم', '<input id="vs_heading" class="field-input" maxlength="80">')}
+        ${field('الظهور في الواجهة', '<select id="vs_enabled" class="field-select"><option value="1">ظاهر</option><option value="0">مخفي</option></select>')}
+        <div></div>
+        ${field('النص التعريفي', '<textarea id="vs_intro" class="field-textarea" rows="2" maxlength="400"></textarea>', true)}
+      </div>
+      <button type="button" class="btn-sm btn-blue" id="vs_save">حفظ الإعدادات</button>
+      <button type="button" class="btn-sm btn-light" onclick="switchView('home')"><i class="fa-solid fa-eye"></i> معاينة في الواجهة</button>
+    </div>
+
+    <div class="card-box">
+      <h3 class="section-heading" id="vo_head"><i class="fa-solid fa-square-plus"></i> إضافة فرصة تطوع</h3>
+      <form id="vo_form" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:16px">
+        <div class="form-grid-3">
+          ${field('عنوان الفرصة *', '<input id="vo_title" class="field-input" required maxlength="100">')}
+          ${field('الحالة', `<select id="vo_status" class="field-select">${OP_STATUS.map(s => `<option>${s}</option>`).join('')}</select>`)}
+          ${field('ترتيب الظهور', '<input id="vo_order" type="number" class="field-input">')}
+          ${field('المكان', '<input id="vo_location" class="field-input" maxlength="100">')}
+          ${field('الموعد', '<input id="vo_when" class="field-input" maxlength="80" placeholder="مثال: السبت 4 - 8 م">')}
+          ${field('عدد الساعات', '<input id="vo_hours" type="number" min="0" class="field-input">')}
+          ${field('عدد المتطوعين المطلوب', '<input id="vo_seats" type="number" min="0" class="field-input">')}
+          ${field('الصورة', `<select id="vo_img" class="field-select">${IMAGES.map(i => `<option value="${esc(i[0])}">${i[1]}</option>`).join('')}<option value="__custom">صورة مرفوعة</option></select>`)}
+          ${field('رفع صورة (اختياري)', '<input id="vo_file" type="file" accept="image/*" class="field-input">')}
+          ${field('الوصف', '<textarea id="vo_desc" class="field-textarea" rows="2" maxlength="400"></textarea>', true)}
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:12px"><input type="checkbox" id="vo_visible" checked> معروضة في الواجهة</label>
+        <button type="submit" class="btn-sm btn-blue" id="vo_save"><i class="fa-solid fa-plus"></i> إضافة الفرصة</button>
+        <button type="button" class="btn-sm btn-light" id="vo_cancel" style="display:none">إلغاء التعديل</button>
+      </form>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>الترتيب</th><th>الفرصة</th><th>المكان والموعد</th><th>الحالة</th><th>المسجلون</th><th>معروضة</th><th>إجراءات</th></tr></thead><tbody id="vo_rows"></tbody></table></div>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h3 class="section-heading" style="margin:0"><i class="fa-solid fa-id-card"></i> المسجلون في التطوع</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="vr_filter" class="control-select"></select><button type="button" class="btn-sm btn-green" id="vr_xlsx"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button></div>
+      </div>
+      <div class="kpi-grid-4" id="vr_kpi"></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>التاريخ</th><th>الاسم</th><th>الجوال</th><th>الجنس</th><th>المدينة / الحي</th><th>الفرصة</th><th>ملاحظات</th><th>الحالة</th><th>الساعات المنجزة</th><th>حذف</th></tr></thead><tbody id="vr_rows"></tbody></table></div>
+    </div>`;
+  document.querySelector('main.page-container').appendChild(sec);
+
+  let editing = null, customImg = '';
+  const F = { title: 'vo_title', status: 'vo_status', order: 'vo_order', location: 'vo_location', when: 'vo_when', hours: 'vo_hours', seats: 'vo_seats', desc: 'vo_desc' };
+  function resetForm() {
+    editing = null; customImg = ''; $('vo_form').reset();
+    $('vo_order').value = V.ops.length + 1; $('vo_visible').checked = true;
+    $('vo_save').innerHTML = '<i class="fa-solid fa-plus"></i> إضافة الفرصة'; $('vo_cancel').style.display = 'none';
+    $('vo_head').innerHTML = '<i class="fa-solid fa-square-plus"></i> إضافة فرصة تطوع';
+  }
+  // تصغير الصورة المرفوعة حتى لا تمتلئ ذاكرة المتصفح
+  const shrink = file => new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, 800 / img.width), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', 0.75)); };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+  $('vo_file').onchange = async () => {
+    const f = $('vo_file').files[0]; if (!f) return;
+    try { customImg = await shrink(f); $('vo_img').value = '__custom'; } catch (_) { showToast('تعذر قراءة الصورة'); }
+  };
+  $('vo_cancel').onclick = resetForm;
+  $('vo_form').onsubmit = e => {
+    e.preventDefault();
+    const d = {};
+    Object.entries(F).forEach(([k, id]) => d[k] = $(id).value.trim());
+    ['order', 'hours', 'seats'].forEach(k => d[k] = d[k] === '' ? 0 : Number(d[k]));
+    const pick = $('vo_img').value;
+    d.img = pick === '__custom' ? (customImg || (editing && opById(editing).img) || '') : pick;
+    d.visible = $('vo_visible').checked;
+    if (editing) Object.assign(opById(editing), d); else V.ops.push(Object.assign({ id: Date.now() }, d));
+    showToast(editing ? 'تم تعديل الفرصة' : 'تمت إضافة الفرصة');
+    persist(); resetForm(); drawAll();
+  };
+  $('vs_save').onclick = () => {
+    V.settings = { heading: $('vs_heading').value.trim() || 'فرص التطوع', intro: $('vs_intro').value.trim(), enabled: $('vs_enabled').value === '1' };
+    persist(); drawAll(); showToast('تم حفظ إعدادات القسم');
+  };
+  $('vo_rows').onclick = e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const o = opById(b.dataset.id); if (!o) return;
+    if (b.dataset.act === 'edit') {
+      editing = o.id; customImg = '';
+      Object.entries(F).forEach(([k, id]) => $(id).value = o[k] == null ? '' : o[k]);
+      $('vo_img').value = IMAGES.some(i => i[0] === o.img) ? o.img : (o.img ? '__custom' : '');
+      $('vo_visible').checked = !!o.visible;
+      $('vo_save').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ التعديل'; $('vo_cancel').style.display = '';
+      $('vo_head').innerHTML = '<i class="fa-solid fa-pen"></i> تعديل: ' + esc(o.title);
+      $('vo_form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (b.dataset.act === 'up' || b.dataset.act === 'down') {
+      const list = sorted(), i = list.indexOf(o), j = i + (b.dataset.act === 'up' ? -1 : 1);
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]]; list.forEach((x, n) => x.order = n + 1);
+      persist(); drawAll();
+    }
+    if (b.dataset.act === 'del' && confirm('حذف الفرصة «' + o.title + '»؟')) {
+      V.ops = V.ops.filter(x => x !== o); if (editing === o.id) resetForm();
+      persist(); drawAll(); showToast('تم الحذف');
+    }
+  };
+  $('vo_rows').onchange = e => {
+    const c = e.target.closest('[data-show]'); if (!c) return;
+    opById(c.dataset.show).visible = c.checked; persist(); drawAll();
+    showToast(c.checked ? 'الفرصة ظاهرة في الواجهة' : 'تم إخفاء الفرصة من الواجهة');
+  };
+  const shownRegs = () => V.regs.filter(r => !$('vr_filter').value || r.opId === Number($('vr_filter').value));
+  $('vr_filter').onchange = () => drawAdmin();
+  $('vr_rows').onchange = e => {
+    const el = e.target.closest('[data-reg]'); if (!el) return;
+    const r = V.regs.find(x => x.id === Number(el.dataset.reg));
+    r[el.dataset.col] = el.dataset.col === 'hours' ? Math.max(0, Number(el.value) || 0) : el.value;
+    persist(); drawAll(); showToast('تم الحفظ');
+  };
+  $('vr_rows').onclick = e => {
+    const b = e.target.closest('[data-delreg]'); if (!b || !confirm('حذف المسجل؟')) return;
+    V.regs = V.regs.filter(x => x.id !== Number(b.dataset.delreg)); persist(); drawAll();
+  };
+  $('vr_xlsx').onclick = () => {
+    const rows = shownRegs();
+    if (!rows.length) return showToast('لا توجد بيانات');
+    if (!window.XLSX) return showToast('تعذر تحميل مكتبة Excel');
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.map(r => ({ 'التاريخ': r.date, 'الاسم': r.name, 'الجوال': r.phone, 'الجنس': r.gender, 'المدينة / الحي': r.district, 'الفرصة': (opById(r.opId) || {}).title || '-', 'ملاحظات': r.notes, 'الحالة': r.status, 'الساعات المنجزة': r.hours }))), 'المتطوعون');
+    XLSX.writeFile(wb, `المتطوعون_${today()}.xlsx`);
+  };
+
+  function drawAdmin() {
+    const s = V.settings, act = document.activeElement;
+    if (!sec.contains(act) || !act.id || !act.id.startsWith('vs_')) { $('vs_heading').value = s.heading; $('vs_intro').value = s.intro; $('vs_enabled').value = s.enabled ? '1' : '0'; }
+    if (!editing && !$('vo_form').contains(act)) $('vo_order').value = V.ops.length + 1;
+    $('vo_rows').innerHTML = sorted().map(o => `<tr>
+      <td style="white-space:nowrap">${esc(o.order)} <button type="button" class="btn-sm btn-light" data-act="up" data-id="${o.id}" title="أعلى">▲</button><button type="button" class="btn-sm btn-light" data-act="down" data-id="${o.id}" title="أسفل">▼</button></td>
+      <td><strong>${esc(o.title)}</strong>${o.desc ? `<br><small>${esc(o.desc.slice(0, 80))}${o.desc.length > 80 ? '…' : ''}</small>` : ''}</td>
+      <td>${esc(o.location || '-')}<br><small>${esc(o.when || '')}</small></td>
+      <td>${badge(o.status)}</td><td>${regCount(o.id)}${o.seats ? ' / ' + esc(o.seats) : ''}</td>
+      <td><input type="checkbox" data-show="${o.id}"${o.visible ? ' checked' : ''}></td>
+      <td style="white-space:nowrap"><button type="button" class="btn-sm btn-light" data-act="edit" data-id="${o.id}">تعديل</button> <button type="button" class="btn-sm btn-rose" data-act="del" data-id="${o.id}">حذف</button></td></tr>`).join('')
+      || '<tr><td colspan="7" style="text-align:center;padding:18px;color:#64748b">لا توجد فرص — أضف أول فرصة من النموذج.</td></tr>';
+    const f = $('vr_filter'), cur = f.value;
+    f.innerHTML = '<option value="">كل الفرص</option>' + sorted().map(o => `<option value="${o.id}">${esc(o.title)}</option>`).join('');
+    f.value = V.ops.some(o => String(o.id) === cur) ? cur : '';
+    const rows = shownRegs();
+    const k = (l, v, sub, c) => `<div class="kpi-card" style="--accent:${c}"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${sub}</div></div>`;
+    $('vr_kpi').innerHTML = k('إجمالي المسجلين', rows.length, '', 'var(--primary-blue)') + k('طلبات جديدة', rows.filter(r => r.status === 'جديد').length, 'بانتظار المراجعة', 'var(--amber)') +
+      k('المقبولون', rows.filter(r => r.status === 'مقبول' || r.status === 'حضر وأتمّ التطوع').length, '', 'var(--emerald)') + k('ساعات التطوع', rows.reduce((t, r) => t + Number(r.hours || 0), 0), 'ساعة منجزة', 'var(--primary-teal)');
+    $('vr_rows').innerHTML = rows.map(r => `<tr><td><small>${esc(r.date)}</small></td><td>${esc(r.name)}</td><td dir="ltr">${esc(r.phone)}</td><td>${esc(r.gender)}</td><td>${esc(r.district)}</td>
+      <td>${esc((opById(r.opId) || {}).title || 'فرصة محذوفة')}</td><td>${esc(r.notes || '-')}</td>
+      <td><select class="control-select" data-reg="${r.id}" data-col="status">${REG_STATUS.map(s => `<option${s === r.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td><input type="number" min="0" class="control-input" style="width:80px" data-reg="${r.id}" data-col="hours" value="${esc(r.hours || 0)}"></td>
+      <td><button type="button" class="btn-sm btn-rose" data-delreg="${r.id}">حذف</button></td></tr>`).join('')
+      || '<tr><td colspan="10" style="text-align:center;padding:18px;color:#64748b">لا يوجد مسجلون.</td></tr>';
+  }
+  function drawAll() { drawPublic(); drawAdmin(); }
+  drawAll();
+})();
+</script>
 </body>
+
 </html>
