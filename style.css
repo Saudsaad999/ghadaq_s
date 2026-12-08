@@ -1086,3 +1086,62 @@
 .vol-stat small { font-size: 0.88rem; font-weight: 700; color: #e0f2fe; }
 @media (max-width: 900px) { .vol-stats-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .vol-stat strong { font-size: 1.5rem; } .vol-stats { padding: 24px 14px; } }
+
+/* ===== حركة العدّاد ===== */
+.vol-stat strong { font-variant-numeric: tabular-nums; }
+.vol-stat strong.vol-pop { animation: volPop 0.45s ease; }
+@keyframes volPop { 0% { transform: scale(1); } 45% { transform: scale(1.12); text-shadow: 0 0 18px rgba(255, 255, 255, 0.55); } 100% { transform: scale(1); } }
+.vol-stat-ico { animation: volIco 3.2s ease-in-out infinite; }
+.vol-stat:nth-child(2) .vol-stat-ico { animation-delay: 0.4s; }
+.vol-stat:nth-child(3) .vol-stat-ico { animation-delay: 0.8s; }
+.vol-stat:nth-child(4) .vol-stat-ico { animation-delay: 1.2s; }
+@keyframes volIco { 0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); } 50% { transform: translateY(-4px); box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); } }
+
+/* ===== حركة القوائم العلوية (القطرات) ===== */
+#gx-nav .gx-gbtn {
+  overflow: hidden;
+  animation: gxDropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards, gxFloat 3.6s ease-in-out 0.8s infinite;
+}
+#gx-nav .gx-group:nth-child(1) .gx-gbtn { animation-delay: 0s, 0.8s; }
+#gx-nav .gx-group:nth-child(2) .gx-gbtn { animation-delay: 0.1s, 1.2s; }
+#gx-nav .gx-group:nth-child(3) .gx-gbtn { animation-delay: 0.2s, 1.6s; }
+#gx-nav .gx-group:nth-child(4) .gx-gbtn { animation-delay: 0.3s, 2s; }
+#gx-nav .gx-group:nth-child(5) .gx-gbtn { animation-delay: 0.4s, 2.4s; }
+@keyframes gxDropIn { from { opacity: 0; transform: translateY(-26px) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes gxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+/* لمعة ماء تمر على القطرة */
+#gx-nav .gx-gbtn::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; right: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg); animation: gxShine 6s ease-in-out infinite; pointer-events: none;
+}
+#gx-nav .gx-group:nth-child(2) .gx-gbtn::after { animation-delay: 1.2s; }
+#gx-nav .gx-group:nth-child(3) .gx-gbtn::after { animation-delay: 2.4s; }
+#gx-nav .gx-group:nth-child(4) .gx-gbtn::after { animation-delay: 3.6s; }
+#gx-nav .gx-group:nth-child(5) .gx-gbtn::after { animation-delay: 4.8s; }
+@keyframes gxShine { 0%, 70% { right: -60%; } 100% { right: 130%; } }
+#gx-nav .gx-gbtn:hover, #gx-nav .gx-group.open .gx-gbtn { transform: translateY(-3px) scale(1.06); box-shadow: inset 0 -4px 10px rgba(6, 182, 212, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.45), 0 10px 22px rgba(2, 12, 27, 0.35), 0 0 0 4px rgba(94, 234, 212, 0.18); }
+#gx-nav .gx-gbtn .fa-chevron-down { transition: transform 0.3s ease; }
+#gx-nav .gx-group:hover .fa-chevron-down, #gx-nav .gx-group.open .fa-chevron-down { transform: rotate(180deg); }
+/* القائمة المنسدلة تنزل بنعومة وعناصرها تتتابع */
+#gx-nav .gx-group:hover .gx-menu, #gx-nav .gx-group.open .gx-menu { animation: gxMenuIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: top center; }
+@keyframes gxMenuIn { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: none; } }
+#gx-nav .gx-group:hover .gx-item, #gx-nav .gx-group.open .gx-item { animation: gxItemIn 0.35s ease backwards; }
+#gx-nav .gx-item:nth-child(2) { animation-delay: 0.03s !important; }
+#gx-nav .gx-item:nth-child(3) { animation-delay: 0.06s !important; }
+#gx-nav .gx-item:nth-child(4) { animation-delay: 0.09s !important; }
+#gx-nav .gx-item:nth-child(5) { animation-delay: 0.12s !important; }
+#gx-nav .gx-item:nth-child(6) { animation-delay: 0.15s !important; }
+#gx-nav .gx-item:nth-child(7) { animation-delay: 0.18s !important; }
+#gx-nav .gx-item:nth-child(8) { animation-delay: 0.21s !important; }
+#gx-nav .gx-item:nth-child(n+9) { animation-delay: 0.24s !important; }
+@keyframes gxItemIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+#gx-nav .gx-item { position: relative; transition: background 0.2s ease, padding 0.2s ease, color 0.2s ease; }
+#gx-nav .gx-item::before { content: ""; position: absolute; right: 4px; top: 50%; width: 4px; height: 0; border-radius: 4px; background: var(--primary-teal); transform: translateY(-50%); transition: height 0.2s ease; }
+#gx-nav .gx-item:hover { padding-right: 20px; }
+#gx-nav .gx-item:hover::before { height: 60%; }
+#gx-nav .gx-item.active::before { background: #fff; height: 60%; }
+
+@media (prefers-reduced-motion: reduce) {
+  #gx-nav .gx-gbtn, #gx-nav .gx-gbtn::after, #gx-nav .gx-menu, #gx-nav .gx-item, .vol-stat-ico, .vol-stat strong.vol-pop { animation: none !important; }
+}
