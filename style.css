@@ -1005,7 +1005,6 @@
 #gx-nav .gx-gbtn.active { border-color: #a7f3d0; background: linear-gradient(180deg, #10b981 0%, #0f766e 100%); }
 #gx-nav .gx-menu { margin-top: 0; max-height: 70vh; overflow-y: auto; }
 #gx-nav .gx-group:nth-last-child(-n+2) .gx-menu { right: auto; left: 0; }
-#gx-nav .gx-single .gx-menu { display: none; }
 @media (max-width: 700px) {
   #gx-nav .gx-group { position: static; }
   #gx-nav .gx-menu, #gx-nav .gx-group:nth-last-child(-n+2) .gx-menu { right: 8px; left: 8px; }
@@ -1053,3 +1052,19 @@
 @media (max-width: 1000px) { .lt-layout { grid-template-columns: 1fr; } .lt-preview { position: static; } }
 
 .ltr { display: inline-block; direction: ltr; unicode-bidi: isolate; }
+
+/* ===== التطوع: خانات الفرص في الواجهة ===== */
+.vol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 6px; }
+.vol-card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #ccfbf1; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); transition: transform 0.25s ease; }
+.vol-card:hover { transform: translateY(-3px); }
+.vol-img { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%); }
+.vol-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vol-body { display: flex; flex-direction: column; gap: 10px; padding: 16px; flex: 1; background: linear-gradient(160deg, #ffffff 0%, #f0fdfa 100%); }
+.vol-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; color: var(--primary-blue); font-size: 1.02rem; }
+.vol-desc { color: #475569; font-size: 0.88rem; line-height: 1.7; }
+.vol-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+.vol-meta i { color: var(--primary-teal); }
+.vol-body > .btn-sm { margin-top: auto; }
+.vol-form { margin-top: 20px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; }
+@media (max-width: 900px) { .vol-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .vol-grid { grid-template-columns: 1fr; } }
