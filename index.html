@@ -155,10 +155,6 @@
                   <button type="button" class="btn-sm btn-cyan" onclick="captureFormGps('t_gps')"><i class="fa-solid fa-location-dot"></i> موقعي</button>
                 </div>
               </div>
-              <div class="field-group">
-                <label>صورة المنزل أو الخزان</label>
-                <input type="file" id="t_house_img" class="field-input" accept="image/*" />
-              </div>
             </div>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 18px;">
@@ -4469,6 +4465,105 @@
   const oRA = window.renderAll;
   window.renderAll = function () { oRA(); dropOrphans(); drawWarehouse(); drawJourney(); drawFinance(); drawDash(); };
   renderAll();
+})();
+</script>
+<script>
+/* ===== طلبات الثلاجات والآبار ومحطات السقيا (مطابقة للموقع، محفوظة في المتصفح) ===== */
+(function () {
+  const KEY = 'ghadq_service_orders_v1';
+  const SERVICES = {
+    fridge: { order: 'ثالثاً', title: 'الثلاجات', one: 'ثلاجة ماء', icon: 'fa-snowflake', code: 'FRG', qty: 'عدد الثلاجات *' },
+    well: { order: 'رابعاً', title: 'الآبار', one: 'حفر بئر', icon: 'fa-water', code: 'WEL', qty: null },
+    station: { order: 'خامساً', title: 'محطات السقيا', one: 'محطة سقيا', icon: 'fa-faucet-drip', code: 'STN', qty: 'عدد المحطات *' }
+  };
+  const SITES = ['مسجد', 'منزل / أسرة', 'مدرسة / جهة تعليمية', 'مرفق صحي', 'جهة أخرى'];
+  const STATUSES = ['بانتظار الاعتماد', 'معتمد', 'قيد التنفيذ', 'تم التنفيذ', 'مرفوض'];
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (_) {} };
+
+  const view = $('view-orders');
+  const switcher = view.querySelector('.division-switcher');
+  switcher.style.flexWrap = 'wrap';
+  // القسم المجمّع القديم (ثلاجات / آبار / محطة) صار ثلاثة أقسام منفصلة مثل الموقع
+  const oldTab = $('ordersDivBtn-extra'); if (oldTab) oldTab.style.display = 'none';
+  const intro = switcher.previousElementSibling;
+  if (intro) intro.textContent = 'اختر القسم المطلوب لتقديم الطلب.';
+
+  Object.entries(SERVICES).forEach(([kind, s]) => {
+    switcher.insertAdjacentHTML('beforeend', `<button type="button" id="ordersDivBtn-${kind}" class="division-btn" onclick="switchOrderDivision('${kind}')"><i class="fa-solid ${s.icon}"></i> ${s.order}: قسم ${s.title}</button>`);
+    const id = name => `${kind}_${name}`;
+    $('orderDiv-bottle').parentElement.insertAdjacentHTML('beforeend', `
+      <div id="orderDiv-${kind}" style="display:none">
+        <h3 class="section-heading"><i class="fa-solid ${s.icon}"></i> طلب ${s.one}</h3>
+        <form data-kind="${kind}">
+          <div class="form-grid-2">
+            <div class="field-group"><label for="${id('name')}">اسم المستفيد / الجهة *</label><input id="${id('name')}" class="field-input" required maxlength="80"></div>
+            <div class="field-group"><label for="${id('phone')}">رقم الجوال *</label><input type="tel" id="${id('phone')}" class="field-input" required placeholder="05xxxxxxxx"></div>
+            <div class="field-group"><label for="${id('site')}">نوع الموقع *</label><select id="${id('site')}" class="field-select">${SITES.map(x => `<option>${x}</option>`).join('')}</select></div>
+            <div class="field-group"><label for="${id('district')}">الحي / الموقع *</label><input id="${id('district')}" class="field-input" required maxlength="120"></div>
+            ${s.qty ? `<div class="field-group"><label for="${id('qty')}">${s.qty}</label><input type="number" id="${id('qty')}" class="field-input" min="1" max="100" value="1" required></div>` : ''}
+            <div class="field-group"><label for="${id('gps')}">الموقع الجغرافي (GPS)</label>
+              <div style="display:flex;gap:8px"><input id="${id('gps')}" class="field-input" maxlength="60"><button type="button" class="btn-sm btn-cyan" onclick="captureFormGps('${id('gps')}')"><i class="fa-solid fa-location-dot"></i> موقعي</button></div></div>
+          </div>
+          <div class="field-group"><label for="${id('notes')}">تفاصيل الطلب</label><textarea id="${id('notes')}" class="field-input" rows="3" maxlength="500"></textarea></div>
+          <button type="submit" class="btn-sm btn-blue" style="padding:13px 22px;font-size:.98rem"><i class="fa-solid fa-paper-plane"></i> إرسال الطلب</button>
+        </form>
+        <div id="${id('result')}" style="margin-top:16px"></div>
+      </div>`);
+    const form = $(`orderDiv-${kind}`).querySelector('form');
+    form.onsubmit = e => {
+      e.preventDefault();
+      const v = name => $(id(name)).value.trim();
+      const phone = v('phone');
+      if (!/^05\d{8}$/.test(phone)) return showToast('رقم الجوال غير صحيح، اكتبه مثل 05xxxxxxxx');
+      const no = Math.random().toString(36).slice(2, 7).toUpperCase();
+      rows.unshift({ id: Date.now(), no, kind, order_date: getTodayISO(), customer_name: v('name'), phone, district: v('district'), gps: v('gps') || '', site: v('site'), quantity: s.qty ? Math.floor(Number(v('qty'))) : 1, notes: v('notes'), status: STATUSES[0] });
+      save(); drawBoard();
+      form.reset();
+      $(id('result')).innerHTML = `<div class="free-banner">تم استلام طلب ${s.one} برقم <strong>#${s.code}-${no}</strong> — بانتظار الاعتماد، وسنتواصل معك.</div>`;
+    };
+  });
+
+  const base = window.switchOrderDivision;
+  window.switchOrderDivision = name => {
+    const mine = name in SERVICES;
+    if (!mine) base(name);
+    else ['tanker', 'bottle'].forEach(k => { $('orderDiv-' + k).style.display = 'none'; $('ordersDivBtn-' + k).classList.remove('active'); });
+    Object.keys(SERVICES).forEach(k => {
+      $('orderDiv-' + k).style.display = k === name ? 'block' : 'none';
+      $('ordersDivBtn-' + k).classList.toggle('active', k === name);
+    });
+  };
+
+  /* جدول متابعة الطلبات (كما يظهر للموظف والإدارة في الموقع) */
+  view.insertAdjacentHTML('beforeend', `
+    <div class="card-box"><h3 class="section-heading">طلبات الثلاجات والآبار ومحطات السقيا</h3>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>النوع</th><th>المستفيد</th><th>الموقع</th><th>العدد</th><th>التفاصيل</th><th>الحالة</th><th></th></tr></thead><tbody id="cl_services"></tbody></table></div>
+    </div>`);
+  const body = $('cl_services');
+  function drawBoard() {
+    body.innerHTML = rows.map(r => {
+      const s = SERVICES[r.kind]; if (!s) return '';
+      return `<tr><td>#${s.code}-${esc(r.no)}<br><small>${esc(r.order_date)}</small></td><td>${s.title}</td>
+        <td>${esc(r.customer_name)}<br><small dir="ltr">${esc(r.phone)}</small></td>
+        <td>${esc(r.site)}<br><small>${esc(r.district)}</small>${r.gps ? `<br><a target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(r.gps)}">الخريطة</a>` : ''}</td>
+        <td>${esc(r.quantity)}</td><td>${esc(r.notes || '-')}</td>
+        <td><select class="control-select" data-id="${r.id}">${STATUSES.map(x => `<option${x === r.status ? ' selected' : ''}>${x}</option>`).join('')}</select></td>
+        <td><button type="button" class="btn-sm btn-rose" data-del="${r.id}">حذف</button></td></tr>`;
+    }).join('') || '<tr><td colspan="8" style="text-align:center;padding:14px">لا توجد طلبات.</td></tr>';
+  }
+  body.onchange = e => {
+    const sel = e.target.closest('select[data-id]'); if (!sel) return;
+    rows.find(r => r.id === Number(sel.dataset.id)).status = sel.value; save(); showToast('تم الحفظ');
+  };
+  body.onclick = e => {
+    const b = e.target.closest('[data-del]');
+    if (b && confirm('حذف الطلب نهائياً؟')) { rows = rows.filter(r => r.id !== Number(b.dataset.del)); save(); drawBoard(); }
+  };
+  drawBoard();
 })();
 </script>
 <script>
